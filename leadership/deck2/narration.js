@@ -5,6 +5,7 @@
 module.exports = {
   1: { lead: "أهلًا بيكم. النهارده هنتكلم عن كتابين لـ John Maxwell في عرض واحد: Developing the Leader Within You و Developing the Leaders Around You. وهنشوف الدروس دي إزاي بتتطبق عندنا في مصر والشرق الأوسط.", blocks: [] },
   2: {
+    labels: ["Part 1", "Sections 01–05", "Part 2", "Sections 06–10"],
     lead: "رحلتنا النهارده: كتابين، عشرين فصل، قسمناهم عشر أقسام.",
     blocks: [
       "الجزء الأول عن القائد اللي جواك.",

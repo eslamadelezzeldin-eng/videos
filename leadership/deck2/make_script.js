@@ -15,8 +15,8 @@ for (const s of B) {
   md += `### [${fmt(t)}] Slide ${s.slide}\n\n- **[${fmt(t)}] بداية السلايد:** ${n.lead}\n`;
   t += segDur(n.lead) + 0.6; words += n.lead.split(/\s+/).length;
   n.blocks.forEach((x, i) => {
-    const label = (blocks[i] ? blocks[i].text : "").split(" / ").filter((p) => !/^(\d+|LEVEL \d+|KEY IDEA|WHAT WE SEE)$/.test(p.trim()))[0] || "";
-    md += `- **[${fmt(t)}] ${label.replace(/\s+/g, " ").slice(0, 60)}:** ${x}\n`;
+    const label = n.labels ? n.labels[i] : (blocks[i] ? blocks[i].text : "").split(" / ").filter((p) => !/^(\d+|LEVEL \d+|KEY IDEA|WHAT WE SEE)$/.test(p.trim()))[0] || "";
+    md += `- **[${fmt(t)}] ${label.replace(/\s+/g, " ").replace(/ ↔.*/, "").slice(0, 48)}:** ${x}\n`;
     t += segDur(x); words += x.split(/\s+/).length;
   });
   md += "\n";

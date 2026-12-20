@@ -12,10 +12,10 @@
 ### [00:14] Slide 2
 
 - **[00:14] بداية السلايد:** رحلتنا النهارده: كتابين، عشرين فصل، قسمناهم عشر أقسام.
-- **[00:19] PART 1 · DEVELOPING THE LEADER WITHIN YOU 03 Problem Solving:** الجزء الأول عن القائد اللي جواك.
-- **[00:22] 01 Influence Priorities ↔ 02 Integrity Positive Change ↔ ↔ :** وفيه خمس أقسام: الـ Influence والأولويات، والـ Integrity والتغيير، وحل المشاكل والـ Attitude، والناس والـ Vision، والـ Self-Discipline وتطوير الفريق.
-- **[00:31] PART 2 · DEVELOPING THE LEADERS AROUND YOU 08 Equipping Deve:** والجزء التاني عن القادة اللي حواليك.
-- **[00:34] 06 Raising Leaders Creating a Climate ↔ 07 Identifying Nurtu:** وفيه كمان خمس أقسام: إزاي تطلّع قادة وتعمل البيئة ليهم، وتختارهم وترعاهم، وتجهزهم وتطورهم، وتبني Dream Team وتدربه، وفي الآخر القيمة والإرث.
+- **[00:19] Part 1:** الجزء الأول عن القائد اللي جواك.
+- **[00:22] Sections 01–05:** وفيه خمس أقسام: الـ Influence والأولويات، والـ Integrity والتغيير، وحل المشاكل والـ Attitude، والناس والـ Vision، والـ Self-Discipline وتطوير الفريق.
+- **[00:31] Part 2:** والجزء التاني عن القادة اللي حواليك.
+- **[00:34] Sections 06–10:** وفيه كمان خمس أقسام: إزاي تطلّع قادة وتعمل البيئة ليهم، وتختارهم وترعاهم، وتجهزهم وتطورهم، وتبني Dream Team وتدربه، وفي الآخر القيمة والإرث.
 
 ### [00:44] Slide 3
 
@@ -32,7 +32,7 @@
 ### [01:27] Slide 5
 
 - **[01:27] بداية السلايد:** أول فصل بيعرّف القيادة في كلمة واحدة: Influence.
-- **[01:31] A job title gives you a position. Only influence makes peopl:** الفكرة الأساسية: اللقب بيدّيك منصب، لكن الـ Influence بس هو اللي بيخلي الناس تمشي وراك بجد.
+- **[01:31] A job title gives you a position. Only influence:** الفكرة الأساسية: اللقب بيدّيك منصب، لكن الـ Influence بس هو اللي بيخلي الناس تمشي وراك بجد.
 - **[01:38] Everyone influences someone:** وكل واحد فينا بيأثر في حد. حتى أهدى شخص بيأثر في حوالي عشر آلاف إنسان طول حياته.
 - **[01:46] Influence can be developed:** والـ Influence مهارة، يعني تتعلم وتكبر مع الوقت، مش حاجة بتتولد بيها وخلاص.
 - **[01:52] Invest in influence today:** عشان كده الـ Influence اللي بتبنيه النهارده هو أحسن استثمار في مستقبلك.
@@ -72,7 +72,7 @@
 ### [04:05] Slide 10
 
 - **[04:05] بداية السلايد:** الفصل التالت عن أهم مكوّن في القيادة: الـ Integrity، يعني كلامك وأفعالك يبقوا حاجة واحدة.
-- **[04:13] Image is what people think we are. Integrity is what we real:** الفكرة الأساسية: الـ Image هي اللي الناس فاكرينك عليه، لكن الـ Integrity هي انت بجد.
+- **[04:13] Image is what people think we are. Integrity is :** الفكرة الأساسية: الـ Image هي اللي الناس فاكرينك عليه، لكن الـ Integrity هي انت بجد.
 - **[04:19] Integrity builds trust:** الـ Integrity بتبني الثقة. الناس بتتبع قائد يثقوا فيه، مش قائد شكله حلو وبس.
 - **[04:26] Live it before you lead it:** وعيشها قبل ما تقودها. مينفعش تطلب من حد يعمل حاجة انت مش بتعملها.
 - **[04:32] Reputation, not image:** والسمعة غير الصورة. الصورة ممكن تتعمل بسرعة، لكن السمعة الحقيقية بتتكسب بالراحة.
@@ -80,12 +80,12 @@
 ### [04:37] Slide 11
 
 - **[04:37] بداية السلايد:** والكتاب بيقول إن الـ Integrity بتشكّل القائد بسبع طرق.
-- **[04:42] Builds trust Trust is the base of all leadership.:** بتبني الثقة، والثقة هي أساس أي قيادة.
-- **[04:46] Has high influence value People believe leaders who are cons:** ليها قيمة Influence عالية، لأن الناس بتصدق القائد الثابت على مبادئه.
-- **[04:51] Supports high standards Leaders must hold themselves to more:** بتدعم الـ Standards العالية، لأن القائد لازم يطلب من نفسه أكتر من غيره.
-- **[04:57] Creates a real reputation Who you are, not just how you look:** بتعمل سمعة حقيقية: انت مين، مش بس شكلك إيه.
+- **[04:42] Builds trust Trust is the base of all leadership:** بتبني الثقة، والثقة هي أساس أي قيادة.
+- **[04:46] Has high influence value People believe leaders :** ليها قيمة Influence عالية، لأن الناس بتصدق القائد الثابت على مبادئه.
+- **[04:51] Supports high standards Leaders must hold themse:** بتدعم الـ Standards العالية، لأن القائد لازم يطلب من نفسه أكتر من غيره.
+- **[04:57] Creates a real reputation Who you are, not just :** بتعمل سمعة حقيقية: انت مين، مش بس شكلك إيه.
 - **[05:01] Starts with me Live it first, then lead others.:** بتبدأ بيا أنا: أعيشها الأول، وبعدين أقود غيري.
-- **[05:05] Makes you credible Credible is better than clever.:** بتخليك Credible، والمصداقية أحسن من الشطارة.
+- **[05:05] Makes you credible Credible is better than cleve:** بتخليك Credible، والمصداقية أحسن من الشطارة.
 - **[05:09] Is hard-won It is built daily, in small choices.:** ومش سهلة، بتتبني كل يوم في اختيارات صغيرة.
 
 ### [05:13] Slide 12
@@ -117,7 +117,7 @@
 ### [06:53] Slide 15
 
 - **[06:53] بداية السلايد:** الفصل الخامس عن أسرع طريق تكسب بيه قيادة: حل المشاكل.
-- **[06:59] Everyone has problems. Leaders are the ones who face them ea:** الفكرة الأساسية: كلنا عندنا مشاكل، بس القادة هما اللي بيواجهوها بدري ويحلوها صح.
+- **[06:59] Everyone has problems. Leaders are the ones who :** الفكرة الأساسية: كلنا عندنا مشاكل، بس القادة هما اللي بيواجهوها بدري ويحلوها صح.
 - **[07:05] See it before it's an emergency:** شوفها قبل ما تبقى طوارئ. الاختبار الحقيقي للقائد إنه يكتشف المشكلة بدري.
 - **[07:10] Size of the problem:** وحجم المشكلة بيفرق. تقدر تحكم على القائد بحجم المشاكل اللي بيشيلها.
 - **[07:15] Right attitude first:** والـ Attitude الصح الأول: المشكلة ببساطة حاجة تقدر تعمل فيها حاجة.
@@ -138,7 +138,7 @@
 ### [07:47] Slide 17
 
 - **[07:47] بداية السلايد:** الفصل السادس عن الـ Extra Plus في القيادة: الـ Attitude.
-- **[07:53] It is not what happens to me that matters most. It is what h:** الفكرة الأساسية: مش المهم إيه اللي بيحصلي، المهم إيه اللي بيحصل جوايا.
+- **[07:53] It is not what happens to me that matters most. :** الفكرة الأساسية: مش المهم إيه اللي بيحصلي، المهم إيه اللي بيحصل جوايا.
 - **[07:58] Our most important asset:** الـ Attitude أهم أصل عندنا، وكتير بتحدد النجاح أكتر من المهارة أو الموهبة.
 - **[08:04] We choose our attitude:** واحنا اللي بنختارها. احنا المسؤولين عنها، مش حد تاني.
 - **[08:09] It spreads:** وهي معدية. الـ Attitude بتاعة القائد بتشكّل الـ Attitude بتاعة الفريق كله.
@@ -162,20 +162,20 @@
 ### [09:14] Slide 20
 
 - **[09:14] بداية السلايد:** الفصل السابع عن أغلى أصل: الناس. والقادة الكويسين بيفترضوا أربع حاجات عن الناس.
-- **[09:21] Everyone wants to feel worthwhile Show people they matter.:** كل إنسان عايز يحس إن له قيمة، فوريه إنه مهم.
-- **[09:26] Everyone needs encouragement Praise often and honestly.:** كل الناس محتاجة تشجيع، فشجّع كتير وبصدق.
-- **[09:29] People buy into the leader first They accept the leader befo:** الناس بتقبل القائد الأول، وبعدين بتقبل الخطة.
-- **[09:33] Most people don't know how to succeed Show them the way.:** وأغلب الناس مش عارفين ينجحوا إزاي، فوريهم الطريق.
+- **[09:21] Everyone wants to feel worthwhile Show people th:** كل إنسان عايز يحس إن له قيمة، فوريه إنه مهم.
+- **[09:26] Everyone needs encouragement Praise often and ho:** كل الناس محتاجة تشجيع، فشجّع كتير وبصدق.
+- **[09:29] People buy into the leader first They accept the:** الناس بتقبل القائد الأول، وبعدين بتقبل الخطة.
+- **[09:33] Most people don't know how to succeed Show them :** وأغلب الناس مش عارفين ينجحوا إزاي، فوريهم الطريق.
 
 ### [09:37] Slide 21
 
 - **[09:37] بداية السلايد:** واللي بيطوّر الناس بيسأل نفسه ست أسئلة.
-- **[09:41] Am I building people, or using them? Build people, not just :** أنا ببني الناس ولا بستخدمهم؟ ابني الناس، مش حلمك انت بس.
-- **[09:46] Do I care enough to confront? Honest talk is a sign of care.:** أنا بهتم كفاية إني أواجه؟ الكلام الصريح علامة اهتمام.
-- **[09:50] Am I listening beyond words? Hear feelings, not only words.:** أنا بسمع اللي ورا الكلام؟ اسمع المشاعر مش الكلمات بس.
-- **[09:55] What are this person's strengths? Develop strengths, don't o:** نقط قوة الشخص ده إيه؟ طوّر القوة، متصلّحش الضعف بس.
-- **[10:00] Is growing people a priority? Give them time and attention.:** تطوير الناس أولوية عندي؟ ادّيهم وقت واهتمام.
-- **[10:04] Do they see value in our relationship? Both sides must gain.:** وهما شايفين قيمة في علاقتنا؟ لازم الطرفين يكسبوا.
+- **[09:41] Am I building people, or using them? Build peopl:** أنا ببني الناس ولا بستخدمهم؟ ابني الناس، مش حلمك انت بس.
+- **[09:46] Do I care enough to confront? Honest talk is a s:** أنا بهتم كفاية إني أواجه؟ الكلام الصريح علامة اهتمام.
+- **[09:50] Am I listening beyond words? Hear feelings, not :** أنا بسمع اللي ورا الكلام؟ اسمع المشاعر مش الكلمات بس.
+- **[09:55] What are this person's strengths? Develop streng:** نقط قوة الشخص ده إيه؟ طوّر القوة، متصلّحش الضعف بس.
+- **[10:00] Is growing people a priority? Give them time and:** تطوير الناس أولوية عندي؟ ادّيهم وقت واهتمام.
+- **[10:04] Do they see value in our relationship? Both side:** وهما شايفين قيمة في علاقتنا؟ لازم الطرفين يكسبوا.
 
 ### [10:08] Slide 22
 
@@ -212,18 +212,18 @@
 ### [11:46] Slide 26
 
 - **[11:46] بداية السلايد:** والكتاب بيفرّق بين نوعين من الناس: اللي بيحركهم الـ Character، واللي بيحركهم مزاجهم.
-- **[11:53] Character-driven people ↔ Emotion-driven people:** على اليمين اللي بيحركهم مزاجهم، وعلى الشمال اللي بيحركهم الـ Character.
-- **[11:58] Do right, then feel good ↔ Feel good, then do right:** صاحب الـ Character بيعمل الصح وبعدين يحس إنه كويس، والتاني لازم يحس إنه كويس الأول.
-- **[12:05] Are driven by commitment ↔ Are driven by convenience:** الأول بيحركه الالتزام، والتاني بتحركه الراحة.
-- **[12:08] Make principle-based decisions ↔ Make popular decisions:** الأول بياخد قرارات على مبادئ، والتاني قرارات تعجب الناس.
-- **[12:12] Create momentum ↔ Wait for momentum:** الأول بيعمل الـ Momentum، والتاني بيستناه.
-- **[12:15] Ask, "What are my responsibilities?" ↔ Ask, "What are my rig:** الأول بيسأل إيه مسؤولياتي، والتاني بيسأل إيه حقوقي.
-- **[12:19] Continue when problems come ↔ Quit when problems come:** والأول بيكمّل لما المشاكل تيجي، والتاني بيستسلم.
+- **[11:53] Character-driven people:** على اليمين اللي بيحركهم مزاجهم، وعلى الشمال اللي بيحركهم الـ Character.
+- **[11:58] Do right, then feel good:** صاحب الـ Character بيعمل الصح وبعدين يحس إنه كويس، والتاني لازم يحس إنه كويس الأول.
+- **[12:05] Are driven by commitment:** الأول بيحركه الالتزام، والتاني بتحركه الراحة.
+- **[12:08] Make principle-based decisions:** الأول بياخد قرارات على مبادئ، والتاني قرارات تعجب الناس.
+- **[12:12] Create momentum:** الأول بيعمل الـ Momentum، والتاني بيستناه.
+- **[12:15] Ask, "What are my responsibilities?":** الأول بيسأل إيه مسؤولياتي، والتاني بيسأل إيه حقوقي.
+- **[12:19] Continue when problems come:** والأول بيكمّل لما المشاكل تيجي، والتاني بيستسلم.
 
 ### [12:23] Slide 27
 
 - **[12:23] بداية السلايد:** الفصل العاشر عن أهم درس: تطوير الفريق.
-- **[12:27] The people closest to a leader decide how successful that le:** الفكرة الأساسية: الناس الأقرب للقائد هما اللي بيحددوا هو هينجح قد إيه.
+- **[12:27] The people closest to a leader decide how succes:** الفكرة الأساسية: الناس الأقرب للقائد هما اللي بيحددوا هو هينجح قد إيه.
 - **[12:33] Winning teams have great leaders:** الفرق الكسبانة عندها قادة عظماء، بيعملوا البيئة الصح وعارفين الناس محتاجة إيه.
 - **[12:38] Winning teams pick good people:** الفرق الكسبانة بتختار ناس كويسين، لأن التعيين من أهم قرارات القائد.
 - **[12:43] Winning teams keep improving:** والفرق الكسبانة بتتحسن على طول، بتساعد كل عضو يبقى أنجح.
@@ -231,11 +231,11 @@
 ### [12:48] Slide 28
 
 - **[12:48] بداية السلايد:** وخمس قواعد للتعيين الصح.
-- **[12:51] Small team, big impact The smaller the organization, the mor:** فريق صغير، تأثير كبير: كل ما المؤسسة تصغر، كل تعيين بيفرق أكتر.
-- **[12:57] Know the person you need Character, attitude and fit.:** اعرف الشخص اللي محتاجه: Character و Attitude وإنه يناسب الفريق.
-- **[13:01] Know what the job requires Be clear before you interview.:** اعرف الوظيفة محتاجة إيه، ووضّحها قبل الإنترفيو.
-- **[13:05] Know what the candidate wants Match their goals to the role.:** اعرف المتقدم عايز إيه، واربط أهدافه بالدور.
-- **[13:09] Can't afford the best? Hire young people who will become the:** ومش قادر تجيب الأحسن؟ عيّن شباب هيبقوا الأحسن.
+- **[12:51] Small team, big impact The smaller the organizat:** فريق صغير، تأثير كبير: كل ما المؤسسة تصغر، كل تعيين بيفرق أكتر.
+- **[12:57] Know the person you need Character, attitude and:** اعرف الشخص اللي محتاجه: Character و Attitude وإنه يناسب الفريق.
+- **[13:01] Know what the job requires Be clear before you i:** اعرف الوظيفة محتاجة إيه، ووضّحها قبل الإنترفيو.
+- **[13:05] Know what the candidate wants Match their goals :** اعرف المتقدم عايز إيه، واربط أهدافه بالدور.
+- **[13:09] Can't afford the best? Hire young people who wil:** ومش قادر تجيب الأحسن؟ عيّن شباب هيبقوا الأحسن.
 
 ### [13:13] Slide 29
 
@@ -265,11 +265,11 @@
 ### [14:37] Slide 33
 
 - **[14:37] بداية السلايد:** الفصل التاني عن أصعب تحدي: إنك تكون ترموستات مش ترمومتر.
-- **[14:42] Thermometer leader ↔ Thermostat leader:** فيه نوعين قادة: Thermometer و Thermostat.
-- **[14:46] Only measures the climate ↔ Sets the climate:** الترمومتر بيقيس الجو بس، والترموستات بيحدد الجو.
-- **[14:49] Is passive ↔ Is active:** الترمومتر سلبي، والترموستات إيجابي وبيتحرك.
-- **[14:52] Reacts to the mood of the team ↔ Creates the mood of the tea:** الترمومتر بيتأثر بمود الفريق، والترموستات بيعمل مود الفريق.
-- **[14:56] Waits for momentum ↔ Builds momentum before asking for chang:** والترمومتر بيستنى الـ Momentum، والترموستات بيبنيه قبل ما يطلب التغيير.
+- **[14:42] Thermometer leader:** فيه نوعين قادة: Thermometer و Thermostat.
+- **[14:46] Only measures the climate:** الترمومتر بيقيس الجو بس، والترموستات بيحدد الجو.
+- **[14:49] Is passive:** الترمومتر سلبي، والترموستات إيجابي وبيتحرك.
+- **[14:52] Reacts to the mood of the team:** الترمومتر بيتأثر بمود الفريق، والترموستات بيعمل مود الفريق.
+- **[14:56] Waits for momentum:** والترمومتر بيستنى الـ Momentum، والترموستات بيبنيه قبل ما يطلب التغيير.
 
 ### [15:01] Slide 34
 
@@ -290,7 +290,7 @@
 ### [15:56] Slide 36
 
 - **[15:56] بداية السلايد:** الفصل التالت عن المسؤولية الأساسية: إنك تلاقي القادة المحتملين.
-- **[16:01] Hiring is like skydiving: once you jump, you are committed. :** الفكرة الأساسية: التعيين زي القفز بالباراشوت، أول ما تقفز خلاص، فاختار كويس.
+- **[16:01] Hiring is like skydiving: once you jump, you are:** الفكرة الأساسية: التعيين زي القفز بالباراشوت، أول ما تقفز خلاص، فاختار كويس.
 - **[16:07] Select the right players:** اختار اللاعيبة الصح: الاختيار الكويس بيضاعف المكاسب، والوحش بيضاعف المشاكل.
 - **[16:12] Know what you need:** اعرف انت محتاج إيه: قيّم قادتك الحاليين والفجوات اللي لازم تملاها.
 - **[16:17] Don't hire in a hurry:** ومتعيّنش وانت مستعجل، لأن اليأس وضيق الوقت بيودّوا لاختيارات وحشة.
@@ -357,7 +357,7 @@
 ### [18:44] Slide 43
 
 - **[18:44] بداية السلايد:** الفصل السادس بيقارن بين تلات حاجات: الرعاية، والتجهيز، والتطوير.
-- **[18:49] Nurturing | Equipping | Developing | Care | Training for wor:** الرعاية اهتمام وعلاقة، بتركز على الاحتياج، بتحافظ على القيادة، وده للكل. التجهيز تدريب على الشغل، بيركز على المهمة، بيضيف قيادة، وده لناس كتير. والتطوير تدريب للنمو الشخصي، بيركز على الشخص نفسه، بيضاعف القيادة، وده لقليلين بس. يعني ارعى الكل، جهّز كتير، وطوّر القليلين الجاهزين والراغبين.
+- **[18:49] Nurturing | Equipping | Developing | Care | Trai:** الرعاية اهتمام وعلاقة، بتركز على الاحتياج، بتحافظ على القيادة، وده للكل. التجهيز تدريب على الشغل، بيركز على المهمة، بيضيف قيادة، وده لناس كتير. والتطوير تدريب للنمو الشخصي، بيركز على الشخص نفسه، بيضاعف القيادة، وده لقليلين بس. يعني ارعى الكل، جهّز كتير، وطوّر القليلين الجاهزين والراغبين.
 
 ### [19:09] Slide 44
 
@@ -378,7 +378,7 @@
 ### [20:04] Slide 46
 
 - **[20:04] بداية السلايد:** الفصل السابع عن أعلى عائد للقائد: الـ Dream Team.
-- **[20:09] A dream team of leaders gives the highest return on a leader:** الفكرة الأساسية: فريق أحلام من القادة بيدّي أعلى عائد على وقت القائد.
+- **[20:09] A dream team of leaders gives the highest return:** الفكرة الأساسية: فريق أحلام من القادة بيدّي أعلى عائد على وقت القائد.
 - **[20:15] Members care for each other:** الأعضاء بيهتموا ببعض، والاهتمام بيبني وحدة وثقة.
 - **[20:19] They know what is important:** عارفين إيه المهم، والكل عنده نفس الهدف.
 - **[20:22] Team comes first:** والفريق قبل الشخص، الحقوق الشخصية بتيجي بعد مصلحة الفريق.
@@ -430,12 +430,12 @@
 ### [22:14] Slide 51
 
 - **[22:14] بداية السلايد:** الفصل التاسع عن أحسن ساعة للقائد. والكتاب بيفرّق بين اللي بياخد مرتب، واللي بيصنع قيمة.
-- **[22:22] Salary takers ↔ Salary makers:** Salary takers و Salary makers.
-- **[22:24] What will I receive? ↔ What can I give?:** الأول بيسأل هاخد إيه، والتاني بيسأل أقدر أدّي إيه.
-- **[22:29] It's not my job. ↔ Whatever the job, I can help.:** الأول بيقول ده مش شغلي، والتاني بيقول أي شغل أقدر أساعد.
-- **[22:34] Someone else is responsible. ↔ I'm responsible.:** الأول بيقول حد تاني مسؤول، والتاني بيقول أنا المسؤول.
-- **[22:38] How can I look good? ↔ How can the team look good?:** الأول بيسأل أبان كويس إزاي، والتاني بيسأل الفريق يبان كويس إزاي.
-- **[22:43] Pay me now, I'll produce later. ↔ I'll produce now; pay me l:** والأول بيقول ادفعلي الأول وبعدين أنتج، والتاني بيقول هنتج الأول وادفعلي بعدين.
+- **[22:22] Salary takers:** Salary takers و Salary makers.
+- **[22:24] What will I receive?:** الأول بيسأل هاخد إيه، والتاني بيسأل أقدر أدّي إيه.
+- **[22:29] It's not my job.:** الأول بيقول ده مش شغلي، والتاني بيقول أي شغل أقدر أساعد.
+- **[22:34] Someone else is responsible.:** الأول بيقول حد تاني مسؤول، والتاني بيقول أنا المسؤول.
+- **[22:38] How can I look good?:** الأول بيسأل أبان كويس إزاي، والتاني بيسأل الفريق يبان كويس إزاي.
+- **[22:43] Pay me now, I'll produce later.:** والأول بيقول ادفعلي الأول وبعدين أنتج، والتاني بيقول هنتج الأول وادفعلي بعدين.
 
 ### [22:49] Slide 52
 
@@ -470,16 +470,16 @@
 ### [24:27] Slide 56
 
 - **[24:27] بداية السلايد:** ونقفل بعشر دروس تاخدهم معاك.
-- **[24:30] Lead with influence, focus on the vital 20% Earn permission;:** قود بالـ Influence، وركز في الـ ٢٠٪ المهمين.
-- **[24:34] Be trusted, then lead change Integrity first; win influencer:** اكسب الثقة، وبعدين قود التغيير.
-- **[24:37] Solve problems with the right attitude See problems early; c:** حل المشاكل بالـ Attitude الصح.
-- **[24:39] Value people, share a vision Make people feel worthwhile and:** قدّر الناس، وشاركهم الـ Vision.
-- **[24:42] Discipline yourself, build your team Lead yourself; hire for:** انضبط انت، وابني فريقك.
-- **[24:44] Raise successors, set the climate Be a thermostat, not a the:** طلّع اللي هيخلفك، واعمل البيئة.
-- **[24:47] Choose carefully, nurture deeply Test character; mentor on p:** اختار بعناية، وارعى بعمق.
-- **[24:49] Equip many, develop a few Model, mentor, monitor, motivate, :** جهّز كتير، وطوّر قليل.
-- **[24:52] Build and coach a dream team Shared goals, clear roles, real:** ابني ودرّب Dream Team.
-- **[24:54] Add value and reproduce leaders Success means leaving leader:** وضيف قيمة وطلّع قادة، لأن النجاح الحقيقي إنك تسيب وراك قادة.
+- **[24:30] Lead with influence, focus on the vital 20% Earn:** قود بالـ Influence، وركز في الـ ٢٠٪ المهمين.
+- **[24:34] Be trusted, then lead change Integrity first; wi:** اكسب الثقة، وبعدين قود التغيير.
+- **[24:37] Solve problems with the right attitude See probl:** حل المشاكل بالـ Attitude الصح.
+- **[24:39] Value people, share a vision Make people feel wo:** قدّر الناس، وشاركهم الـ Vision.
+- **[24:42] Discipline yourself, build your team Lead yourse:** انضبط انت، وابني فريقك.
+- **[24:44] Raise successors, set the climate Be a thermosta:** طلّع اللي هيخلفك، واعمل البيئة.
+- **[24:47] Choose carefully, nurture deeply Test character;:** اختار بعناية، وارعى بعمق.
+- **[24:49] Equip many, develop a few Model, mentor, monitor:** جهّز كتير، وطوّر قليل.
+- **[24:52] Build and coach a dream team Shared goals, clear:** ابني ودرّب Dream Team.
+- **[24:54] Add value and reproduce leaders Success means le:** وضيف قيمة وطلّع قادة، لأن النجاح الحقيقي إنك تسيب وراك قادة.
 
 ### [24:59] Slide 57
 
