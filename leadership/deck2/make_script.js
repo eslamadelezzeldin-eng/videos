@@ -15,8 +15,12 @@ for (const s of B) {
   md += `### [${fmt(t)}] Slide ${s.slide}\n\n- **[${fmt(t)}] بداية السلايد:** ${n.lead}\n`;
   t += segDur(n.lead) + 0.6; words += n.lead.split(/\s+/).length;
   n.blocks.forEach((x, i) => {
-    const label = n.labels ? n.labels[i] : (blocks[i] ? blocks[i].text : "").split(" / ").filter((p) => !/^(\d+|LEVEL \d+|KEY IDEA|WHAT WE SEE)$/.test(p.trim()))[0] || "";
-    md += `- **[${fmt(t)}] ${label.replace(/\s+/g, " ").replace(/ ↔.*/, "").slice(0, 48)}:** ${x}\n`;
+    // the block's English heading: first line of its first real text part, never cut mid-word
+    const parts = (blocks[i] ? blocks[i].text : "").split(" / ").map((p) => p.trim())
+      .filter((p) => p && !/^(\d+|LEVEL \d+|KEY IDEA|WHAT WE SEE|WHAT LEADERS CAN DO)$/.test(p));
+    let label = n.labels ? n.labels[i] : (parts[0] || "").split("\n")[0].split(" ↔ ")[0].trim();
+    if (label.length > 70) label = label.slice(0, label.lastIndexOf(" ", 70)) + " …";
+    md += `- **[${fmt(t)}] ${label}:** ${x}\n`;
     t += segDur(x); words += x.split(/\s+/).length;
   });
   md += "\n";

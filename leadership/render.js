@@ -6,7 +6,7 @@ const { spawn } = require("child_process");
 const path = require("path");
 
 const FPS = 25;
-const B = path.join(__dirname, "build");
+const B = process.env.VIDEO_DIR || path.join(__dirname, "build");
 
 async function open() {
   const browser = await chromium.launch();

@@ -13,11 +13,12 @@ from pathlib import Path
 import numpy as np
 
 SR = 48000
-B = Path(__file__).parent / "build"
+import sys
+B = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).parent / "build"
 html = (B / "video.html").read_text()
 
 # ── collect timing events from the page
-sections = re.findall(r'<section class="scene ([^"]*)" data-start="([\d.]+)" data-dur="([\d.]+)"[^>]*>(.*?)</section>', html, re.S)
+sections = re.findall(r'<section class="scene([^"]*)" data-start="([\d.]+)" data-dur="([\d.]+)"[^>]*>(.*?)</section>', html, re.S)
 total = max(float(s) + float(d) for _, s, d, _ in sections)
 whooshes, pops = [], []
 MAIN = ("row", "gcard", "step", "pt", "cside", "bigicon", "sideicon", "vs", "bignum", "crown", "tok")
