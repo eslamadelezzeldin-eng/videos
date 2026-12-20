@@ -90,13 +90,25 @@ async function icon(name, color, size = 256) {
     slideNumber: { x: W - 1.3, y: 6.85, w: 0.7, h: 0.35, fontSize: 11, color: HEX.muted, align: "right" },
   });
   pres.defineSlideMaster({
-    title: "TAKEAWAY",
+    title: "STATEMENT_A",
     background: { color: HEX.amber },
     objects: [
       ...rings(W - 0.2, 7.3, HEX.ink),
       { placeholder: { options: { name: "kicker", type: "body", align: "left", x: 2.6, y: 0.95, w: 10, h: 0.4, fontSize: 14, bold: true, color: C.text1, charSpacing: 3, margin: 0 }, text: "" } },
       { placeholder: { options: { name: "title", type: "title", align: "left", x: 2.6, y: 1.35, w: 10.1, h: 1.45, fontSize: 38, bold: true, color: C.text1, margin: 0, valign: "top" }, text: "" } },
       { placeholder: { options: { name: "body", type: "body", align: "left", x: 2.6, y: 2.95, w: 10.1, h: 1.1, fontSize: 19, color: C.text1, margin: 0, valign: "top" }, text: "" } },
+      ...footer(true),
+    ],
+    slideNumber: { x: W - 1.3, y: 6.85, w: 0.7, h: 0.35, fontSize: 11, color: HEX.ink, align: "right" },
+  });
+
+  pres.defineSlideMaster({
+    title: "CONTENT_A",
+    background: { color: HEX.amber },
+    objects: [
+      ...rings(W - 0.2, 7.3, HEX.ink),
+      { placeholder: { options: { name: "kicker", type: "body", align: "left", x: M, y: 0.45, w: 9, h: 0.4, fontSize: 13, bold: true, color: C.text1, charSpacing: 3, margin: 0 }, text: "" } },
+      { placeholder: { options: { name: "title", type: "title", align: "left", x: M, y: 0.85, w: 12.1, h: 0.9, fontSize: 34, bold: true, color: C.text1, margin: 0, valign: "middle" }, text: "" } },
       ...footer(true),
     ],
     slideNumber: { x: W - 1.3, y: 6.85, w: 0.7, h: 0.35, fontSize: 11, color: HEX.ink, align: "right" },
@@ -109,7 +121,7 @@ async function icon(name, color, size = 256) {
     s.addText(content.title, { placeholder: "title" });
     s.addText(content.subtitle + "\nThe whole journey in 9 parts", { placeholder: "body" });
     s.addImage({ data: await icon("FaCrown", HEX.amberDeep), x: W - 1.8, y: 0.4, w: 1.2, h: 1.2, objectName: "Cover icon" });
-    s.addNotes(content.intro.notes);
+    s.addNotes(content.intro.say);
   }
 
   const circleIcon = async (s, name, x, y, d, fill, fg) => {
@@ -139,20 +151,24 @@ async function icon(name, color, size = 256) {
     const section = `Part ${pi + 1}: ${part.title}`;
     pres.addSection({ title: section });
 
-    for (const sd of part.slides) {
+    for (const [si, sd] of part.slides.entries()) {
       const L = sd.layout;
-      const master = L === "statement" ? "STATEMENT" : L === "takeaway" ? "TAKEAWAY" : "CONTENT";
+      // first slide of every part sits on an amber background
+      const op = si === 0;
+      const SURF = op ? HEX.bg : HEX.surface, HIFILL = op ? HEX.ink : HEX.amber;
+      const HITXT = op ? C.background1 : C.text1, NUM = op ? C.text1 : C.accent1;
+      const master = (L === "statement" ? "STATEMENT" : "CONTENT") + (op ? "_A" : "");
       const s = pres.addSlide({ masterName: master, sectionTitle: section });
       s.addText(sd.kicker.toUpperCase(), { placeholder: "kicker" });
       s.addText(sd.title, { placeholder: "title" });
       s.addText(partLabel, { placeholder: "part" });
-      s.addNotes(sd.notes);
+      const blocks = sd.items || sd.points || [sd.left, sd.right];
+      s.addNotes([sd.lead, ...blocks.map((b) => b.say)].join("\n\n"));
 
-      if (L === "statement" || L === "takeaway") {
+      if (L === "statement") {
         s.addText(sd.body, { placeholder: "body" });
-        const dark = L === "takeaway";
-        await circleIcon(s, sd.icon, M + 0.1, 1.0, 1.5, dark ? HEX.ink : HEX.amber, dark ? HEX.amber : HEX.ink);
-        if (sd.points) pointCards(s, sd.points, 2.6, 4.3, 10.1, 2.2, dark);
+        await circleIcon(s, sd.icon, M + 0.1, 1.0, 1.5, op ? HEX.ink : HEX.amber, op ? HEX.amber : HEX.ink);
+        if (sd.points) pointCards(s, sd.points, 2.6, 4.3, 10.1, 2.2, op);
         continue;
       }
 
@@ -162,13 +178,13 @@ async function icon(name, color, size = 256) {
         const rowH = Math.min(1.05, (bottom - top) / n);
         for (let i = 0; i < n; i++) {
           const it = sd.items[i], y = top + i * rowH;
-          s.addShape(pres.shapes.OVAL, { x: M, y: y + 0.08, w: 0.6, h: 0.6, fill: { color: HEX.surface }, line: { color: HEX.amber, width: 1.5 }, objectName: `Number ${i + 1}` });
-          s.addText(String(i + 1), { x: M, y: y + 0.08, w: 0.6, h: 0.6, align: "center", valign: "middle", fontSize: 18, bold: true, color: C.accent1, margin: 0, isTextBox: true, fontFace: THEME.headFontFace });
+          s.addShape(pres.shapes.OVAL, { x: M, y: y + 0.08, w: 0.6, h: 0.6, fill: { color: SURF }, line: { color: op ? HEX.ink : HEX.amber, width: 1.5 }, objectName: `Number ${i + 1}` });
+          s.addText(String(i + 1), { x: M, y: y + 0.08, w: 0.6, h: 0.6, align: "center", valign: "middle", fontSize: 18, bold: true, color: NUM, margin: 0, isTextBox: true, fontFace: THEME.headFontFace });
           const runs = [{ text: it.h, options: { bold: true, fontSize: 20, color: C.text1, breakLine: !!it.d } }];
           if (it.d) runs.push({ text: it.d, options: { fontSize: 15, color: C.text2 } });
           s.addText(runs, { x: M + 0.85, y, w: 7.9, h: rowH - 0.05, valign: "middle", margin: 0, isTextBox: true, objectName: `Item ${i + 1}` });
         }
-        await circleIcon(s, sd.icon, 9.85, 2.55, 2.6, HEX.surface, HEX.amberDeep);
+        await circleIcon(s, sd.icon, 9.85, 2.55, 2.6, SURF, HEX.amberDeep);
       } else if (L === "steps") {
         const n = sd.items.length, gap = 0.18;
         const w = (W - 2 * M - gap * (n - 1)) / n;
@@ -177,12 +193,12 @@ async function icon(name, color, size = 256) {
           const h = 2.0 + (2.4 * i) / (n - 1);
           const x = M + i * (w + gap), y = bottom - h;
           const hi = i === n - 1;
-          s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y, w, h, rectRadius: 0.12, fill: { color: hi ? HEX.amber : HEX.surface }, line: { type: "none" }, objectName: `Step ${i + 1}` });
+          s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y, w, h, rectRadius: 0.12, fill: { color: hi ? HIFILL : SURF }, line: { type: "none" }, objectName: `Step ${i + 1}` });
           s.addText(
             [
-              { text: String(i + 1).padStart(2, "0"), options: { fontSize: 28, bold: true, color: hi ? C.text1 : C.accent1, fontFace: THEME.headFontFace, breakLine: true } },
-              { text: it.h, options: { fontSize: 17, bold: true, color: hi ? C.text1 : C.text1, breakLine: true } },
-              { text: it.d, options: { fontSize: 13, color: hi ? C.text1 : C.text2 } },
+              { text: String(i + 1).padStart(2, "0"), options: { fontSize: 28, bold: true, color: hi ? (op ? C.accent2 : C.text1) : C.accent1, fontFace: THEME.headFontFace, breakLine: true } },
+              { text: it.h, options: { fontSize: 17, bold: true, color: hi ? HITXT : C.text1, breakLine: true } },
+              { text: it.d, options: { fontSize: 13, color: hi ? HITXT : C.text2 } },
             ],
             { x: x + 0.18, y: y + 0.15, w: w - 0.36, h: h - 0.3, valign: "top", margin: 0, isTextBox: true, paraSpaceAfter: 4 }
           );
@@ -194,7 +210,7 @@ async function icon(name, color, size = 256) {
         for (let i = 0; i < n; i++) {
           const it = sd.items[i], r = Math.floor(i / cols), c = i % cols;
           const x = M + c * (cw + gap), y = top + r * (ch + gap);
-          s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y, w: cw, h: ch, rectRadius: 0.12, fill: { color: HEX.surface }, line: { type: "none" }, objectName: `Card ${i + 1}` });
+          s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y, w: cw, h: ch, rectRadius: 0.12, fill: { color: SURF }, line: { type: "none" }, objectName: `Card ${i + 1}` });
           const runs = [
             { text: String(i + 1).padStart(2, "0"), options: { fontSize: n > 6 ? 18 : 22, bold: true, color: C.accent1, fontFace: THEME.headFontFace, breakLine: true } },
             { text: it.h, options: { fontSize: n > 6 ? 17 : 20, bold: true, color: C.text1, breakLine: !!it.d } },
@@ -208,11 +224,11 @@ async function icon(name, color, size = 256) {
         for (let i = 0; i < 2; i++) {
           const [it, hi] = sides[i];
           const x = M + i * (cw + gap);
-          s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y: top, w: cw, h: ch, rectRadius: 0.15, fill: { color: hi ? HEX.amber : HEX.surface }, line: { type: "none" }, objectName: hi ? "Right card" : "Left card" });
+          s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y: top, w: cw, h: ch, rectRadius: 0.15, fill: { color: hi ? HIFILL : SURF }, line: { type: "none" }, objectName: hi ? "Right card" : "Left card" });
           s.addText(
             [
-              { text: it.h, options: { fontSize: 28, bold: true, color: hi ? C.text1 : C.text1, fontFace: THEME.headFontFace, breakLine: true } },
-              { text: it.d.split(" · ").join("\n"), options: { fontSize: 20, color: hi ? C.text1 : C.text2 } },
+              { text: it.h, options: { fontSize: 28, bold: true, color: hi ? HITXT : C.text1, fontFace: THEME.headFontFace, breakLine: true } },
+              { text: it.d.split(" · ").join("\n"), options: { fontSize: 20, color: hi ? HITXT : C.text2 } },
             ],
             { x: x + 0.45, y: top + 0.4, w: cw - 0.9, h: ch - 0.8, valign: "top", margin: 0, isTextBox: true, paraSpaceAfter: 10 }
           );
@@ -222,10 +238,10 @@ async function icon(name, color, size = 256) {
         s.addText("VS", { x: vx, y: top + ch / 2 - 0.45, w: 0.9, h: 0.9, align: "center", valign: "middle", fontSize: 18, bold: true, color: C.accent1, margin: 0, isTextBox: true });
       } else if (L === "stat") {
         const long = sd.stat.length > 6;
-        s.addText(sd.stat, { x: M, y: top - 0.1, w: 9.5, h: 1.6, fontSize: long ? 60 : 100, bold: true, color: C.accent1, fontFace: THEME.headFontFace, margin: 0, valign: "middle", isTextBox: true, objectName: "Big stat" });
+        s.addText(sd.stat, { x: M, y: top - 0.1, w: 9.5, h: 1.6, fontSize: long ? 60 : 100, bold: true, color: op ? C.text1 : C.accent1, fontFace: THEME.headFontFace, margin: 0, valign: "middle", isTextBox: true, objectName: "Big stat" });
         s.addText(sd.body, { x: M, y: top + 1.6, w: 9.3, h: 0.95, fontSize: 18, color: C.text1, margin: 0, valign: "top", isTextBox: true });
-        await circleIcon(s, sd.icon, 10.6, 1.9, 2.0, HEX.surface, HEX.amberDeep);
-        if (sd.points) pointCards(s, sd.points, M, top + 2.7, 12.1, 1.8, false);
+        await circleIcon(s, sd.icon, 10.6, 1.9, 2.0, op ? HEX.ink : HEX.surface, op ? HEX.amber : HEX.amberDeep);
+        if (sd.points) pointCards(s, sd.points, M, top + 2.7, 12.1, 1.8, op);
       }
     }
   }

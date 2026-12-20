@@ -25,11 +25,13 @@ async function open() {
       await page.evaluate((t) => setTime(t), +a);
       await page.screenshot({ path: path.join(B, `still_${a}.jpg`), type: "jpeg", quality: 85 });
     }
-  } else if (mode === "segment") {
-    const i = +args[0], n = +args[1];
+  } else if (mode === "segment" || mode === "range") {
+    // segment <i> <n>: i-th of n equal parts; range <i> <from_s> <to_s>: a time window
+    const i = +args[0];
     const frames = Math.round(total * FPS);
-    const per = Math.ceil(frames / n);
-    const f0 = i * per, f1 = Math.min(frames, f0 + per);
+    let f0, f1;
+    if (mode === "segment") { const per = Math.ceil(frames / +args[1]); f0 = i * per; f1 = Math.min(frames, f0 + per); }
+    else { f0 = Math.round(+args[1] * FPS); f1 = Math.min(frames, Math.round(+args[2] * FPS)); }
     const ff = spawn("ffmpeg", ["-y", "-loglevel", "error", "-f", "image2pipe", "-framerate", String(FPS), "-c:v", "mjpeg", "-i", "-",
       "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-pix_fmt", "yuv420p", "-r", String(FPS), path.join(B, `seg_${i}.mp4`)],
       { stdio: ["pipe", "inherit", "inherit"] });

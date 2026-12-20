@@ -6,29 +6,23 @@ const React = require("react");
 const ReactDOMServer = require("react-dom/server");
 const fa = require("react-icons/fa");
 const content = require("./content.js");
-// The narration of each slide is exactly that slide's speaker notes in the deck,
-// so the video and the presentation stay linked word for word.
-const SAY = content.parts.flatMap((p) => p.slides.map((s) => s.notes));
-
+// Each slide is narrated block by block: `lead` while the title/body appear, then each
+// block's `say` exactly while that block appears. The deck's speaker notes hold the same text.
 const OUT = path.join(__dirname, "build");
 fs.mkdirSync(OUT, { recursive: true });
 
-// ── timing (seconds): 24 intro + 9 × 4 part cards + 54 slides + 14 outro = 1200 (20:00)
-// Slide durations are proportional to the length of each slide's narration.
-const T = { intro: 24, card: 4, outro: 14, total: 1200 };
 const FPS = 25;
-const slideBudget = T.total - T.intro - T.outro - 9 * T.card;
-const words = SAY.map((x) => x.split(/\s+/).length);
-const wsum = words.reduce((a, b) => a + b, 0);
-const DUR = words.map((w) => Math.round(((slideBudget * w) / wsum) * FPS) / FPS);
-DUR[DUR.length - 1] = +(slideBudget - DUR.slice(0, -1).reduce((a, b) => a + b, 0)).toFixed(2);
-let slideIdx = 0;
-// Optional: scene start times measured from the recorded voice-over (sync.json),
-// so every slide change lands exactly where the narration of that slide begins.
+const RATE = 2.45; // spoken words per second (measured from the earlier recording)
+const GAP = 0.7; // pause after each spoken segment
+const q = (x) => Math.round(x * FPS) / FPS;
+const segDur = (text) => q(text.split(/\s+/).length / RATE + GAP);
+const T = { card: 4 };
+const blocksOf = (sd) => sd.items || sd.points || [sd.left, sd.right];
+// Optional: timings measured from the recorded voice-over (sync.json):
+//   { scenes: [{ start, blocks: [t, ...] }, ...], total }  (block times are scene-local)
 const SYNC_FILE = path.join(__dirname, "sync.json");
 const SYNC = fs.existsSync(SYNC_FILE) ? JSON.parse(fs.readFileSync(SYNC_FILE, "utf8")) : null;
-const sceneDur = (n, fallback) =>
-  SYNC ? +(((SYNC.starts[n + 1] ?? SYNC.total) - SYNC.starts[n])).toFixed(2) : fallback;
+let slideIdx = 0;
 
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 const svg = (name) => ReactDOMServer.renderToStaticMarkup(React.createElement(fa[name], { size: "1em" }));
@@ -36,14 +30,20 @@ const pad = (n) => String(n).padStart(2, "0");
 const fmt = (s) => `${pad(Math.floor(s / 60))}:${pad(Math.floor(s % 60))}`;
 
 // element helper: a = animation, i = entrance time (s, scene-local)
-const el = (tag, cls, a, i, inner, extra = "") =>
-  `<${tag} class="${cls}" data-a="${a}" data-i="${i}" ${extra}>${inner}</${tag}>`;
+// Blocks (rows, cards, steps, points, compare sides) get a light sweep and a spotlight.
+const BLOCK = ["row", "gcard", "step", "pt", "cside"];
+const el = (tag, cls, a, i, inner, extra = "") => {
+  const b = BLOCK.includes(cls.split(" ")[0]);
+  return `<${tag} class="${cls}${b ? " blk" : ""}" data-a="${a}" data-i="${i}"${b ? ' data-b="1"' : ""} ${extra}>${inner}${b && cls.split(" ")[0] !== "row" ? '<i class="shine"></i>' : ""}</${tag}>`;
+};
 
+const words3d = (text, t0) =>
+  esc(text).split(" ").map((w, k) => `<span class="w" data-a="word" data-i="${(t0 + k * 0.07).toFixed(2)}">${w}</span>`).join(" ");
 const scenes = [];
 const script = [];
 let t = 0;
 function addScene(kind, dur, html, meta) {
-  dur = sceneDur(scenes.length, dur);
+  if (SYNC) dur = +((SYNC.scenes[scenes.length + 1]?.start ?? SYNC.total) - SYNC.scenes[scenes.length].start).toFixed(2);
   scenes.push(`<section class="scene ${kind.split(" ").map((k) => "k-" + k).join(" ")}" data-start="${t}" data-dur="${dur}" data-part="${meta.part ?? -1}" data-slide="${meta.deckNo ?? ""}"><div class="cam">${html}</div></section>`);
   script.push({ start: t, end: t + dur, ...meta });
   t += dur;
@@ -52,7 +52,7 @@ function addScene(kind, dur, html, meta) {
 // ── intro
 addScene(
   "intro",
-  T.intro,
+  Math.max(14, segDur(content.intro.say) + 1),
   `<div class="center">
      ${el("div", "crown", "pop", 0.4, svg("FaCrown"))}
      ${el("div", "kicker", "up", 1.0, "JOHN C. MAXWELL")}
@@ -60,19 +60,19 @@ addScene(
      ${el("div", "amp", "up", 2.6, "&amp; Developing the Leaders Around You")}
      ${el("div", "chips", "up", 3.6, `<span>9 Parts</span><span>20 Chapters</span><span>54 Slides</span>`)}
    </div>`,
-  { label: "Intro", say: content.intro.notes, part: -1 }
+  { label: "Intro", say: content.intro.say, part: -1 }
 );
 
 content.parts.forEach((part, pi) => {
   const pn = pad(pi + 1);
   addScene(
     "card",
-    T.card,
+    Math.max(T.card, segDur(part.say) + 0.5),
     `<div class="cardwrap">
        ${el("div", "bignum", "pop", 0.1, pn)}
        <div class="cardtext">
          ${el("div", "kicker", "up", 0.35, `PART ${pi + 1} OF 9`)}
-         ${el("h2", "cardtitle", "up", 0.55, esc(part.title))}
+         <h2 class="cardtitle">${words3d(part.title, 0.45)}</h2>
          ${el("div", "chapters", "up", 0.85, esc(part.chapters))}
        </div>
      </div>`,
@@ -80,29 +80,39 @@ content.parts.forEach((part, pi) => {
   );
 
   part.slides.forEach((sd, si) => {
-    const dur = sceneDur(scenes.length, DUR[slideIdx]), say = SAY[slideIdx], deckNo = slideIdx + 2;
+    const deckNo = slideIdx + 2;
     slideIdx++;
-    const pointsHtml = (pts, t0, gap) =>
-      pts ? `<div class="points">${pts.map((pt, i) => el("div", "pt", "up", t0 + i * gap, `<div class="h">${esc(pt.h)}</div><div class="d">${esc(pt.d)}</div>`)).join("")}</div>` : "";
-    const head = `${el("div", "kicker", "up", 0.15, esc(sd.kicker.toUpperCase()))}${el("h2", "title", "up", 0.35, esc(sd.title))}`;
+    // block timing: lead first, then one segment per block (or measured from the voice)
+    const blocks = blocksOf(sd);
+    const segs = [sd.lead, ...blocks.map((b) => b.say)];
+    let acc = 0.3;
+    const est = segs.map((x) => { const st = acc; acc += segDur(x); return q(st); });
+    const sy = SYNC && SYNC.scenes[scenes.length];
+    const BT = blocks.map((_, i) => (sy ? sy.blocks[i] : est[i + 1]));
+    const dur = q(acc + 0.4);
+    const say = segs.join(" ");
+    const sayParts = segs.map((x, i) => ({ t: i === 0 ? 0 : BT[i - 1], h: i === 0 ? sd.title : blocks[i - 1].h, x }));
+    const op = si === 0 ? " opener" : "";
+    const pointsHtml = (pts) =>
+      pts ? `<div class="points">${pts.map((pt, i) => el("div", "pt", "up", BT[i], `<div class="h">${esc(pt.h)}</div><div class="d">${esc(pt.d)}</div>`)).join("")}</div>` : "";
+    const head = `${el("div", "kicker", "up", 0.15, esc(sd.kicker.toUpperCase()))}${`<h2 class="title">${words3d(sd.title, 0.3)}</h2>`}`;
     let body = "";
     const L = sd.layout;
-    if (L === "statement" || L === "takeaway") {
+    if (L === "statement") {
       body = `<div class="stmt">
           ${el("div", "bigicon", "pop", 0.2, svg(sd.icon))}
           <div>
             ${el("div", "kicker", "up", 0.5, esc(sd.kicker.toUpperCase()))}
-            ${el("h2", "stitle", "up", 0.8, esc(sd.title))}
+            <h2 class="stitle">${words3d(sd.title, 0.6)}</h2>
             ${el("p", "sbody", "up", 1.6, esc(sd.body))}
-          </div></div>${pointsHtml(sd.points, dur * 0.3, dur * 0.18)}`;
-      addScene(L, dur, body, { label: `Slide ${deckNo} · ${sd.title}`, say, part: pi, slide: si, deckNo });
+          </div></div>${pointsHtml(sd.points)}`;
+      addScene(L + op, dur, body, { label: `Slide ${deckNo} · ${sd.title}`, say, sayParts, part: pi, slide: si, deckNo });
       return;
     }
     if (L === "list") {
-      const step = (dur * 0.62) / sd.items.length;
       body = `${head}<div class="listwrap"><div class="list">${sd.items
         .map((it, i) =>
-          el("div", "row", "left", 1.2 + i * step,
+          el("div", "row", "left", BT[i],
             `<div class="num">${i + 1}</div><div><div class="h">${esc(it.h)}</div>${it.d ? `<div class="d">${esc(it.d)}</div>` : ""}</div>`)
         )
         .join("")}</div>${el("div", "sideicon", "pop", 0.6, svg(sd.icon))}</div>`;
@@ -110,17 +120,16 @@ content.parts.forEach((part, pi) => {
       const n = sd.items.length;
       body = `${head}<div class="steps n${n}">${sd.items
         .map((it, i) =>
-          el("div", `step${i === n - 1 ? " hi" : ""}`, "grow", 1.2 + i * ((dur * 0.62) / n),
+          el("div", `step${i === n - 1 ? " hi" : ""}`, "grow", BT[i],
             `<div class="sn">${pad(i + 1)}</div><div class="h">${esc(it.h)}</div><div class="d">${esc(it.d)}</div>`,
             `style="height:${36 + (52 * i) / (n - 1)}%"`)
         )
         .join("")}</div>`;
     } else if (L === "grid") {
       const n = sd.items.length;
-      const step = (dur * 0.62) / n;
       body = `${head}<div class="grid g${n}">${sd.items
         .map((it, i) =>
-          el("div", "gcard", "pop", 1.2 + i * step,
+          el("div", "gcard", "pop", BT[i],
             `<div class="sn">${pad(i + 1)}</div><div class="h">${esc(it.h)}</div>${it.d ? `<div class="d">${esc(it.d)}</div>` : ""}`)
         )
         .join("")}</div>`;
@@ -128,9 +137,9 @@ content.parts.forEach((part, pi) => {
       const side = (it, hi) =>
         `<div class="h">${esc(it.h)}</div>${it.d.split(" · ").map((x) => `<div class="d">${esc(x)}</div>`).join("")}`;
       body = `${head}<div class="compare">
-          ${el("div", "cside", "left", 1.2, side(sd.left))}
-          ${el("div", "vs", "pop", dur * 0.42, "VS")}
-          ${el("div", "cside hi", "right", dur * 0.47, side(sd.right))}
+          ${el("div", "cside", "left", BT[0], side(sd.left))}
+          ${el("div", "vs", "spin", Math.max(BT[0] + 0.5, BT[1] - 0.6), "VS")}
+          ${el("div", "cside hi", "right", BT[1], side(sd.right))}
         </div>`;
     } else if (L === "stat") {
       const toks = sd.stat.split(" ");
@@ -138,15 +147,15 @@ content.parts.forEach((part, pi) => {
       body = `${head}<div class="statwrap"><div>
           <div class="stat">${statHtml}</div>
           ${el("p", "sbody dark", "up", 1.0 + toks.length * 0.5 + 0.6, esc(sd.body))}
-        </div>${el("div", "sideicon small", "pop", 0.6, svg(sd.icon))}</div>${pointsHtml(sd.points, dur * 0.35, dur * 0.17)}`;
+        </div>${el("div", "sideicon small", "pop", 0.6, svg(sd.icon))}</div>${pointsHtml(sd.points)}`;
     }
-    addScene(`content ${L}`, dur, body, { label: `Slide ${deckNo} · ${sd.title}`, say, part: pi, slide: si, deckNo });
+    addScene(`content ${L}${op}`, dur, body, { label: `Slide ${deckNo} · ${sd.title}`, say, sayParts, part: pi, slide: si, deckNo });
   });
 });
 
 addScene(
   "outro",
-  T.outro,
+  Math.max(12, segDur(content.outro.say) + 1),
   `<div class="center">
      ${el("div", "crown", "pop", 0.3, svg("FaFlagCheckered"))}
      ${el("h1", "mega", "up", 0.8, "Develop the leader within you.")}
@@ -170,6 +179,7 @@ html,body{width:1920px;height:1080px;overflow:hidden;background:var(--bg);font-f
 .scene{position:absolute;inset:0;display:none}
 .cam{position:absolute;inset:0;padding:110px 120px 130px;transform-origin:60% 50%}
 [data-a]{opacity:0;will-change:transform,opacity}
+.w{display:inline-block}
 .kicker{font-size:24px;font-weight:700;letter-spacing:.22em;color:var(--amberDeep)}
 .title{font-size:72px;font-weight:700;margin-top:14px;line-height:1.08}
 /* intro/outro */
@@ -186,23 +196,34 @@ html,body{width:1920px;height:1080px;overflow:hidden;background:var(--bg);font-f
 .bignum{font-size:420px;font-weight:700;line-height:.8;color:var(--amber)}
 .cardtitle{font-size:96px;line-height:1.05;margin:16px 0 18px;font-weight:700;max-width:1050px}
 .chapters{font-size:34px;color:var(--muted)}
-/* statement / takeaway */
+/* statement */
 .stmt{display:flex;gap:60px;align-items:flex-start}
-.k-statement .cam,.k-takeaway .cam{display:flex;flex-direction:column;align-items:stretch;justify-content:center;padding-bottom:150px}
+.k-statement .cam{display:flex;flex-direction:column;align-items:stretch;justify-content:center;padding-bottom:150px}
 .points{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:56px;margin-left:260px}
 .k-content .points{margin-left:0}
 .pt{background:var(--surface);border-radius:22px;padding:30px 34px;min-height:220px}
-.k-takeaway .pt{background:var(--bg)}
 .pt .h{font-size:34px;font-weight:700;line-height:1.15}
 .pt .d{font-size:27px;color:var(--muted);margin-top:12px;line-height:1.35}
 .bigicon{flex:none;width:180px;height:180px;border-radius:50%;background:var(--amber);color:var(--ink);font-size:96px;display:flex;align-items:center;justify-content:center}
 .stitle{font-size:74px;line-height:1.08;margin:14px 0 26px;font-weight:700;max-width:1400px}
 .sbody{font-size:38px;line-height:1.35;color:var(--muted);max-width:1400px}
-.k-takeaway .sbody{color:var(--ink)}
 .sbody.dark{color:var(--ink);max-width:1250px;margin-top:22px;font-size:34px}
-.k-takeaway{background:var(--amber)}
-.k-takeaway .bigicon{background:var(--ink);color:var(--amber)}
-.k-takeaway .kicker{color:var(--ink)}
+/* block motion: shine sweep + spotlight (driven by --hl from the timeline) */
+.blk{position:relative;--hl:0;--glow:245,166,35;box-shadow:0 0 0 calc(var(--hl)*5px) rgba(var(--glow),calc(var(--hl)*.95)),0 calc(var(--hl)*22px) calc(var(--hl)*48px) rgba(var(--glow),calc(var(--hl)*.35))}
+.row.blk{box-shadow:none;border-radius:18px;padding:6px 14px 6px 6px;margin-left:-6px;background:rgba(245,166,35,calc(var(--hl)*.12))}
+.row .num{background:color-mix(in srgb,var(--amber) calc(var(--hl)*100%),transparent);color:var(--amberDeep)}
+.gcard,.step,.pt,.cside{overflow:hidden}
+.shine{position:absolute;top:-20%;bottom:-20%;left:0;width:45%;pointer-events:none;opacity:0;
+  background:linear-gradient(100deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.75) 50%,rgba(255,255,255,0) 100%)}
+.k-opener .blk{--glow:21,23,31}
+/* first slide of each part: amber background */
+.k-opener{background:var(--amber)}
+.k-opener .kicker,.k-opener .sbody,.k-opener .stat{color:var(--ink)}
+.k-opener .bigicon,.k-opener .sideicon{background:var(--ink);color:var(--amber)}
+.k-opener .pt,.k-opener .gcard,.k-opener .step,.k-opener .cside{background:var(--bg)}
+.k-opener .step.hi,.k-opener .cside.hi{background:var(--ink);color:#fff}
+.k-opener .step.hi .sn{color:var(--amber)}
+.k-opener .step.hi .d,.k-opener .cside.hi .d{color:#E6E7EC}
 /* list */
 .listwrap{display:flex;justify-content:space-between;align-items:center;margin-top:44px}
 .list{display:flex;flex-direction:column;gap:26px;max-width:1290px}
@@ -259,7 +280,7 @@ ${scenes.join("\n")}
 <script>
 const TOTAL=${TOTAL}, PARTS=${JSON.stringify(partNames)}, PSTART=[], PEND=[];
 const scenes=[...document.querySelectorAll('.scene')].map(s=>({el:s,start:+s.dataset.start,dur:+s.dataset.dur,part:+s.dataset.part,slide:s.dataset.slide,
-  amber:s.classList.contains('k-takeaway'),cam:s.querySelector('.cam'),items:[...s.querySelectorAll('[data-a]')].map(e=>({e,a:e.dataset.a,i:+e.dataset.i}))}));
+  amber:s.classList.contains('k-opener'),cam:s.querySelector('.cam'),items:[...s.querySelectorAll('[data-a]')].map(e=>({e,a:e.dataset.a,i:+e.dataset.i,b:!!e.dataset.b,shine:e.querySelector(':scope > .shine')}))}));
 scenes.forEach(s=>{if(s.part>=0&&s.part<9){if(PSTART[s.part]==null)PSTART[s.part]=s.start;PEND[s.part]=s.start+s.dur;}});
 document.querySelectorAll('.stat').forEach(s=>{if(s.textContent.length>7)s.classList.add('long')});
 const rings=[...document.querySelectorAll('.ring')], glow=document.getElementById('glow');
@@ -280,16 +301,35 @@ window.setTime=function(t){
     s.el.style.display='block';
     const fin=clamp(lt/0.4), fout=clamp((s.dur-lt)/0.35);
     s.el.style.opacity=Math.min(eo(fin),fout).toFixed(3);
-    s.cam.style.transform='scale('+(1+0.03*lt/s.dur).toFixed(4)+')';
+    const tin=1-eo(clamp(lt/0.55)), tout=1-clamp((s.dur-lt)/0.35);
+    s.cam.style.transform='translateX('+(tin*90-tout*60).toFixed(1)+'px) scale('+(1+0.03*lt/s.dur).toFixed(4)+')';
+    s.cam.style.filter=(tin>0.001||tout>0.001)?'blur('+((tin+tout)*9).toFixed(2)+'px)':'none';
     if(s.amber) amber=true; curPart=s.part; curSlide=s.slide;
+    // which block is being explained right now (spotlight)
+    const blks=s.items.filter(x=>x.b);
     for(const it of s.items){
-      const p=clamp((lt-it.i)/0.7), e=eo(p), st=it.e.style;
-      st.opacity=e.toFixed(3);
-      if(it.a==='up') st.transform='translateY('+((1-e)*40).toFixed(1)+'px)';
-      else if(it.a==='left') st.transform='translateX('+((1-e)*-70).toFixed(1)+'px)';
-      else if(it.a==='right') st.transform='translateX('+((1-e)*70).toFixed(1)+'px)';
-      else if(it.a==='pop') st.transform='scale('+(0.6+0.4*eb(clamp((lt-it.i)/0.6))).toFixed(3)+')';
-      else if(it.a==='grow') st.transform='scaleY('+(0.15+0.85*e).toFixed(3)+')';
+      const raw=(lt-it.i)/0.9, p=clamp(raw), e=eo(p), b=eb(p), st=it.e.style;
+      st.opacity=clamp(raw*1.8).toFixed(3);
+      let tf='';
+      if(it.a==='up') tf='perspective(1400px) translateY('+((1-e)*70).toFixed(1)+'px) rotateX('+((1-e)*-25).toFixed(1)+'deg)';
+      else if(it.a==='left') tf='perspective(1400px) translateX('+((1-e)*-180).toFixed(1)+'px) rotateY('+((1-e)*40).toFixed(1)+'deg)';
+      else if(it.a==='right') tf='perspective(1400px) translateX('+((1-e)*180).toFixed(1)+'px) rotateY('+((1-e)*-40).toFixed(1)+'deg)';
+      else if(it.a==='pop') tf='perspective(1400px) translateY('+((1-e)*90).toFixed(1)+'px) rotateX('+((1-e)*-55).toFixed(1)+'deg) scale('+(0.72+0.28*b).toFixed(3)+')';
+      else if(it.a==='grow') tf='scaleY('+(0.04+0.96*b).toFixed(3)+')';
+      else if(it.a==='word') tf='perspective(900px) translateY('+((1-e)*55).toFixed(1)+'px) rotateX('+((1-e)*-80).toFixed(1)+'deg)';
+      else if(it.a==='spin') tf='rotate('+((1-e)*-540).toFixed(1)+'deg) scale('+b.toFixed(3)+')';
+      st.filter=p<1?'blur('+((1-e)*10).toFixed(2)+'px)':'none';
+      if(it.b){
+        const k=blks.indexOf(it), nx=blks[k+1];
+        let hl=clamp((lt-it.i-0.5)/0.4);
+        if(nx) hl*=clamp(1-(lt-nx.i)/0.4);
+        hl=Math.max(0,hl); st.setProperty('--hl',hl.toFixed(3));
+        if(it.a!=='grow') tf+=' translateY('+(-6*hl).toFixed(2)+'px) scale('+(1+0.02*hl).toFixed(4)+')';
+        const sh=it.shine; if(sh){const sp=clamp((lt-it.i-0.45)/0.9);
+          sh.style.opacity=(sp>0&&sp<1?Math.sin(Math.PI*sp):0).toFixed(3);
+          sh.style.transform='translateX('+(-120+380*sp).toFixed(1)+'%) skewX(-18deg)';}
+      }
+      st.transform=tf;
     }
   }
   document.body.classList.toggle('amberbg',amber);
@@ -305,15 +345,18 @@ fs.writeFileSync(path.join(OUT, "timeline.json"), JSON.stringify({ total: TOTAL,
 
 // ── voice-over script (Arabic, timed)
 let md = `# سكريبت الفيديو: Developing the Leader Within You\n\n`;
-const dmin = Math.min(...DUR).toFixed(0), dmax = Math.max(...DUR).toFixed(0);
 md += `**المدة:** ${fmt(TOTAL)} · **الكتابة على الشاشة:** إنجليزي · **التعليق الصوتي:** مصري\n\n`;
-md += `> سجّل كل مقطع في الوقت اللي قدامه. كل سلايد من ${dmin} لـ ${dmax} ثانية حسب كمية البيانات، وكارت بداية كل جزء ٤ ثواني.\n`;
-md += `> رقم السلايد مكتوب جنب كل مقطع وظاهر تحت في الفيديو، والكلام هو نفسه الـ Notes بتاعة السلايد ده في البريزنتيشن.\n\n`;
+md += `> كل سلايد متقسم بلوكات. أول فقرة بتتقال وعنوان السلايد بيظهر، وبعدها كل فقرة بتتقال في نفس لحظة ظهور البلوك المكتوب اسمه قدامها.\n`;
+md += `> الوقت اللي قدام كل فقرة تقريبي. سجّل براحتك وبنفس الترتيب، وسيب سكتة صغيرة بين كل فقرة والتانية، وأنا هظبط ظهور كل بلوك على صوتك.\n`;
+md += `> رقم السلايد مكتوب جنب كل سلايد وظاهر تحت في الفيديو، والكلام هو نفسه الـ Notes بتاعة السلايد في البريزنتيشن.\n\n`;
 let lastPart = null;
 for (const s of script) {
   if (s.part !== lastPart && s.part >= 0 && s.part < 9) md += `\n## الجزء ${s.part + 1}: ${content.parts[s.part].title}\n\n`;
   lastPart = s.part;
-  md += `**[${fmt(s.start)} – ${fmt(s.end)}] ${s.label}**\n\n${s.say}\n\n`;
+  md += `### [${fmt(s.start)}] ${s.label}\n\n`;
+  if (s.sayParts) for (const sp of s.sayParts) md += `- **[${fmt(s.start + sp.t)}] ${sp.h}:** ${sp.x}\n`;
+  else md += `${s.say}\n`;
+  md += `\n`;
 }
 fs.writeFileSync(path.join(__dirname, "Script_AR.md"), md);
 console.log("scenes", script.length, "total", TOTAL, "s");
