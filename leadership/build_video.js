@@ -23,6 +23,12 @@ const wsum = words.reduce((a, b) => a + b, 0);
 const DUR = words.map((w) => Math.round(((slideBudget * w) / wsum) * FPS) / FPS);
 DUR[DUR.length - 1] = +(slideBudget - DUR.slice(0, -1).reduce((a, b) => a + b, 0)).toFixed(2);
 let slideIdx = 0;
+// Optional: scene start times measured from the recorded voice-over (sync.json),
+// so every slide change lands exactly where the narration of that slide begins.
+const SYNC_FILE = path.join(__dirname, "sync.json");
+const SYNC = fs.existsSync(SYNC_FILE) ? JSON.parse(fs.readFileSync(SYNC_FILE, "utf8")) : null;
+const sceneDur = (n, fallback) =>
+  SYNC ? +(((SYNC.starts[n + 1] ?? SYNC.total) - SYNC.starts[n])).toFixed(2) : fallback;
 
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 const svg = (name) => ReactDOMServer.renderToStaticMarkup(React.createElement(fa[name], { size: "1em" }));
@@ -37,6 +43,7 @@ const scenes = [];
 const script = [];
 let t = 0;
 function addScene(kind, dur, html, meta) {
+  dur = sceneDur(scenes.length, dur);
   scenes.push(`<section class="scene ${kind.split(" ").map((k) => "k-" + k).join(" ")}" data-start="${t}" data-dur="${dur}" data-part="${meta.part ?? -1}" data-slide="${meta.deckNo ?? ""}"><div class="cam">${html}</div></section>`);
   script.push({ start: t, end: t + dur, ...meta });
   t += dur;
@@ -73,7 +80,7 @@ content.parts.forEach((part, pi) => {
   );
 
   part.slides.forEach((sd, si) => {
-    const dur = DUR[slideIdx], say = SAY[slideIdx], deckNo = slideIdx + 2;
+    const dur = sceneDur(scenes.length, DUR[slideIdx]), say = SAY[slideIdx], deckNo = slideIdx + 2;
     slideIdx++;
     const pointsHtml = (pts, t0, gap) =>
       pts ? `<div class="points">${pts.map((pt, i) => el("div", "pt", "up", t0 + i * gap, `<div class="h">${esc(pt.h)}</div><div class="d">${esc(pt.d)}</div>`)).join("")}</div>` : "";
