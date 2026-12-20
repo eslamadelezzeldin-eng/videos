@@ -6,14 +6,16 @@ const React = require("react");
 const ReactDOMServer = require("react-dom/server");
 const fa = require("react-icons/fa");
 const content = require("./content.js");
-const SAY = require("./say15.js");
+// The narration of each slide is exactly that slide's speaker notes in the deck,
+// so the video and the presentation stay linked word for word.
+const SAY = content.parts.flatMap((p) => p.slides.map((s) => s.notes));
 
 const OUT = path.join(__dirname, "build");
 fs.mkdirSync(OUT, { recursive: true });
 
-// ── timing (seconds): 12 intro + 9 × 4 part cards + 54 slides + 12 outro = 900 (15:00)
+// ── timing (seconds): 24 intro + 9 × 4 part cards + 54 slides + 14 outro = 1200 (20:00)
 // Slide durations are proportional to the length of each slide's narration.
-const T = { intro: 12, card: 4, outro: 12, total: 900 };
+const T = { intro: 24, card: 4, outro: 14, total: 1200 };
 const FPS = 25;
 const slideBudget = T.total - T.intro - T.outro - 9 * T.card;
 const words = SAY.map((x) => x.split(/\s+/).length);
@@ -35,7 +37,7 @@ const scenes = [];
 const script = [];
 let t = 0;
 function addScene(kind, dur, html, meta) {
-  scenes.push(`<section class="scene ${kind.split(" ").map((k) => "k-" + k).join(" ")}" data-start="${t}" data-dur="${dur}" data-part="${meta.part ?? -1}"><div class="cam">${html}</div></section>`);
+  scenes.push(`<section class="scene ${kind.split(" ").map((k) => "k-" + k).join(" ")}" data-start="${t}" data-dur="${dur}" data-part="${meta.part ?? -1}" data-slide="${meta.deckNo ?? ""}"><div class="cam">${html}</div></section>`);
   script.push({ start: t, end: t + dur, ...meta });
   t += dur;
 }
@@ -51,7 +53,7 @@ addScene(
      ${el("div", "amp", "up", 2.6, "&amp; Developing the Leaders Around You")}
      ${el("div", "chips", "up", 3.6, `<span>9 Parts</span><span>20 Chapters</span><span>54 Slides</span>`)}
    </div>`,
-  { label: "Intro", say: content.intro.say, part: -1 }
+  { label: "Intro", say: content.intro.notes, part: -1 }
 );
 
 content.parts.forEach((part, pi) => {
@@ -71,7 +73,7 @@ content.parts.forEach((part, pi) => {
   );
 
   part.slides.forEach((sd, si) => {
-    const dur = DUR[slideIdx], say = SAY[slideIdx];
+    const dur = DUR[slideIdx], say = SAY[slideIdx], deckNo = slideIdx + 2;
     slideIdx++;
     const pointsHtml = (pts, t0, gap) =>
       pts ? `<div class="points">${pts.map((pt, i) => el("div", "pt", "up", t0 + i * gap, `<div class="h">${esc(pt.h)}</div><div class="d">${esc(pt.d)}</div>`)).join("")}</div>` : "";
@@ -86,7 +88,7 @@ content.parts.forEach((part, pi) => {
             ${el("h2", "stitle", "up", 0.8, esc(sd.title))}
             ${el("p", "sbody", "up", 1.6, esc(sd.body))}
           </div></div>${pointsHtml(sd.points, dur * 0.3, dur * 0.18)}`;
-      addScene(L, dur, body, { label: `${sd.title}`, say, part: pi, slide: si });
+      addScene(L, dur, body, { label: `Slide ${deckNo} · ${sd.title}`, say, part: pi, slide: si, deckNo });
       return;
     }
     if (L === "list") {
@@ -131,7 +133,7 @@ content.parts.forEach((part, pi) => {
           ${el("p", "sbody dark", "up", 1.0 + toks.length * 0.5 + 0.6, esc(sd.body))}
         </div>${el("div", "sideicon small", "pop", 0.6, svg(sd.icon))}</div>${pointsHtml(sd.points, dur * 0.35, dur * 0.17)}`;
     }
-    addScene(`content ${L}`, dur, body, { label: sd.title, say, part: pi, slide: si });
+    addScene(`content ${L}`, dur, body, { label: `Slide ${deckNo} · ${sd.title}`, say, part: pi, slide: si, deckNo });
   });
 });
 
@@ -238,7 +240,7 @@ html,body{width:1920px;height:1080px;overflow:hidden;background:var(--bg);font-f
 .stat.long{font-size:120px}
 /* HUD */
 #hud{position:absolute;left:120px;right:120px;bottom:48px;height:40px;display:flex;align-items:center;gap:30px}
-#hudlabel{font-size:22px;font-weight:600;color:var(--muted);white-space:nowrap;min-width:520px}
+#hudlabel{font-size:22px;font-weight:600;color:var(--muted);white-space:nowrap;min-width:640px}
 #bars{flex:1;display:flex;gap:10px}
 #bars div{flex:1;height:8px;border-radius:4px;background:var(--surface);overflow:hidden}
 #bars i{display:block;height:100%;width:0;background:var(--amber)}
@@ -249,7 +251,7 @@ ${scenes.join("\n")}
 <div id="hud"><div id="hudlabel"></div><div id="bars">${partNames.map(() => "<div><i></i></div>").join("")}</div></div>
 <script>
 const TOTAL=${TOTAL}, PARTS=${JSON.stringify(partNames)}, PSTART=[], PEND=[];
-const scenes=[...document.querySelectorAll('.scene')].map(s=>({el:s,start:+s.dataset.start,dur:+s.dataset.dur,part:+s.dataset.part,
+const scenes=[...document.querySelectorAll('.scene')].map(s=>({el:s,start:+s.dataset.start,dur:+s.dataset.dur,part:+s.dataset.part,slide:s.dataset.slide,
   amber:s.classList.contains('k-takeaway'),cam:s.querySelector('.cam'),items:[...s.querySelectorAll('[data-a]')].map(e=>({e,a:e.dataset.a,i:+e.dataset.i}))}));
 scenes.forEach(s=>{if(s.part>=0&&s.part<9){if(PSTART[s.part]==null)PSTART[s.part]=s.start;PEND[s.part]=s.start+s.dur;}});
 document.querySelectorAll('.stat').forEach(s=>{if(s.textContent.length>7)s.classList.add('long')});
@@ -264,7 +266,7 @@ window.setTime=function(t){
   rings.forEach((r,i)=>{const ph=((t*0.06+i/5)%1); const d=300+ph*1500; r.style.width=r.style.height=d+'px';
     r.style.left=(cx-d/2)+'px'; r.style.top=(cy-d/2)+'px'; r.style.opacity=(0.35*(1-ph)).toFixed(3);});
   glow.style.left=(cx-550)+'px'; glow.style.top=(cy-550)+'px';
-  let amber=false, curPart=-1;
+  let amber=false, curPart=-1, curSlide='';
   for(const s of scenes){
     const lt=t-s.start;
     if(lt<0||lt>=s.dur){s.el.style.display='none';continue;}
@@ -272,7 +274,7 @@ window.setTime=function(t){
     const fin=clamp(lt/0.4), fout=clamp((s.dur-lt)/0.35);
     s.el.style.opacity=Math.min(eo(fin),fout).toFixed(3);
     s.cam.style.transform='scale('+(1+0.03*lt/s.dur).toFixed(4)+')';
-    if(s.amber) amber=true; curPart=s.part;
+    if(s.amber) amber=true; curPart=s.part; curSlide=s.slide;
     for(const it of s.items){
       const p=clamp((lt-it.i)/0.7), e=eo(p), st=it.e.style;
       st.opacity=e.toFixed(3);
@@ -285,7 +287,7 @@ window.setTime=function(t){
   }
   document.body.classList.toggle('amberbg',amber);
   const showHud=curPart>=0&&curPart<9; hud.style.opacity=showHud?1:0;
-  if(showHud) label.textContent='PART '+(curPart+1)+' / 9  ·  '+PARTS[curPart];
+  if(showHud) label.textContent='PART '+(curPart+1)+' / 9  ·  '+PARTS[curPart]+(curSlide?'  ·  SLIDE '+curSlide:'');
   bars.forEach((b,i)=>{b.style.width=(clamp((t-PSTART[i])/(PEND[i]-PSTART[i]))*100).toFixed(2)+'%'});
 };
 window.TOTAL=TOTAL; setTime(0);
@@ -296,8 +298,10 @@ fs.writeFileSync(path.join(OUT, "timeline.json"), JSON.stringify({ total: TOTAL,
 
 // ── voice-over script (Arabic, timed)
 let md = `# سكريبت الفيديو: Developing the Leader Within You\n\n`;
+const dmin = Math.min(...DUR).toFixed(0), dmax = Math.max(...DUR).toFixed(0);
 md += `**المدة:** ${fmt(TOTAL)} · **الكتابة على الشاشة:** إنجليزي · **التعليق الصوتي:** مصري\n\n`;
-md += `> سجّل كل مقطع في الوقت اللي قدامه. كل سلايد من ١٣ لـ ٢١ ثانية حسب كمية البيانات، وكارت بداية كل جزء ٤ ثواني.\n\n`;
+md += `> سجّل كل مقطع في الوقت اللي قدامه. كل سلايد من ${dmin} لـ ${dmax} ثانية حسب كمية البيانات، وكارت بداية كل جزء ٤ ثواني.\n`;
+md += `> رقم السلايد مكتوب جنب كل مقطع وظاهر تحت في الفيديو، والكلام هو نفسه الـ Notes بتاعة السلايد ده في البريزنتيشن.\n\n`;
 let lastPart = null;
 for (const s of script) {
   if (s.part !== lastPart && s.part >= 0 && s.part < 9) md += `\n## الجزء ${s.part + 1}: ${content.parts[s.part].title}\n\n`;
