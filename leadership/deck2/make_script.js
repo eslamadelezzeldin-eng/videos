@@ -19,7 +19,6 @@ for (const s of B) {
     const parts = (blocks[i] ? blocks[i].text : "").split(" / ").map((p) => p.trim())
       .filter((p) => p && !/^(\d+|LEVEL \d+|KEY IDEA|WHAT WE SEE|WHAT LEADERS CAN DO)$/.test(p));
     let label = n.labels ? n.labels[i] : (parts[0] || "").split("\n")[0].split(" ↔ ")[0].trim();
-    if (label.length > 70) label = label.slice(0, label.lastIndexOf(" ", 70)) + " …";
     md += `- **[${fmt(t)}] ${label}:** ${x}\n`;
     t += segDur(x); words += x.split(/\s+/).length;
   });
