@@ -85,7 +85,8 @@ const S=[...document.querySelectorAll('.scene')].map(el=>{
     const cx=960+(b.x+b.w/2-960)*0.6, cy=540+(b.y+b.h/2-540)*0.45;
     keys.push({t:b.i,x:cx,y:cy,z});
   });
-  keys.push({t:Math.max((nb.length?nb[nb.length-1].i:0)+2,dur-1.6),x:960,y:540,z:1.0});
+  // pull back to the full slide, finishing before the transition out
+  keys.push({t:Math.min(Math.max((nb.length?nb[nb.length-1].i:0)+2,dur-1.6),dur-1.45),x:960,y:540,z:1.0});
   return {el,start,dur,items,nb,keys,world:el.querySelector('.world'),base:el.querySelector('.base'),spot:el.querySelector('.spot')};
 });
 function camAt(keys,lt){

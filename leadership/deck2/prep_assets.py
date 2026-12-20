@@ -70,6 +70,13 @@ for s in blocks:
         y0 = max(0, int(b["box"][1] * H) - pad)
         x1 = min(W, int((b["box"][0] + b["box"][2]) * W) + pad)
         y1 = min(H, int((b["box"][1] + b["box"][3]) * H) + pad)
+        if len(bl) == 1 and n["blocks"]:
+            # a single big block (e.g. a table) can render larger than its frame: use the real drawn area
+            from PIL import ImageChops
+            base = Image.open(OUT / "base" / f"{s['slide']:02d}.png").convert("RGB")
+            bb = ImageChops.difference(full, base).point(lambda v: 255 if v > 12 else 0).getbbox()
+            if bb:
+                x0, y0, x1, y1 = max(0, bb[0] - 8), max(0, bb[1] - 8), min(W, bb[2] + 8), min(H, bb[3] + 8)
         full.crop((x0, y0, x1, y1)).save(OUT / "blk" / f"{s['slide']:02d}_{k}.png")
         out.append({"x": x0, "y": y0, "w": x1 - x0, "h": y1 - y0})
     layers.append({"slide": s["slide"], "blocks": out})
