@@ -21,8 +21,12 @@ renderer.setSize(W, H); renderer.setPixelRatio(1);
 renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
 document.body.appendChild(renderer.domElement);
 const scene = new THREE.Scene();
-scene.background = new THREE.Color(0x050a18);
-scene.fog = new THREE.FogExp2(0x050a18, 0.028);
+// lighter navy backdrop: a soft radial gradient instead of near-black
+scene.background = (() => { const c = document.createElement("canvas"); c.width = 1920; c.height = 1080; const g = c.getContext("2d");
+  const BG = window.BG || ["#2c4682", "#1b2f5e", "#111f42", 0x26407a];
+  const gr = g.createRadialGradient(960, 420, 80, 960, 540, 1150); gr.addColorStop(0, BG[0]); gr.addColorStop(0.55, BG[1]); gr.addColorStop(1, BG[2]);
+  g.fillStyle = gr; g.fillRect(0, 0, 1920, 1080); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; })();
+scene.fog = new THREE.FogExp2((window.BG || [0, 0, 0, 0x26407a])[3], 0.05);
 const camera = new THREE.PerspectiveCamera(42, W / H, 0.1, 400);
 const composer = new EffectComposer(renderer);
 composer.addPass(new RenderPass(scene, camera));
@@ -73,9 +77,9 @@ const dust = new THREE.Points(dustGeo, new THREE.PointsMaterial({ size: 0.11, ma
 scene.add(dust);
 
 // ── reflective floor (shots with objects standing on it)
-const floor = new Reflector(new THREE.PlaneGeometry(200, 200), { textureWidth: W / 2, textureHeight: H / 2, color: 0x2a3350 });
+const floor = new Reflector(new THREE.PlaneGeometry(200, 200), { textureWidth: W / 2, textureHeight: H / 2, color: 0x3a4f86 });
 floor.rotation.x = -Math.PI / 2; floor.position.y = -3; scene.add(floor);
-const floorTint = new THREE.Mesh(new THREE.PlaneGeometry(200, 200), new THREE.MeshBasicMaterial({ color: NAVY, transparent: true, opacity: 0.72 }));
+const floorTint = new THREE.Mesh(new THREE.PlaneGeometry(200, 200), new THREE.MeshBasicMaterial({ color: 0x1b2f5e, transparent: true, opacity: 0.72 }));
 floorTint.rotation.x = -Math.PI / 2; floorTint.position.y = -2.99; scene.add(floorTint);
 
 const shots = [];
