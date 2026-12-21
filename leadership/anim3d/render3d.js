@@ -11,6 +11,8 @@ const FPS = 25, B = process.env.VIDEO_DIR || path.join(__dirname, "build");
   await page.goto("file://" + path.join(B, "video.html"));
   await page.evaluate(() => document.fonts.ready);
   await page.waitForFunction(() => typeof window.setTime === "function");
+  // warm-up: the very first render after load comes out over-bright, so render a few throwaway frames first
+  await page.evaluate(() => { for (const t of [1, 60, 300, 900]) setTime(t); });
   if (mode === "stills") {
     for (const a of args) { await page.evaluate((t) => setTime(t), +a); await page.screenshot({ path: path.join(B, `still_${a}.jpg`), type: "jpeg", quality: 85 }); }
   } else {

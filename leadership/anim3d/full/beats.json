@@ -1,0 +1,2205 @@
+{
+ "beats": [
+  {
+   "axis": "intro",
+   "kind": "beat",
+   "desc": "ظلام تام. خط دهبي رفيع بينور من نص الشاشة ويتمد، وبعدين ينفجر لشبكة نقط مضيئة بتتوصل ببعض، كأنها شبكة Influence بين ناس. الكاميرا بترجع لورا والشبكة بتكبر لحد ما تملى الكادر.",
+   "phrases": [],
+   "items": [],
+   "line": 0,
+   "tmpl": "phrase"
+  },
+  {
+   "axis": "intro",
+   "kind": "beat",
+   "desc": "كتابين بيطلعوا من الشبكة ويلفوا في الفضا 3D، وعليهم: **Developing the Leader Within You — 1993** و **Developing the Leaders Around You — 1995**، وإضاءة دهبي بتعدي على الأغلفة.",
+   "phrases": [
+    "Developing the Leader Within You — 1993",
+    "Developing the Leaders Around You — 1995"
+   ],
+   "items": [],
+   "line": 1,
+   "tmpl": "counter"
+  },
+  {
+   "axis": "intro",
+   "kind": "beat",
+   "desc": "الكتابين بيتفكوا لعشرين صفحة طايرة، وبعدين يترصوا في عشر أعمدة مضيئة، وكل عمود عليه رقم من **01 لـ 10**.",
+   "phrases": [
+    "01 لـ 10"
+   ],
+   "items": [],
+   "line": 2,
+   "tmpl": "counter"
+  },
+  {
+   "axis": "intro",
+   "kind": "beat",
+   "desc": "جملة دهبي بتتكتب في نص الشاشة، وكلمة **learned** بتلمع: **\"Leadership is not only born. It can be learned.\"**",
+   "phrases": [
+    "learned",
+    "Leadership is not only born. It can be learned."
+   ],
+   "items": [],
+   "line": 3,
+   "tmpl": "phrase"
+  },
+  {
+   "axis": "intro",
+   "kind": "beat",
+   "desc": "الشاشة بتتقسم نصين بخط ضوء: على الشمال **PART 1 · Lead Yourself** ودايرة واحدة منوّرة، وعلى اليمين **PART 2 · Lead Others** والدايرة بتتضاعف لدواير كتير.",
+   "phrases": [
+    "PART 1 · Lead Yourself",
+    "PART 2 · Lead Others"
+   ],
+   "items": [],
+   "line": 4,
+   "tmpl": "phrase"
+  },
+  {
+   "axis": 1,
+   "kind": "gate",
+   "items": [],
+   "line": null
+  },
+  {
+   "axis": 1,
+   "kind": "beat",
+   "desc": "كرسي مكتب فخم في نص الشاشة، عليه لافتة **\"Title\"**، ومحدش حواليه. الكاميرا بتلف حواليه بالبطيء، وبعدين الكرسي بيبهت ومكانه بتطلع شبكة خطوط دهبي بتربط ناس كتير ببعض: **INFLUENCE**.",
+   "phrases": [
+    "Title",
+    "INFLUENCE"
+   ],
+   "items": [],
+   "line": 5,
+   "tmpl": "phrase"
+  },
+  {
+   "axis": 1,
+   "kind": "beat",
+   "desc": "معادلة بتتكتب: **Title → Position** وتحتها **Influence → Followers**",
+   "phrases": [
+    "Title → Position",
+    "Influence → Followers"
+   ],
+   "items": [],
+   "line": 6,
+   "tmpl": "phrase"
+  },
+  {
+   "axis": 1,
+   "kind": "beat",
+   "desc": "نقطة واحدة هادية، وحواليها موجات بتتسع، والعداد بيجري لحد **10,000**.",
+   "phrases": [
+    "10,000"
+   ],
+   "items": [],
+   "line": 7,
+   "tmpl": "counter"
+  },
+  {
+   "axis": 1,
+   "kind": "beat",
+   "desc": "منحنى نمو بيطلع لفوق، ومكتوب عليه **\"A learnable skill\"**، وبعدين بيتحول لعملة دهبي **\"Invest today\"**.",
+   "phrases": [
+    "A learnable skill",
+    "Invest today"
+   ],
+   "items": [],
+   "line": 8,
+   "tmpl": "phrase"
+  },
+  {
+   "axis": 1,
+   "kind": "beat",
+   "desc": "هرم زجاجي ضخم من خمس طبقات بيطلع من الأرض بإضاءة من تحت، والكاميرا بتطلع معاه من القاعدة للقمة:",
+   "phrases": [],
+   "items": [
+    {
+     "label": "LEVEL 1 · POSITION · Rights",
+     "extra": "",
+     "line": 10
+    },
+    {
+     "label": "LEVEL 2 · PERMISSION · Relationships",
+     "extra": "",
+     "line": 11
+    },
+    {
+     "label": "LEVEL 3 · PRODUCTION · Results",
+     "extra": "",
+     "line": 12
+    },
+    {
+     "label": "LEVEL 4 · PEOPLE DEVELOPMENT · Reproduction",
+     "extra": "",
+     "line": 13
+    },
+    {
+     "label": "LEVEL 5 · PERSONHOOD · Respect",
+     "extra": "",
+     "line": 14
+    }
+   ],
+   "line": 9,
+   "tmpl": "steps"
+  },
+  {
+   "axis": 1,
+   "kind": "beat",
+   "desc": "ساعة رملية جنب الهرم، وسهمين: **\"Time ↑\"** و **\"Ease of leading ↑\"**",
+   "phrases": [
+    "Time ↑",
+    "Ease of leading ↑"
+   ],
+   "items": [],
+   "line": 15,
+   "tmpl": "phrase"
+  },
+  {
+   "axis": 2,
+   "kind": "gate",
+   "items": [],
+   "line": null
+  },
+  {
+   "axis": 2,
+   "kind": "beat",
+   "desc": "عشرات المهام بتنزل من فوق زي المطر وبتتكوم، وبعدين مغناطيس دهبي بيسحب منها عدد قليل يلمع، والباقي بيبهت: **PRIORITIES**.",
+   "phrases": [
+    "PRIORITIES"
+   ],
+   "items": [],
+   "line": 16,
+   "tmpl": "phrase"
+  },
+  {
+   "axis": 2,
+   "kind": "beat",
+   "desc": "دايرة ضخمة بتتقسم بحركة ميكانيكية: 20% دهبي و80% رمادي، والرقم **80/20** بيتكتب بخط ضخم.",
+   "phrases": [
+    "80/20"
+   ],
+   "items": [
+    {
+     "label": "20% · of your time produces 80% of your results",
+     "extra": "",
+     "line": 18
+    },
+    {
+     "label": "of your people bring 80% of the success",
+     "extra": "",
+     "line": 19
+    },
+    {
+     "label": "80% · of your \"people time\" should go to the top 20%",
+     "extra": "",
+     "line": 20
+    }
+   ],
+   "line": 17,
+   "tmpl": "arc"
+  },
+  {
+   "axis": 2,
+   "kind": "beat",
+   "desc": "ست كروت زجاج بتطلع من العمق 3D، وكل كارت بيقلب ويثبت قدام الكاميرا:",
+   "phrases": [],
+   "items": [
+    {
+     "label": "Organize or agonize",
+     "extra": "",
+     "line": 22
+    },
+    {
+     "label": "Choose or lose",
+     "extra": "",
+     "line": 23
+    },
+    {
+     "label": "Evaluate or stalemate",
+     "extra": "",
+     "line": 24
+    },
+    {
+     "label": "Good vs. best",
+     "extra": "",
+     "line": 25
+    },
+    {
+     "label": "You can't have it all",
+     "extra": "",
+     "line": 26
+    },
+    {
+     "label": "Too many priorities",
+     "extra": "والكروت كلها بتتهز وتقع",
+     "line": 27
+    }
+   ],
+   "line": 21,
+   "tmpl": "arc"
+  },
+  {
+   "axis": 2,
+   "kind": "beat",
+   "desc": "انتقال لخلفية دهبي وعنوان **EGYPT & MENA LENS**، وخريطة مصر بخطوط ضوء.",
+   "phrases": [
+    "EGYPT & MENA LENS"
+   ],
+   "items": [],
+   "line": 28,
+   "tmpl": "egypt"
+  },
+  {
+   "axis": 2,
+   "kind": "beat",
+   "desc": "هرم المستويات بيرجع، ومؤسسة كاملة متجمدة على الطبقة الأولى، وأيقونات **Title · Age · Seniority**.",
+   "phrases": [
+    "Title · Age · Seniority"
+   ],
+   "items": [],
+   "line": 29,
+   "tmpl": "egypt"
+  },
+  {
+   "axis": 2,
+   "kind": "beat",
+   "desc": "موبايل في نص الشاشة، والإشعارات بتنفجر منه لحد ما تغطي الكادر، وبعدين تتلم في صندوق، ويطلع قدامها **\"Top 3\"** بدرع دهبي.",
+   "phrases": [
+    "Top 3"
+   ],
+   "items": [],
+   "line": 30,
+   "tmpl": "egypt"
+  },
+  {
+   "axis": 3,
+   "kind": "gate",
+   "items": [],
+   "line": null
+  },
+  {
+   "axis": 3,
+   "kind": "beat",
+   "desc": "قناع ذهبي لامع بيتشرخ ببطء، ومن ورا الشرخ بيظهر وش حقيقي ثابت. كلمتين: **IMAGE** و **INTEGRITY**.",
+   "phrases": [
+    "IMAGE",
+    "INTEGRITY"
+   ],
+   "items": [],
+   "line": 31,
+   "tmpl": "phrase"
+  },
+  {
+   "axis": 3,
+   "kind": "beat",
+   "desc": "أساس مبنى بيتصب، ومكتوب عليه **TRUST**، وفوقه أدوار بتطلع.",
+   "phrases": [
+    "TRUST"
+   ],
+   "items": [],
+   "line": 32,
+   "tmpl": "phrase"
+  },
+  {
+   "axis": 3,
+   "kind": "beat",
+   "desc": "سهم بيبدأ من القائد ويرجعله: **\"Live it before you lead it\"**",
+   "phrases": [
+    "Live it before you lead it"
+   ],
+   "items": [],
+   "line": 33,
+   "tmpl": "phrase"
+  },
+  {
+   "axis": 3,
+   "kind": "beat",
+   "desc": "منحنيين: Image بيطلع بسرعة ويقع، و Reputation بيطلع بالراحة ويثبت.",
+   "phrases": [],
+   "items": [],
+   "line": 34,
+   "tmpl": "phrase"
+  },
+  {
+   "axis": 3,
+   "kind": "beat",
+   "desc": "سبع حلقات زجاجية بتتركب في سلسلة واحدة، وكل حلقة بتنور:",
+   "phrases": [],
+   "items": [
+    {
+     "label": "Builds trust",
+     "extra": "",
+     "line": 36
+    },
+    {
+     "label": "High influence value",
+     "extra": "",
+     "line": 37
+    },
+    {
+     "label": "Supports high standards",
+     "extra": "",
+     "line": 38
+    },
+    {
+     "label": "Creates a real reputation",
+     "extra": "",
+     "line": 39
+    },
+    {
+     "label": "Starts with me",
+     "extra": "",
+     "line": 40
+    },
+    {
+     "label": "Credible > Clever",
+     "extra": "",
+     "line": 41
+    },
+    {
+     "label": "Hard-won",
+     "extra": "والسلسلة بتكمل وتلمع",
+     "line": 42
+    }
+   ],
+   "line": 35,
+   "tmpl": "grid"
+  },
+  {
+   "axis": 3,
+   "kind": "beat",
+   "desc": "انتقال درامي: موجة ضخمة مكتوب عليها **CHANGE** بتقرب، وحيطة بتطلع قدامها.",
+   "phrases": [
+    "CHANGE"
+   ],
+   "items": [],
+   "line": 43,
+   "tmpl": "phrase"
+  },
+  {
+   "axis": 3,
+   "kind": "beat",
+   "desc": "ست طوب بتتبني حيطة واحدة ورا التانية، وكل طوبة عليها سبب:",
+   "phrases": [],
+   "items": [
+    {
+     "label": "Not their idea",
+     "extra": "",
+     "line": 45
+    },
+    {
+     "label": "Routine is broken",
+     "extra": "",
+     "line": 46
+    },
+    {
+     "label": "Fear of the unknown",
+     "extra": "",
+     "line": 47
+    },
+    {
+     "label": "Purpose is unclear",
+     "extra": "",
+     "line": 48
+    },
+    {
+     "label": "Fear of failure",
+     "extra": "",
+     "line": 49
+    },
+    {
+     "label": "Effort > Reward",
+     "extra": "",
+     "line": 50
+    }
+   ],
+   "line": 44,
+   "tmpl": "arc"
+  },
+  {
+   "axis": 3,
+   "kind": "beat",
+   "desc": "الحيطة بتتفكك، والطوب بيترص من جديد على شكل جسر من ست درجات بتنور:",
+   "phrases": [],
+   "items": [
+    {
+     "label": "1 · Build trust",
+     "extra": "",
+     "line": 52
+    },
+    {
+     "label": "2 · Change yourself first",
+     "extra": "",
+     "line": 53
+    },
+    {
+     "label": "3 · Know the history",
+     "extra": "",
+     "line": 54
+    },
+    {
+     "label": "4 · Win the influencers",
+     "extra": "",
+     "line": 55
+    },
+    {
+     "label": "5 · Show the benefit",
+     "extra": "",
+     "line": 56
+    },
+    {
+     "label": "6 · Give ownership",
+     "extra": "",
+     "line": 57
+    }
+   ],
+   "line": 51,
+   "tmpl": "path"
+  },
+  {
+   "axis": 3,
+   "kind": "beat",
+   "desc": "**EGYPT & MENA LENS**. لوحة ترقيات ومرتبات، وعيون كتير بتراقبها، ووعد بيتقطع.",
+   "phrases": [
+    "EGYPT & MENA LENS"
+   ],
+   "items": [],
+   "line": 58,
+   "tmpl": "egypt"
+  },
+  {
+   "axis": 3,
+   "kind": "beat",
+   "desc": "مدينة بتتحول ديجيتال بخطوط ضوء، وموبايل عليه تحويل فلوس، ومنحنى استخدام بيطلع لفوق: **\"Clear personal benefit\"**",
+   "phrases": [
+    "Clear personal benefit"
+   ],
+   "items": [],
+   "line": 59,
+   "tmpl": "egypt"
+  },
+  {
+   "axis": 4,
+   "kind": "gate",
+   "items": [],
+   "line": null
+  },
+  {
+   "axis": 4,
+   "kind": "beat",
+   "desc": "رادار ضخم بيلف في الظلام، وبيلقط نقطة حمرا صغيرة قبل ما تكبر وتتحول لعاصفة: **PROBLEM SOLVING**.",
+   "phrases": [
+    "PROBLEM SOLVING"
+   ],
+   "items": [
+    {
+     "label": "See it before it's an emergency",
+     "extra": "",
+     "line": 61
+    },
+    {
+     "label": "Size of the problem",
+     "extra": "",
+     "line": 62
+    },
+    {
+     "label": "Something you can act on",
+     "extra": "",
+     "line": 63
+    }
+   ],
+   "line": 60,
+   "tmpl": "arc"
+  },
+  {
+   "axis": 4,
+   "kind": "beat",
+   "desc": "خط إنتاج مضيء بتسع محطات، وكل محطة بتشتغل لما تتذكر:",
+   "phrases": [],
+   "items": [
+    {
+     "label": "1 · Identify",
+     "extra": "",
+     "line": 65
+    },
+    {
+     "label": "2 · Prioritize",
+     "extra": "",
+     "line": 66
+    },
+    {
+     "label": "3 · Define",
+     "extra": "",
+     "line": 67
+    },
+    {
+     "label": "4 · Select people",
+     "extra": "",
+     "line": 68
+    },
+    {
+     "label": "5 · Collect causes",
+     "extra": "",
+     "line": 69
+    },
+    {
+     "label": "6 · Collect solutions",
+     "extra": "",
+     "line": 70
+    },
+    {
+     "label": "7 · Implement",
+     "extra": "",
+     "line": 71
+    },
+    {
+     "label": "8 · Evaluate",
+     "extra": "",
+     "line": 72
+    },
+    {
+     "label": "9 · Set rules",
+     "extra": "والخط بيطلع علامة ✔ دهبي",
+     "line": 73
+    }
+   ],
+   "line": 64,
+   "tmpl": "path"
+  },
+  {
+   "axis": 4,
+   "kind": "beat",
+   "desc": "ميزان ذهبي: على كفة **Skill + Talent**، وعلى الكفة التانية **ATTITUDE**، والكفة التانية بتغلب.",
+   "phrases": [
+    "Skill + Talent",
+    "ATTITUDE"
+   ],
+   "items": [
+    {
+     "label": "It is not what happens to me… it is what happens in me.",
+     "extra": "",
+     "line": 75
+    },
+    {
+     "label": "We choose our attitude",
+     "extra": "",
+     "line": 76
+    },
+    {
+     "label": "It spreads",
+     "extra": "",
+     "line": 77
+    }
+   ],
+   "line": 74,
+   "tmpl": "arc"
+  },
+  {
+   "axis": 4,
+   "kind": "beat",
+   "desc": "سلم حلزوني بست درجات بيطلع لفوق، والضوء بيزيد مع كل درجة:",
+   "phrases": [],
+   "items": [
+    {
+     "label": "Problem feelings",
+     "extra": "",
+     "line": 79
+    },
+    {
+     "label": "Problem behavior",
+     "extra": "",
+     "line": 80
+    },
+    {
+     "label": "Problem thinking",
+     "extra": "",
+     "line": 81
+    },
+    {
+     "label": "Right thinking",
+     "extra": "",
+     "line": 82
+    },
+    {
+     "label": "Public commitment",
+     "extra": "",
+     "line": 83
+    },
+    {
+     "label": "A plan",
+     "extra": "",
+     "line": 84
+    }
+   ],
+   "line": 78,
+   "tmpl": "arc"
+  },
+  {
+   "axis": 4,
+   "kind": "beat",
+   "desc": "**EGYPT & MENA LENS**. منحنى تضخم بيطلع، وعملة بتلف، وكونتينر واقف، والتاريخ **2022** بيلمع.",
+   "phrases": [
+    "EGYPT & MENA LENS",
+    "2022"
+   ],
+   "items": [],
+   "line": 85,
+   "tmpl": "egypt"
+  },
+  {
+   "axis": 4,
+   "kind": "beat",
+   "desc": "فقاعات سلبية بتنتشر، وبعدين ضوء دهبي بيغطيها، وكلمة **\"Small wins\"** بتلمع.",
+   "phrases": [
+    "Small wins"
+   ],
+   "items": [],
+   "line": 86,
+   "tmpl": "egypt"
+  },
+  {
+   "axis": 5,
+   "kind": "gate",
+   "items": [],
+   "line": null
+  },
+  {
+   "axis": 5,
+   "kind": "beat",
+   "desc": "خريطة أصول المؤسسة: مباني وآلات وفلوس بتبهت، وأشخاص بينوّروا في النص: **PEOPLE · Your most appreciable asset**",
+   "phrases": [
+    "PEOPLE · Your most appreciable asset"
+   ],
+   "items": [
+    {
+     "label": "Everyone wants to feel worthwhile",
+     "extra": "",
+     "line": 88
+    },
+    {
+     "label": "Everyone needs encouragement",
+     "extra": "",
+     "line": 89
+    },
+    {
+     "label": "People buy into the leader first",
+     "extra": "",
+     "line": 90
+    },
+    {
+     "label": "Most people don't know how to succeed",
+     "extra": "",
+     "line": 91
+    }
+   ],
+   "line": 87,
+   "tmpl": "arc"
+  },
+  {
+   "axis": 5,
+   "kind": "beat",
+   "desc": "مراية ضخمة، وست أسئلة بتتكتب عليها بالضوء:",
+   "phrases": [],
+   "items": [
+    {
+     "label": "Building people, or using them?",
+     "extra": "",
+     "line": 93
+    },
+    {
+     "label": "Do I care enough to confront?",
+     "extra": "",
+     "line": 94
+    },
+    {
+     "label": "Listening beyond words?",
+     "extra": "",
+     "line": 95
+    },
+    {
+     "label": "What are their strengths?",
+     "extra": "",
+     "line": 96
+    },
+    {
+     "label": "Is growing people a priority?",
+     "extra": "",
+     "line": 97
+    },
+    {
+     "label": "Value in our relationship?",
+     "extra": "",
+     "line": 98
+    }
+   ],
+   "line": 92,
+   "tmpl": "arc"
+  },
+  {
+   "axis": 5,
+   "kind": "beat",
+   "desc": "أفق واسع بشروق شمس، وسلم من أربع درجات قدامه: **VISION**",
+   "phrases": [
+    "VISION"
+   ],
+   "items": [
+    {
+     "label": "LEVEL 1 · Wanderers · Never see the vision",
+     "extra": "",
+     "line": 100
+    },
+    {
+     "label": "LEVEL 2 · Followers · See it, never pursue it alone",
+     "extra": "",
+     "line": 101
+    },
+    {
+     "label": "LEVEL 3 · Achievers · See it and pursue it",
+     "extra": "",
+     "line": 102
+    },
+    {
+     "label": "LEVEL 4 · Leaders · See it, pursue it, help others see it",
+     "extra": "والدرجة بتنور والشمس بتطلع",
+     "line": 103
+    }
+   ],
+   "line": 99,
+   "tmpl": "steps"
+  },
+  {
+   "axis": 5,
+   "kind": "beat",
+   "desc": "بوصلة 3D ضخمة، وستة اتجاهات بتنوّر واحد ورا التاني:",
+   "phrases": [],
+   "items": [
+    {
+     "label": "Look within",
+     "extra": "",
+     "line": 105
+    },
+    {
+     "label": "Look behind",
+     "extra": "",
+     "line": 106
+    },
+    {
+     "label": "Look around",
+     "extra": "",
+     "line": 107
+    },
+    {
+     "label": "Look ahead",
+     "extra": "",
+     "line": 108
+    },
+    {
+     "label": "Look above",
+     "extra": "",
+     "line": 109
+    },
+    {
+     "label": "Look beside",
+     "extra": "",
+     "line": 110
+    }
+   ],
+   "line": 104,
+   "tmpl": "arc"
+  },
+  {
+   "axis": 5,
+   "kind": "beat",
+   "desc": "**EGYPT & MENA LENS**. طيارة طالعة وشباب ماشيين ناحية بوابة سفر، ولابتوب عليه **\"Remote\"**.",
+   "phrases": [
+    "EGYPT & MENA LENS",
+    "Remote"
+   ],
+   "items": [],
+   "line": 111,
+   "tmpl": "egypt"
+  },
+  {
+   "axis": 5,
+   "kind": "beat",
+   "desc": "خريطة **Vision 2030** بمشاريع بتتبني، وبعدين بتتحول لخريطة صغيرة لكل فريق، عليها **\"Where we're going · Your part\"**",
+   "phrases": [
+    "Vision 2030",
+    "Where we're going · Your part"
+   ],
+   "items": [],
+   "line": 112,
+   "tmpl": "egypt"
+  },
+  {
+   "axis": 6,
+   "kind": "gate",
+   "items": [],
+   "line": null
+  },
+  {
+   "axis": 6,
+   "kind": "beat",
+   "desc": "بطاقة سعر معدنية ضخمة بتنزل وتتعلق: **\"The Price Tag of Leadership: SELF-DISCIPLINE\"**",
+   "phrases": [
+    "The Price Tag of Leadership: SELF-DISCIPLINE"
+   ],
+   "items": [
+    {
+     "label": "Start with yourself",
+     "extra": "",
+     "line": 114
+    },
+    {
+     "label": "Start early",
+     "extra": "",
+     "line": 115
+    },
+    {
+     "label": "Start small",
+     "extra": "",
+     "line": 116
+    },
+    {
+     "label": "Start now",
+     "extra": "",
+     "line": 117
+    }
+   ],
+   "line": 113,
+   "tmpl": "arc"
+  },
+  {
+   "axis": 6,
+   "kind": "beat",
+   "desc": "شاشة مقسومة بخط ضوء: **\"Character-driven\"** على الشمال بإضاءة ثابتة، و **\"Emotion-driven\"** على اليمين بإضاءة بترعش. الصفوف بتدخل من الجنبين وتتقابل:",
+   "phrases": [
+    "Character-driven",
+    "Emotion-driven"
+   ],
+   "items": [
+    {
+     "label": "Do right, then feel good ↔ Feel good, then do right",
+     "extra": "",
+     "line": 119
+    },
+    {
+     "label": "Commitment ↔ Convenience",
+     "extra": "",
+     "line": 120
+    },
+    {
+     "label": "Principle-based ↔ Popular",
+     "extra": "",
+     "line": 121
+    },
+    {
+     "label": "Create momentum ↔ Wait for momentum",
+     "extra": "",
+     "line": 122
+    },
+    {
+     "label": "My responsibilities? ↔ My rights?",
+     "extra": "",
+     "line": 123
+    },
+    {
+     "label": "Continue ↔ Quit",
+     "extra": "",
+     "line": 124
+    }
+   ],
+   "line": 118,
+   "tmpl": "compare"
+  },
+  {
+   "axis": 6,
+   "kind": "beat",
+   "desc": "دواير متداخلة حوالين نقطة في النص، والدواير القريبة بتنور أكتر: **\"The people closest to a leader decide how successful that leader will be.\"**",
+   "phrases": [
+    "The people closest to a leader decide how successful that leader will be."
+   ],
+   "items": [
+    {
+     "label": "Great leaders",
+     "extra": "",
+     "line": 126
+    },
+    {
+     "label": "Pick good people",
+     "extra": "",
+     "line": 127
+    },
+    {
+     "label": "Keep improving",
+     "extra": "",
+     "line": 128
+    }
+   ],
+   "line": 125,
+   "tmpl": "arc"
+  },
+  {
+   "axis": 6,
+   "kind": "beat",
+   "desc": "ملف تعيين بيتفتح، وخمس قواعد بتتطبع عليه:",
+   "phrases": [],
+   "items": [
+    {
+     "label": "Small team, big impact",
+     "extra": "",
+     "line": 130
+    },
+    {
+     "label": "Know the person you need",
+     "extra": "",
+     "line": 131
+    },
+    {
+     "label": "Know what the job requires",
+     "extra": "",
+     "line": 132
+    },
+    {
+     "label": "Know what the candidate wants",
+     "extra": "",
+     "line": 133
+    },
+    {
+     "label": "Can't afford the best?",
+     "extra": "",
+     "line": 134
+    }
+   ],
+   "line": 129,
+   "tmpl": "arc"
+  },
+  {
+   "axis": 6,
+   "kind": "beat",
+   "desc": "**EGYPT & MENA LENS**. ساعة حيطة بتقدّم، ومواعيد في أجندة بتتشطب وتتأجل.",
+   "phrases": [
+    "EGYPT & MENA LENS"
+   ],
+   "items": [],
+   "line": 135,
+   "tmpl": "egypt"
+  },
+  {
+   "axis": 6,
+   "kind": "beat",
+   "desc": "شجرة عيلة جوه مبنى شركة، وبرا الباب طابور خريجين، وبعدين باب جديد بيتفتح: **\"Internships · Graduate Programs\"**",
+   "phrases": [
+    "Internships · Graduate Programs"
+   ],
+   "items": [],
+   "line": 136,
+   "tmpl": "egypt"
+  },
+  {
+   "axis": "part2",
+   "kind": "gate",
+   "items": [],
+   "line": null
+  },
+  {
+   "axis": "part2",
+   "kind": "beat",
+   "desc": "انتقال كبير: دايرة واحدة دهبي بتنقسم لاتنين، والاتنين لأربعة، والأربعة لتمانية، لحد ما الشاشة تتملى نور. وعنوان ضخم: **PART 2 · Developing the Leaders Around You**",
+   "phrases": [
+    "PART 2 · Developing the Leaders Around You"
+   ],
+   "items": [],
+   "line": 137,
+   "tmpl": "phrase"
+  },
+  {
+   "axis": 7,
+   "kind": "gate",
+   "items": [],
+   "line": null
+  },
+  {
+   "axis": 7,
+   "kind": "beat",
+   "desc": "جملة بتتنحت في حجر: **\"There is no success without a successor.\"**",
+   "phrases": [
+    "There is no success without a successor."
+   ],
+   "items": [
+    {
+     "label": "Those closest decide success",
+     "extra": "",
+     "line": 139
+    },
+    {
+     "label": "People potential = growth",
+     "extra": "",
+     "line": 140
+    },
+    {
+     "label": "Leaders carry the load",
+     "extra": "",
+     "line": 141
+    }
+   ],
+   "line": 138,
+   "tmpl": "arc"
+  },
+  {
+   "axis": 7,
+   "kind": "beat",
+   "desc": "حصانين بخطوط ضوء بيجروا أوزان، والعدادات: **4,500** ثم **4,400** ثم انفجار لـ **12,000+**",
+   "phrases": [
+    "4,500",
+    "4,400",
+    "12,000+"
+   ],
+   "items": [],
+   "line": 142,
+   "tmpl": "counter"
+  },
+  {
+   "axis": 7,
+   "kind": "beat",
+   "desc": "ترمومتر وترموستات عملاقين، والشاشة بتتقسم:",
+   "phrases": [],
+   "items": [
+    {
+     "label": "Measures the climate ↔ Sets the climate",
+     "extra": "",
+     "line": 144
+    },
+    {
+     "label": "Passive ↔ Active",
+     "extra": "",
+     "line": 145
+    },
+    {
+     "label": "Reacts to the mood ↔ Creates the mood",
+     "extra": "",
+     "line": 146
+    },
+    {
+     "label": "Waits for momentum ↔ Builds momentum first",
+     "extra": "",
+     "line": 147
+    }
+   ],
+   "line": 143,
+   "tmpl": "compare"
+  },
+  {
+   "axis": 7,
+   "kind": "beat",
+   "desc": "صوبة زجاج، ونباتات بتطلع، وكل نبتة عليها لافتة:",
+   "phrases": [],
+   "items": [
+    {
+     "label": "Model leadership",
+     "extra": "",
+     "line": 149
+    },
+    {
+     "label": "See the potential",
+     "extra": "",
+     "line": 150
+    },
+    {
+     "label": "Results over titles",
+     "extra": "",
+     "line": 151
+    },
+    {
+     "label": "Growth opportunities",
+     "extra": "",
+     "line": 152
+    },
+    {
+     "label": "Do big things",
+     "extra": "",
+     "line": 153
+    },
+    {
+     "label": "Make hard decisions",
+     "extra": "",
+     "line": 154
+    }
+   ],
+   "line": 148,
+   "tmpl": "arc"
+  },
+  {
+   "axis": 7,
+   "kind": "beat",
+   "desc": "**EGYPT & MENA LENS**. هرم كل الخطوط فيه رايحة لقمة واحدة، والقمة بتختفي فالهرم بيتهز.",
+   "phrases": [
+    "EGYPT & MENA LENS"
+   ],
+   "items": [],
+   "line": 155,
+   "tmpl": "egypt"
+  },
+  {
+   "axis": 7,
+   "kind": "beat",
+   "desc": "لمبة أفكار مطفية في إيد شاب، والترموستات بيلف، واللمبة بتنوّر.",
+   "phrases": [],
+   "items": [],
+   "line": 156,
+   "tmpl": "egypt"
+  },
+  {
+   "axis": 8,
+   "kind": "gate",
+   "items": [],
+   "line": null
+  },
+  {
+   "axis": 8,
+   "kind": "beat",
+   "desc": "باب طيارة بيتفتح على السما، وباراشوت بيتفرد: **\"Hiring is like skydiving: once you jump, you are committed.\"**",
+   "phrases": [
+    "Hiring is like skydiving: once you jump, you are committed."
+   ],
+   "items": [
+    {
+     "label": "Select the right players",
+     "extra": "",
+     "line": 158
+    },
+    {
+     "label": "Know what you need",
+     "extra": "",
+     "line": 159
+    },
+    {
+     "label": "Don't hire in a hurry",
+     "extra": "",
+     "line": 160
+    }
+   ],
+   "line": 157,
+   "tmpl": "arc"
+  },
+  {
+   "axis": 8,
+   "kind": "beat",
+   "desc": "ماسح ضوئي بيمسح على صورة شخص بخطوط ضوء، وعشر خصائص بتنوّر حواليه:",
+   "phrases": [],
+   "items": [
+    {
+     "label": "Character",
+     "extra": "",
+     "line": 162
+    },
+    {
+     "label": "Influence",
+     "extra": "",
+     "line": 163
+    },
+    {
+     "label": "Positive attitude",
+     "extra": "",
+     "line": 164
+    },
+    {
+     "label": "People skills",
+     "extra": "",
+     "line": 165
+    },
+    {
+     "label": "Evident gifts",
+     "extra": "",
+     "line": 166
+    },
+    {
+     "label": "Proven track record",
+     "extra": "",
+     "line": 167
+    },
+    {
+     "label": "Confidence",
+     "extra": "",
+     "line": 168
+    },
+    {
+     "label": "Self-discipline",
+     "extra": "",
+     "line": 169
+    },
+    {
+     "label": "Good communication",
+     "extra": "",
+     "line": 170
+    },
+    {
+     "label": "Discontent with the status quo",
+     "extra": "",
+     "line": 171
+    }
+   ],
+   "line": 161,
+   "tmpl": "grid"
+  },
+  {
+   "axis": 8,
+   "kind": "beat",
+   "desc": "شتلة بتكبر لشجرة بالسرعة، وكل فرع بيطلع عليه لافتة: **NURTURING**",
+   "phrases": [
+    "NURTURING"
+   ],
+   "items": [
+    {
+     "label": "Build trust",
+     "extra": "",
+     "line": 173
+    },
+    {
+     "label": "Offer time",
+     "extra": "",
+     "line": 174
+    },
+    {
+     "label": "Believe & encourage",
+     "extra": "",
+     "line": 175
+    },
+    {
+     "label": "Be consistent",
+     "extra": "",
+     "line": 176
+    },
+    {
+     "label": "Hold hope high",
+     "extra": "",
+     "line": 177
+    },
+    {
+     "label": "Give security",
+     "extra": "",
+     "line": 178
+    }
+   ],
+   "line": 172,
+   "tmpl": "arc"
+  },
+  {
+   "axis": 8,
+   "kind": "beat",
+   "desc": "كتاب قواعد بيتفتح بالضوء، وتمن قواعد بتظهر سطر سطر: **MENTORING GUIDELINES**",
+   "phrases": [
+    "MENTORING GUIDELINES"
+   ],
+   "items": [
+    {
+     "label": "Ask the right questions",
+     "extra": "",
+     "line": 180
+    },
+    {
+     "label": "Clarify expectations",
+     "extra": "",
+     "line": 181
+    },
+    {
+     "label": "Accept a learning position",
+     "extra": "",
+     "line": 182
+    },
+    {
+     "label": "Respect, don't idolize",
+     "extra": "",
+     "line": 183
+    },
+    {
+     "label": "Apply right away",
+     "extra": "",
+     "line": 184
+    },
+    {
+     "label": "Respect the mentor's time",
+     "extra": "",
+     "line": 185
+    },
+    {
+     "label": "Reward with progress",
+     "extra": "",
+     "line": 186
+    },
+    {
+     "label": "Don't threaten to give up",
+     "extra": "",
+     "line": 187
+    }
+   ],
+   "line": 179,
+   "tmpl": "grid"
+  },
+  {
+   "axis": 8,
+   "kind": "beat",
+   "desc": "**EGYPT & MENA LENS**. كومة CVs، وأختام جامعات، وتليفون بيرن عليه **\"Connections\"**.",
+   "phrases": [
+    "EGYPT & MENA LENS",
+    "Connections"
+   ],
+   "items": [],
+   "line": 188,
+   "tmpl": "egypt"
+  },
+  {
+   "axis": 8,
+   "kind": "beat",
+   "desc": "خطوط دهبي بتربط مديرين جداد بقادة أقدم في شبكة واحدة.",
+   "phrases": [],
+   "items": [],
+   "line": 189,
+   "tmpl": "egypt"
+  },
+  {
+   "axis": 9,
+   "kind": "gate",
+   "items": [],
+   "line": null
+  },
+  {
+   "axis": 9,
+   "kind": "beat",
+   "desc": "أربع أعمدة ضوء بتطلع، والأرقام بتعد: **10% hear · 50% see · 70% say · 90% hear, see, say & do**",
+   "phrases": [
+    "10% hear · 50% see · 70% say · 90% hear, see, say & do"
+   ],
+   "items": [],
+   "line": 190,
+   "tmpl": "counter"
+  },
+  {
+   "axis": 9,
+   "kind": "beat",
+   "desc": "خمس تروس بتتعشق في بعض وبتلف بالترتيب:",
+   "phrases": [],
+   "items": [
+    {
+     "label": "I model",
+     "extra": "",
+     "line": 192
+    },
+    {
+     "label": "I mentor",
+     "extra": "",
+     "line": 193
+    },
+    {
+     "label": "I monitor",
+     "extra": "",
+     "line": 194
+    },
+    {
+     "label": "I motivate",
+     "extra": "",
+     "line": 195
+    },
+    {
+     "label": "I multiply",
+     "extra": "",
+     "line": 196
+    }
+   ],
+   "line": 191,
+   "tmpl": "arc"
+  },
+  {
+   "axis": 9,
+   "kind": "beat",
+   "desc": "جدول زجاجي بيتبني عمود عمود: **Nurturing · Equipping · Developing**، والصفوف بتنزل بالترتيب.",
+   "phrases": [
+    "Nurturing · Equipping · Developing"
+   ],
+   "items": [],
+   "line": 197,
+   "tmpl": "phrase"
+  },
+  {
+   "axis": 9,
+   "kind": "beat",
+   "desc": "ست أدوات بتطلع من صندوق ضوء:",
+   "phrases": [],
+   "items": [
+    {
+     "label": "Ask 3 motivation questions",
+     "extra": "",
+     "line": 199
+    },
+    {
+     "label": "Be a good listener",
+     "extra": "",
+     "line": 200
+    },
+    {
+     "label": "Plan personal growth",
+     "extra": "",
+     "line": 201
+    },
+    {
+     "label": "Give varied experiences",
+     "extra": "",
+     "line": 202
+    },
+    {
+     "label": "Care enough to confront",
+     "extra": "",
+     "line": 203
+    },
+    {
+     "label": "Make hard decisions",
+     "extra": "",
+     "line": 204
+    }
+   ],
+   "line": 198,
+   "tmpl": "arc"
+  },
+  {
+   "axis": 9,
+   "kind": "beat",
+   "desc": "**EGYPT & MENA LENS**. قاعة محاضرات بسلايدز، وخريج قدام آلة مش عارف يشغلها.",
+   "phrases": [
+    "EGYPT & MENA LENS"
+   ],
+   "items": [],
+   "line": 205,
+   "tmpl": "egypt"
+  },
+  {
+   "axis": 9,
+   "kind": "beat",
+   "desc": "مقص بيقرب من بند **\"Training\"** في ميزانية، وبيقف، والبند بيتحول لـ **\"Investment\"**.",
+   "phrases": [
+    "Training",
+    "Investment"
+   ],
+   "items": [],
+   "line": 206,
+   "tmpl": "egypt"
+  },
+  {
+   "axis": 10,
+   "kind": "gate",
+   "items": [],
+   "line": null
+  },
+  {
+   "axis": 10,
+   "kind": "beat",
+   "desc": "ملعب ضخم بإضاءة كشافات، ونقط ضوء بتتحرك في تشكيل فريق: **DREAM TEAM**",
+   "phrases": [
+    "DREAM TEAM"
+   ],
+   "items": [
+    {
+     "label": "Members care for each other",
+     "extra": "",
+     "line": 208
+    },
+    {
+     "label": "They know what is important",
+     "extra": "",
+     "line": 209
+    },
+    {
+     "label": "Team comes first",
+     "extra": "",
+     "line": 210
+    }
+   ],
+   "line": 207,
+   "tmpl": "arc"
+  },
+  {
+   "axis": 10,
+   "kind": "beat",
+   "desc": "عشر نجوم بتنور في تشكيل:",
+   "phrases": [],
+   "items": [
+    {
+     "label": "Care for one another",
+     "extra": "",
+     "line": 212
+    },
+    {
+     "label": "Know what is important",
+     "extra": "",
+     "line": 213
+    },
+    {
+     "label": "Communicate openly",
+     "extra": "",
+     "line": 214
+    },
+    {
+     "label": "Grow together",
+     "extra": "",
+     "line": 215
+    },
+    {
+     "label": "Good team fit",
+     "extra": "",
+     "line": 216
+    },
+    {
+     "label": "Team before self",
+     "extra": "",
+     "line": 217
+    },
+    {
+     "label": "Special roles",
+     "extra": "",
+     "line": 218
+    },
+    {
+     "label": "Strong bench",
+     "extra": "",
+     "line": 219
+    },
+    {
+     "label": "Know where they stand",
+     "extra": "",
+     "line": 220
+    },
+    {
+     "label": "Pay the price",
+     "extra": "",
+     "line": 221
+    }
+   ],
+   "line": 211,
+   "tmpl": "grid"
+  },
+  {
+   "axis": 10,
+   "kind": "beat",
+   "desc": "لوحة تكتيك بتترسم عليها خطوط ضوء، وعشر مهام للمدرب:",
+   "phrases": [],
+   "items": [
+    {
+     "label": "Chooses players well",
+     "extra": "",
+     "line": 223
+    },
+    {
+     "label": "Communicates the game plan",
+     "extra": "",
+     "line": 224
+    },
+    {
+     "label": "Takes time to huddle",
+     "extra": "",
+     "line": 225
+    },
+    {
+     "label": "Knows what players prefer",
+     "extra": "",
+     "line": 226
+    },
+    {
+     "label": "Solves problems well",
+     "extra": "",
+     "line": 227
+    },
+    {
+     "label": "Gives needed support",
+     "extra": "",
+     "line": 228
+    },
+    {
+     "label": "Earns respect",
+     "extra": "",
+     "line": 229
+    },
+    {
+     "label": "Doesn't treat everyone the same",
+     "extra": "",
+     "line": 230
+    },
+    {
+     "label": "Keeps on winning",
+     "extra": "",
+     "line": 231
+    },
+    {
+     "label": "Understands each player's level",
+     "extra": "",
+     "line": 232
+    }
+   ],
+   "line": 222,
+   "tmpl": "grid"
+  },
+  {
+   "axis": 10,
+   "kind": "beat",
+   "desc": "برج ملفات بيتهز فوق مكتب، وست أسباب بتطلع:",
+   "phrases": [],
+   "items": [
+    {
+     "label": "Insecurity",
+     "extra": "",
+     "line": 234
+    },
+    {
+     "label": "No confidence in others",
+     "extra": "",
+     "line": 235
+    },
+    {
+     "label": "Can't train others",
+     "extra": "",
+     "line": 236
+    },
+    {
+     "label": "Enjoys the task",
+     "extra": "",
+     "line": 237
+    },
+    {
+     "label": "Past failures",
+     "extra": "",
+     "line": 238
+    },
+    {
+     "label": "Lack of time",
+     "extra": "والملفات بتتوزع",
+     "line": 239
+    }
+   ],
+   "line": 233,
+   "tmpl": "arc"
+  },
+  {
+   "axis": 10,
+   "kind": "beat",
+   "desc": "**EGYPT & MENA LENS**. دواير صغيرة منفصلة بتتجمع في دايرة واحدة: **\"Clear roles · Shared goal · Same rules\"**",
+   "phrases": [
+    "EGYPT & MENA LENS",
+    "Clear roles · Shared goal · Same rules"
+   ],
+   "items": [],
+   "line": 240,
+   "tmpl": "egypt"
+  },
+  {
+   "axis": 10,
+   "kind": "beat",
+   "desc": "طابور منتظر ختم موافقة، وبعدين مفتاح بيتسلّم مع ملف: **\"Coach, don't control\"**",
+   "phrases": [
+    "Coach, don't control"
+   ],
+   "items": [],
+   "line": 241,
+   "tmpl": "egypt"
+  },
+  {
+   "axis": 10,
+   "kind": "beat",
+   "desc": "شاشة مقسومة: **\"Salary takers\"** بإضاءة باهتة ↔ **\"Salary makers\"** بإضاءة دهبي، والصفوف بتدخل من الجنبين:",
+   "phrases": [
+    "Salary takers",
+    "Salary makers"
+   ],
+   "items": [
+    {
+     "label": "What will I receive? ↔ What can I give?",
+     "extra": "",
+     "line": 243
+    },
+    {
+     "label": "It's not my job. ↔ Whatever the job, I can help.",
+     "extra": "",
+     "line": 244
+    },
+    {
+     "label": "Someone else is responsible. ↔ I'm responsible.",
+     "extra": "",
+     "line": 245
+    },
+    {
+     "label": "How can I look good? ↔ How can the team look good?",
+     "extra": "",
+     "line": 246
+    },
+    {
+     "label": "Pay me now… ↔ I'll produce now…",
+     "extra": "",
+     "line": 247
+    }
+   ],
+   "line": 242,
+   "tmpl": "compare"
+  },
+  {
+   "axis": 10,
+   "kind": "beat",
+   "desc": "دورة ضوء بين نقطتين: سهم من القائد للقادة الجداد عليه **\"Modeling · Vision · Encouragement · Belief · Development · Empowerment\"**، وسهم راجع عليه **\"Loyalty · Encouragement · Counsel · Follow-through · Balance of gifts · Influence\"**",
+   "phrases": [
+    "Modeling · Vision · Encouragement · Belief · Development · Empowerment",
+    "Loyalty · Encouragement · Counsel · Follow-through · Balance of gifts · Influence"
+   ],
+   "items": [],
+   "line": 248,
+   "tmpl": "phrase"
+  },
+  {
+   "axis": 10,
+   "kind": "beat",
+   "desc": "شجرة نسب من نقط ضوء بتتفرع جيل ورا جيل، وسلم من أربع درجات قدامها:",
+   "phrases": [],
+   "items": [
+    {
+     "label": "LEVEL 1 · From follower to leader",
+     "extra": "",
+     "line": 250
+    },
+    {
+     "label": "LEVEL 2 · From manager to leader",
+     "extra": "",
+     "line": 251
+    },
+    {
+     "label": "LEVEL 3 · From leader to better leader",
+     "extra": "",
+     "line": 252
+    },
+    {
+     "label": "LEVEL 4 · From good to great",
+     "extra": "",
+     "line": 253
+    }
+   ],
+   "line": 249,
+   "tmpl": "steps"
+  },
+  {
+   "axis": 10,
+   "kind": "beat",
+   "desc": "شبكة عصبية دهبي بتنوّر، وست طرق تفكير بتطلع منها:",
+   "phrases": [],
+   "items": [
+    {
+     "label": "Think big",
+     "extra": "",
+     "line": 255
+    },
+    {
+     "label": "Think of people",
+     "extra": "",
+     "line": 256
+    },
+    {
+     "label": "Think continually",
+     "extra": "",
+     "line": 257
+    },
+    {
+     "label": "Think bottom line",
+     "extra": "",
+     "line": 258
+    },
+    {
+     "label": "Think without lines",
+     "extra": "",
+     "line": 259
+    },
+    {
+     "label": "Think quickly",
+     "extra": "",
+     "line": 260
+    }
+   ],
+   "line": 254,
+   "tmpl": "arc"
+  },
+  {
+   "axis": 10,
+   "kind": "beat",
+   "desc": "**EGYPT & MENA LENS**. ظرف مرتب وجراف أسعار بيعدّيه، وبعدين شاشة بتوري أثر الشغل على عملاء مبسوطين.",
+   "phrases": [
+    "EGYPT & MENA LENS"
+   ],
+   "items": [],
+   "line": 261,
+   "tmpl": "egypt"
+  },
+  {
+   "axis": 10,
+   "kind": "beat",
+   "desc": "خريطة مصر بتنور بنقط شباب بكثافة، وسلسلة إيدين بتتمد لحد ما تغطي الخريطة.",
+   "phrases": [],
+   "items": [],
+   "line": 262,
+   "tmpl": "egypt"
+  },
+  {
+   "axis": "outro",
+   "kind": "beat",
+   "desc": "العشر أعمدة المضيئة من المقدمة بترجع، وكل عمود بينوّر وعليه درسه:",
+   "phrases": [],
+   "items": [
+    {
+     "label": "Lead with influence, focus on the vital 20%",
+     "extra": "",
+     "line": 264
+    },
+    {
+     "label": "Be trusted, then lead change",
+     "extra": "",
+     "line": 265
+    },
+    {
+     "label": "Solve problems with the right attitude",
+     "extra": "",
+     "line": 266
+    },
+    {
+     "label": "Value people, share a vision",
+     "extra": "",
+     "line": 267
+    },
+    {
+     "label": "Discipline yourself, build your team",
+     "extra": "",
+     "line": 268
+    },
+    {
+     "label": "Raise successors, set the climate",
+     "extra": "",
+     "line": 269
+    },
+    {
+     "label": "Choose carefully, nurture deeply",
+     "extra": "",
+     "line": 270
+    },
+    {
+     "label": "Equip many, develop a few",
+     "extra": "",
+     "line": 271
+    },
+    {
+     "label": "Build and coach a dream team",
+     "extra": "",
+     "line": 272
+    },
+    {
+     "label": "Add value and reproduce leaders",
+     "extra": "",
+     "line": 273
+    }
+   ],
+   "line": 263,
+   "tmpl": "grid"
+  },
+  {
+   "axis": "outro",
+   "kind": "beat",
+   "desc": "كل الأعمدة بتندمج في نقطة نور واحدة، والنقطة بتتحول لسؤال دهبي ضخم: **\"Who are you developing to take your place?\"**",
+   "phrases": [
+    "Who are you developing to take your place?"
+   ],
+   "items": [],
+   "line": 274,
+   "tmpl": "phrase"
+  },
+  {
+   "axis": "outro",
+   "kind": "beat",
+   "desc": "شاشة النهاية: **Thank You**",
+   "phrases": [
+    "Thank You"
+   ],
+   "items": [],
+   "line": 275,
+   "tmpl": "phrase"
+  }
+ ],
+ "narration": [
+  "القيادة من أكتر المفاهيم اللي اتكتب عنها في الإدارة، ومن أقلها اللي اتفهم صح. والنهارده هنحلل مدرسة واحدة من أهم مدارس القيادة الحديثة: مدرسة John C. Maxwell.",
+  "Maxwell قدّم أفكاره في كتابين. الأول سنة ١٩٩٣، وبيتكلم عن بناء القائد من جوه. والتاني سنة ١٩٩٥، وبيتكلم عن بناء القادة اللي حواليه.",
+  "الكتابين مع بعض عشرين فصل، وهنقسمهم عشر محاور. وفي كل محور هنعمل تلات حاجات: نعرّف المفهوم، ونحلل منطقه، ونطبقه على بيئة العمل في مصر والشرق الأوسط.",
+  "والفرضية الأساسية اللي الكتابين مبنيين عليها: القيادة مش صفة فطرية حكر على ناس معينة، القيادة مهارة بتتعلم وبتتطور.",
+  "والمنطق متسلسل: في الجزء الأول بنتعلم نقود نفسنا، وفي الجزء التاني بنتعلم نضاعف قيادتنا من خلال غيرنا.",
+  "أول سؤال لازم نجاوبه: يعني إيه قيادة؟ Maxwell بيعرّفها في كلمة واحدة: Influence. يعني القدرة إنك تأثر في الناس وتخليهم يتبعوك.",
+  "والفرق هنا جوهري: اللقب بيدّيك منصب، لكنه مش بيضمن إن حد يمشي وراك. اللي بيضمن ده هو الـ Influence.",
+  "والـ Influence مش حكر على القادة الرسميين. الدراسات اللي بيستشهد بيها الكتاب بتقول إن حتى أكتر شخص انطوائي بيأثر في حوالي عشر آلاف إنسان طول حياته.",
+  "والأهم إن الـ Influence مهارة قابلة للتطوير. وعشان كده الكتاب بيعتبرها استثمار: كل Influence بتبنيه النهارده بيرجعلك بعائد مضاعف بعدين.",
+  "ومن هنا بيقدم Maxwell أشهر نموذج في الكتاب: الـ Five Levels of Leadership. وهو بيوصف إزاي الـ Influence بيتطور على مراحل.",
+  "المستوى الأول Position: الناس بتتبعك لأنها مضطرة، والمصدر هنا السلطة الرسمية. وده أضعف مستوى، لأن الناس بتدّي فيه أقل مجهود ممكن.",
+  "المستوى التاني Permission: الناس بتتبعك لأنها عايزة. والمصدر هنا العلاقة، ودي أول نقلة من السلطة للتأثير الحقيقي.",
+  "المستوى التالت Production: الناس بتتبعك بسبب النتايج اللي بتحققها للمؤسسة. وهنا المصداقية بتيجي من الإنجاز.",
+  "المستوى الرابع People Development: الناس بتتبعك بسبب اللي عملته ليهم شخصيًا، لأنك طوّرتهم.",
+  "والمستوى الخامس Personhood: الناس بتتبعك بسبب انت مين وبتمثّل إيه. وده بييجي بعد سنين طويلة من القيادة الصحيحة.",
+  "والملاحظة التحليلية المهمة: كل ما تطلع لمستوى أعلى، بتحتاج وقت أطول، بس القيادة نفسها بتبقى أسهل، لأن الناس بتتبعك بإرادتها.",
+  "المحور التاني بيتكلم عن اللي Maxwell بيسميه مفتاح القيادة: الأولويات. والفكرة إن القائد الفعّال مش اللي بيشتغل أكتر في كل حاجة، القائد الفعّال بيشتغل أذكى في الحاجات القليلة اللي بتفرق.",
+  "وده تطبيق لمبدأ Pareto في القيادة: ٢٠٪ من الأولويات بتجيب ٨٠٪ من النتايج.",
+  "يعني ٢٠٪ من وقتك هي اللي بتنتج ٨٠٪ من نتايجك.",
+  "و٢٠٪ من فريقك هما اللي بيجيبوا ٨٠٪ من النجاح.",
+  "وبالتالي ٨٠٪ من الوقت اللي بتديه للناس لازم يتوجه لأحسن ٢٠٪ فيهم.",
+  "وعشان يحول المبدأ ده لسلوك، الكتاب بيقدم ست قواعد للاختيار:",
+  "Organize or agonize: لو مانظمتش وقتك، غيرك هينظمهولك.",
+  "Choose or lose: القائد بيختار أولوياته، والتابع بيتفاعل مع أي حاجة تيجي.",
+  "Evaluate or stalemate: التقييم المستمر بسؤالين: إيه المطلوب مني أنا تحديدًا؟ وإيه اللي بيحقق أعلى عائد؟",
+  "Good vs. best: الحاجة الكويسة كتير بتبقى أكبر عائق قدام الحاجة الأحسن.",
+  "You can't have it all: الوصول للأفضل بيتطلب رفض حاجات كتير كويسة.",
+  "وأخيرًا، كثرة الأولويات بتشل التنفيذ. لما كل حاجة تبقى مهمة، مفيش حاجة بتتنفذ.",
+  "طب ده بيظهر إزاي في بيئة العمل المصرية؟",
+  "مؤسسات كتير لسه بتقود من المستوى الأول: باللقب والسن والأقدمية. والنتيجة إن الموظفين الشباب بيطيعوا بس مش بيندمجوا. والتوصية هنا إن القائد يتحرك للمستوى التاني: يسمع، ويبني علاقات، ويلتزم بكلمته. لأن العلاقات في ثقافتنا بتفتح أبواب اللقب مش بيفتحها.",
+  "وفي الأولويات، المديرين بيضيّعوا أيام في مكالمات مستعجلة ورسايل واتساب واجتماعات طويلة، والشغل المهم مستني. والتطبيق العملي: طبّق الـ 80/20 كل أسبوع، حدد أهم تلات مهام، احمي وقتهم، واعمل Delegate للباقي.",
+  "المحور التالت بيبدأ بأهم مكون في القيادة حسب Maxwell: الـ Integrity. ويعني إن كلامك وأفعالك يبقوا حاجة واحدة. والكتاب بيفرق بين الـ Image، وهي اللي الناس فاكراك عليه، والـ Integrity، وهي انت فعلًا.",
+  "وأهميتها إنها بتبني الثقة، والناس بتتبع قائد تثق فيه، مش قائد شكله كويس وبس.",
+  "ومينفعش تطلب من حد سلوك انت نفسك مش بتعمله.",
+  "والسمعة غير الصورة. الصورة ممكن تتبني بسرعة، لكن السمعة الحقيقية بتتكسب ببطء.",
+  "والكتاب بيحدد سبع وظايف للـ Integrity في شخصية القائد:",
+  "بتبني الثقة، وهي أساس أي قيادة.",
+  "ليها قيمة Influence عالية، لأن الناس بتصدق القائد الثابت.",
+  "بتدعم معايير عالية، لأن القائد بيطلب من نفسه أكتر من غيره.",
+  "بتبني سمعة حقيقية مبنية على اللي انت عليه، مش على شكلك.",
+  "بتبدأ من القائد نفسه قبل ما تتطلب من غيره.",
+  "بتديه مصداقية، والمصداقية أهم من الذكاء.",
+  "وبتتكسب بصعوبة، في اختيارات صغيرة كل يوم.",
+  "وبعد الـ Integrity، Maxwell بيقول إن الاختبار النهائي للقيادة هو القدرة على إحداث تغيير إيجابي. وده بيتطلب الأول إننا نفهم مصادر مقاومة التغيير.",
+  null,
+  "الناس بتقاوم تغيير ماشاركتش في صناعته.",
+  "التغيير بيكسر عادات مريحة وآمنة.",
+  "الناس بتفضّل مشكلة معروفة عن مستقبل مجهول.",
+  "لو الهدف مش واضح، مفيش دعم.",
+  "الخوف إنهم يبانوا أقل كفاءة في الطريقة الجديدة.",
+  "ولما المكسب يبان صغير، المجهود بيبان كبير.",
+  "وعشان تتعامل مع المقاومة دي، الكتاب بيقترح ست خطوات لبناء بيئة تتقبل التغيير:",
+  "ابني ثقة، لأن الناس بتقبل التغيير من قائد بتثق فيه.",
+  "غيّر نفسك الأول.",
+  "افهم التاريخ: إيه اللي نجح وإيه اللي فشل قبل كده.",
+  "اكسب المؤثرين قبل الإعلان.",
+  "وضّح الفايدة بشكل ملموس.",
+  "ودّي الناس ملكية، خليهم يشاركوا في تشكيل التغيير.",
+  "وفي السياق المصري، الموظفين بيراقبوا بدقة إزاي الترقيات والمرتبات والوعود بتتدار، ووعد واحد مكسور ممكن يهد الثقة لسنين. والتوصية: الالتزام بالوعود الصغيرة، والشفافية في القرارات، وتطبيق نفس القواعد على الكل، بما فيهم القرايب والأصدقاء.",
+  "ومصر بتمر بتغيير سريع: دفع إلكتروني، وخدمات حكومية رقمية، وطرق شغل جديدة، ولسه فيه مقاومة. لكن تجربة InstaPay بتوضح المبدأ: الانتشار كان سريع أول ما الناس شافت فايدة شخصية واضحة. يعني وضّح الفايدة، واكسب المؤثرين الأول.",
+  "المحور الرابع بيبدأ باللي Maxwell بيسميه أسرع طريق لاكتساب القيادة: حل المشاكل. والفكرة إن المشاكل موجودة عند الكل، لكن القائد هو اللي بيواجهها بدري ويحلها بكفاءة.",
+  "الاختبار الحقيقي هو اكتشاف المشكلة قبل ما تبقى أزمة.",
+  "وحجم المشاكل اللي القائد بيتحملها مقياس لحجمه كقائد.",
+  "والمدخل الصحيح نفسي قبل ما يكون فني: المشكلة ببساطة حاجة تقدر تعمل فيها حاجة.",
+  "والكتاب بيقدم منهجية من تسع خطوات:",
+  "تحديد المشكلة الحقيقية مش أعراضها.",
+  "ترتيب أولويتها.",
+  "تعريفها بوضوح.",
+  "اختيار الناس اللي هتساعد.",
+  "جمع الأسباب.",
+  "جمع الحلول الممكنة.",
+  "تنفيذ أفضل حل.",
+  "تقييم النتيجة.",
+  "ووضع قواعد تمنع تكرار المشكلة.",
+  "والشق التاني من المحور ده هو الـ Attitude، اللي Maxwell بيسميها الـ Extra Plus في القيادة. وبيقول إنها كتير بتحدد النجاح أكتر من المهارة والموهبة.",
+  "والفكرة المحورية: المهم مش اللي بيحصلي، المهم اللي بيحصل جوايا.",
+  "والـ Attitude اختيار ومسؤولية شخصية.",
+  "وهي معدية: الـ Attitude بتاعة القائد بتشكّل الـ Attitude بتاعة الفريق كله.",
+  "وتغيير الـ Attitude بيمشي في ست مراحل:",
+  "ملاحظة المشاعر السلبية.",
+  "تحديد السلوك اللي بيترتب عليها.",
+  "اكتشاف الأفكار اللي وراها.",
+  "صياغة طريقة التفكير البديلة.",
+  "الالتزام قدام الناس.",
+  "وخطة بقياس يومي ومحاسبة.",
+  "وفي السياق المصري، التضخم وتغيرات سعر العملة وقيود الاستيراد من ٢٠٢٢ اضطرت شركات كتير تحل مشاكلها بسرعة. والقادة اللي اكتشفوا المشكلة بدري، ولقوا موردين محليين أو غيّروا التسعير بذكاء، كسبوا ثقة فرقهم.",
+  "وفي الأوقات الاقتصادية الصعبة، الخطاب السلبي بينتشر بسرعة في المكتب وعلى السوشيال ميديا. والقائد هو اللي بيحدد المود: واقعية مع تفاؤل، وتركيز على اللي الفريق يقدر يتحكم فيه، واحتفال بالمكاسب الصغيرة.",
+  "المحور الخامس بيركز على أغلى أصول المؤسسة: الناس. وMaxwell بيقول إن طريقة تعاملنا مع الناس بتبدأ من افتراضاتنا عنهم.",
+  "أول افتراض: كل إنسان عايز يحس إن له قيمة.",
+  "التاني: كل الناس محتاجة تشجيع صادق.",
+  "التالت: الناس بتقبل القائد قبل ما تقبل خطته.",
+  "والرابع: أغلب الناس محتاجين حد يوريهم الطريق.",
+  "والكتاب بيقترح ست أسئلة يسألها أي قائد بيطوّر ناس:",
+  "هل أنا ببني الناس ولا بستخدمهم؟",
+  "هل بهتم كفاية إني أواجه بصراحة؟",
+  "هل بسمع المشاعر مش الكلمات بس؟",
+  "إيه نقط قوة الشخص ده؟ والتركيز يبقى على تطوير القوة مش إصلاح الضعف بس.",
+  "هل تطوير الناس أولوية حقيقية؟",
+  "وهل العلاقة فيها قيمة للطرفين؟",
+  "وبعد الناس ييجي الـ Vision، اللي الكتاب بيعتبرها الصفة اللي مينفعش قائد يستغنى عنها. وبيصنف الناس فيها أربع مستويات:",
+  "الـ Wanderers: مش شايفين أي رؤية.",
+  "الـ Followers: شايفينها بس مش بيتحركوا لوحدهم.",
+  "الـ Achievers: شايفينها وبيسعوا ليها.",
+  "والـ Leaders: شايفينها، وبيسعوا ليها، وبيخلوا غيرهم يشوفها.",
+  "وبيحدد ست مصادر للـ Vision:",
+  "جواك: إيه اللي بتحس بيه بقوة.",
+  "ماضيك: اتعلمت إيه.",
+  "محيطك: إيه اللي بيحصل للناس.",
+  "المستقبل: الصورة الكبيرة.",
+  "قيمك ومبادئك.",
+  "ومواردك المتاحة.",
+  "وفي مصر، شباب موهوبين كتير بيسافروا الخليج أو بيشتغلوا Remote. المرتب عامل مهم، لكن الإحساس بالتقدير عامل لا يقل أهمية. والتوصية: تقدير مستمر، ومسارات نمو واضحة، والتعامل مع الموظفين كشركاء مش كتكلفة.",
+  "ورؤية مصر ٢٠٣٠ مثال على إزاي رؤية قومية بتوجّه مشاريع كبيرة. لكن شركات كتير مش بتشارك رؤيتها مع موظفيها. والمطلوب ترجمة رؤية الشركة لصورة بسيطة يفهمها كل فريق: رايحين فين، ودوره إيه.",
+  "المحور السادس بيتكلم عن تمن القيادة: الـ Self-Discipline. والكتاب بيحدد إزاي تبدأ، في أربع خطوات:",
+  "ابدأ بنفسك.",
+  "ابدأ بدري.",
+  "ابدأ صغير، بعادة تقدر تلتزم بيها.",
+  "وابدأ دلوقتي.",
+  "وبيقارن بين نمطين: اللي بيحركهم الـ Character، واللي بيحركهم مزاجهم.",
+  "الأول بيعمل الصح وبعدين يحس بالرضا، والتاني مستني يحس الأول.",
+  "الأول بيحركه الالتزام، والتاني الراحة.",
+  "الأول قراراته مبنية على مبادئ، والتاني على اللي يعجب الناس.",
+  "الأول بيصنع الزخم، والتاني بيستناه.",
+  "الأول بيسأل عن مسؤولياته، والتاني عن حقوقه.",
+  "والأول بيكمل وقت المشاكل، والتاني بيستسلم.",
+  "وآخر فصل في الكتاب الأول بيقدم أهم درس: الناس الأقرب للقائد هما اللي بيحددوا مستوى نجاحه.",
+  "الفرق الناجحة عندها قادة عظماء بيعملوا البيئة الصح.",
+  "وبتختار ناسها كويس، لأن التعيين من أهم قرارات القائد.",
+  "وبتطوّر كل عضو باستمرار.",
+  "وبيقدم خمس قواعد للتعيين:",
+  "كل ما المؤسسة تصغر، كل تعيين بيفرق أكتر.",
+  "حدد الشخص المطلوب: Character و Attitude و Fit.",
+  "وضّح متطلبات الوظيفة قبل المقابلة.",
+  "افهم أهداف المرشح واربطها بالدور.",
+  "ولو مش قادر تعيّن الأفضل، عيّن شباب هيبقوا الأفضل.",
+  "وفي السياق المصري، الاجتماعات المتأخرة ومواعيد التسليم المتأجلة ظاهرة شائعة، ومع الوقت الفريق بيقلد عادات القائد. والتوصية: الانضباط في المواعيد، والأولويات في الأجندة، والوفاء بالالتزامات. لأن الانضباط في القمة بيتحول لثقافة.",
+  "وشركات عائلية كتير بتعيّن من خلال القرابة والمعارف، مع إن عندنا خريجين متعلمين كتير مستنيين فرصة. والتوصية: التعيين على الإمكانيات والـ Attitude ثم التدريب، واستخدام برامج التدريب والخريجين لبناء المواهب من جوه.",
+  "ننتقل للجزء التاني، ومحوره مختلف: مش إزاي تبقى قائد، لكن إزاي تضاعف قيادتك من خلال قادة تانيين.",
+  "والكتاب بيبدأ بمبدأ حاسم: مفيش نجاح من غير حد يخلفك.",
+  "لأن نجاح القائد معتمد على القادة اللي حواليه.",
+  "ونمو المؤسسة محدود بإمكانيات ناسها.",
+  "والقادة الجداد بيشاركوا الشغل والضغط.",
+  "والكتاب بيستشهد بتجربة حصانين في مسابقة جر: الأول جر حوالي ٤٥٠٠ رطل لوحده، والتاني ٤٤٠٠، لكن مع بعض جروا أكتر من ١٢٠٠٠. والدرس إن القيادة الجماعية بتضاعف، مش بتجمع بس.",
+  "وبعدين بيقدم تشبيه مهم: القائد لازم يكون Thermostat مش Thermometer.",
+  "الترمومتر بيقيس الجو، والترموستات بيحدده.",
+  "الأول سلبي، والتاني فاعل.",
+  "الأول بيتأثر بمود الفريق، والتاني بيصنعه.",
+  "والأول بيستنى الزخم، والتاني بيبنيه قبل ما يطلب التغيير.",
+  "وبناء بيئة بتطلّع قادة بيتطلب ست عناصر:",
+  "القدوة.",
+  "اكتشاف القائد جوه كل شخص.",
+  "مكافأة الإنتاج مش المنصب.",
+  "مساحة وموارد للنمو.",
+  "أهداف كبيرة بتجذب ناس كبار.",
+  "وقرارات صعبة لحماية البيئة.",
+  "وفي مصر، شركات كتير بيقرر فيها المؤسس أو المدير العام كل حاجة، ولما يمشي الشغل بيتأثر. والتوصية: التخطيط للخلافة بدري، وسؤال كل مدير: مين هياخد مكانك؟",
+  "والخوف من الخطأ والتسلسل الهرمي الصارم ممكن يمنع الشباب من المشاركة. والمطلوب: أمان نفسي لمشاركة الأفكار، ومكافأة النتايج قبل الأقدمية، ومسؤولية حقيقية.",
+  "المحور التامن بيبدأ بالمسؤولية الأساسية للقائد: اختيار القادة المحتملين. والكتاب بيشبّه التعيين بالقفز بالباراشوت: أول ما تقفز، الالتزام بيبدأ.",
+  "الاختيار الصح بيضاعف المكاسب، والغلط بيضاعف المشاكل.",
+  "قيّم قادتك الحاليين والفجوات الموجودة.",
+  "والتسرع وضيق الوقت بيودوا لاختيارات ضعيفة.",
+  "وبيحدد عشر صفات للقائد المحتمل:",
+  "الـ Character.",
+  "الـ Influence.",
+  "الـ Attitude الإيجابية.",
+  "مهارات التعامل مع الناس.",
+  "مواهب واضحة.",
+  "سجل إنجازات.",
+  "الثقة بالنفس.",
+  "الانضباط الذاتي.",
+  "التواصل الفعال.",
+  "وعدم الرضا بالوضع القائم.",
+  "وبعد الاختيار تيجي الرعاية، أو الـ Nurturing، اللي الكتاب بيسميها المهمة الحاسمة:",
+  "بناء الثقة كأساس للنمو.",
+  "استثمار الوقت.",
+  "الإيمان المعلن بالشخص.",
+  "الثبات.",
+  "الحفاظ على الأمل.",
+  "والأمان اللي يسمح بالتجربة.",
+  "وبيقدم تمن إرشادات لأي حد بيتعلم من Mentor:",
+  "اسأل الأسئلة الصح.",
+  "وضّح التوقعات.",
+  "اقبل موقع المتعلم.",
+  "احترم الـ Mentor من غير تقديس.",
+  "طبّق فورًا.",
+  "احترم وقته.",
+  "كافئه بالتقدم.",
+  "وماتهددش بالانسحاب.",
+  "وفي مصر، التعيين كتير بيعتمد على الواسطة والـ CV واسم الجامعة، وصفات القيادة الحقيقية نادرًا ما بتتقاس. والتوصية: مقابلات منظمة ومهام عملية تختبر الـ Character والـ Attitude ومهارات التعامل.",
+  "والـ Mentoring الرسمي لسه نادر، رغم إن الشباب بيطلبوه. والبداية بسيطة: ربط كل مدير جديد بقائد أقدم بلقاءات منتظمة.",
+  "المحور التاسع بيتكلم عن الـ Equipping، أي تدريب الناس على الشغل. والكتاب بيستند لنسب الاحتفاظ بالمعلومة: بنفتكر ١٠٪ من اللي بنسمعه، و٥٠٪ من اللي بنشوفه، و٧٠٪ من اللي بنقوله، و٩٠٪ من اللي بنسمعه ونشوفه ونقوله ونعمله.",
+  "ومن هنا نموذج التدريب في خمس خطوات:",
+  "أنا أعمل وانت تتفرج.",
+  "أنا أعمل وانت تساعد، وأشرح ليه.",
+  "انت تعمل وأنا أساعد وأصحح.",
+  "انت تعمل لوحدك وأنا أشجع.",
+  "وانت تدرّب حد تاني.",
+  "وبعدين بيفرّق الكتاب بين تلات مفاهيم. الرعاية: اهتمام بالاحتياج، علاقة، بتحافظ على القيادة، ومطلوبة للكل. التجهيز: تدريب على المهمة، تعامل وظيفي، بيضيف قيادة، ومطلوب لناس كتير. والتطوير: نمو شخصي، تركيز على الشخص، تحوّل حقيقي، بيضاعف القيادة، ومطلوب لقلة مختارة.",
+  "ولتطوير القلة دي، ست أدوات:",
+  "تلات أسئلة تحفيز: هما عايزين إيه؟ يقدروا يوصلوله؟ وهيتكافئوا؟",
+  "الاستماع لأهدافهم وأحلامهم.",
+  "خطة نمو بوقت يومي للتعلم والتطبيق.",
+  "تجارب متنوعة بتبني مهارات جديدة.",
+  "مواجهة واضحة ولطيفة وسريعة.",
+  "وقبول إن مش كل الناس هتكبر.",
+  "وفي مصر، التدريب كتير بيبقى محاضرات وسلايدز، والخريجين بيفتقدوا المهارات العملية. والتوصية: تطبيق نموذج الخطوات الخمسة في الشغل نفسه.",
+  "وميزانيات التدريب كتير أول حاجة بتتقطع وقت الضغط. لكن التطوير مش تكلفة، التطوير هو اللي بيحافظ على أفضل الكفاءات. والمطلوب اختيار عدد محدود من أصحاب الإمكانيات العالية والاستثمار فيهم بعمق.",
+  "المحور الأخير بيبدأ بأعلى عائد على وقت القائد: الـ Dream Team، أو فريق الأحلام من القادة.",
+  "أعضاؤه بيهتموا ببعض.",
+  "متفقين على الهدف.",
+  "ومصلحة الفريق قبل الفرد.",
+  "وبيحدد الكتاب عشر صفات للفريق ده:",
+  "الاهتمام المتبادل.",
+  "وضوح الأولويات.",
+  "التواصل المفتوح.",
+  "النمو المشترك.",
+  "التوافق.",
+  "الفريق قبل الذات.",
+  "أدوار محددة.",
+  "بدلاء أقوياء.",
+  "وعي بموقف الفريق.",
+  "والاستعداد لدفع التمن.",
+  "ودور القائد هنا دور المدرب، وبيقوم بعشر مهام:",
+  "اختيار اللاعيبة.",
+  "توضيح الخطة.",
+  "تجميع الفريق.",
+  "معرفة تفضيلات كل لاعب.",
+  "حل المشاكل.",
+  "تقديم الدعم.",
+  "كسب الاحترام.",
+  "التعامل مع كل لاعب حسب احتياجه.",
+  "الاستمرار في الفوز.",
+  "وفهم مستوى كل لاعب.",
+  "وأكبر عائق قدام المدرب هو عدم التفويض. والكتاب بيحدد ست أسباب:",
+  "عدم الأمان.",
+  "عدم الثقة في الآخرين.",
+  "ضعف القدرة على التدريب.",
+  "التمسك بالمهام الممتعة.",
+  "تجارب فاشلة سابقة.",
+  "وضيق الوقت.",
+  "وفي مصر، الروابط العائلية والاجتماعية ممكن تبني فرق مخلصة، أو تعمل شلل ومحسوبية. والتوصية: هوية واحدة للفريق، بأدوار واضحة، وهدف مشترك، ونفس القواعد للكل.",
+  "وتركيز القرارات في القمة بيخلي الموظفين يستنوا موافقة على حاجات صغيرة. والتوصية: تفويض تدريجي، وسلطة مع المهمة، وتدريب بدل التحكم.",
+  "وفي فصل القيمة، الكتاب بيفرّق بين اللي بياخد مرتب واللي بيصنع قيمة:",
+  "الأول بيسأل هياخد إيه، والتاني هيدّي إيه.",
+  "الأول بيقول مش شغلي، والتاني بيقول أقدر أساعد.",
+  "الأول بيرمي المسؤولية، والتاني بيتحملها.",
+  "الأول بيفكر في صورته، والتاني في صورة الفريق.",
+  "الأول عايز المقابل الأول، والتاني بينتج الأول.",
+  "والقيمة بتتحرك في الاتجاهين: القائد بيدّي القادة الجداد قدوة ورؤية وتشجيع وثقة بالنفس وتطوير وصلاحيات. وهما بيرجّعوله ولاء وتشجيع ومشورة والتزام بالتنفيذ وتنوع في المواهب وتأثير أوسع.",
+  "وآخر فصل بيتكلم عن الإرث: إنك تطلّع أجيال من القادة، وده بيمر بأربع مراحل:",
+  "من تابع لقائد، بالإيمان والتمكين.",
+  "من مدير لقائد، بتعليمه يفكر زي القادة.",
+  "من قائد لقائد أفضل، بالقدوة والـ Feedback.",
+  "ومن جيد لعظيم، بخطط نمو وتحديات جديدة.",
+  "والقادة دول بيتميزوا بست طرق تفكير:",
+  "تفكير كبير.",
+  "تفكير في الناس.",
+  "تفكير مستمر.",
+  "تفكير في النتايج.",
+  "تفكير من غير حدود.",
+  "وتفكير وقرار في الوقت المناسب.",
+  "وفي مصر، موظفين كتير شايفين الشغل مجرد مرتب، خصوصًا لما الدخل مش ماشي مع الأسعار. والتوصية: مساعدة الناس يلاقوا معنى، بإظهار أثرهم، ومشاركة النجاح، وإعطائهم صوت في القرارات.",
+  "ومصر عندها تركيبة سكانية شابة جدًا، ودي فرصة قيادية ضخمة. والتوصية إن كل مدير يطلّع على الأقل خليفة واحد، لأن ده اللي بيخلي المؤسسات، والاقتصاد كله، يستمر في النمو.",
+  "نختم بعشر دروس بتلخص المدرسة دي:",
+  "القيادة بالـ Influence، والتركيز على الـ ٢٠٪ الحيوية.",
+  "الثقة أولًا، وبعدين قيادة التغيير.",
+  "حل المشاكل بالـ Attitude الصحيحة.",
+  "تقدير الناس ومشاركة الرؤية.",
+  "انضباط الذات وبناء الفريق.",
+  "إعداد الخلفاء وصناعة البيئة.",
+  "الاختيار الدقيق والرعاية العميقة.",
+  "تجهيز الكثير وتطوير القليل.",
+  "بناء فريق أحلام وتدريبه.",
+  "إضافة القيمة وتطليع أجيال من القادة.",
+  "وفي النهاية، معيار نجاح أي قائد مش اللي حققه بنفسه، لكن القادة اللي سابهم وراه. والسؤال اللي نسيبه معاكم: مين اللي انت بتطوّره عشان ياخد مكانك؟",
+  "شكرًا لحسن استماعكم."
+ ]
+}
