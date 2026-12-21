@@ -358,14 +358,17 @@ function cardMesh(title, body, { num = "", w = 3.4, gold = false, titleSize = 64
   const mat = new THREE.MeshBasicMaterial({ map: t, transparent: true, depthWrite: false }); mat.color.setScalar(0.95);
   const face = new THREE.Mesh(new THREE.PlaneGeometry(w, ch / PX), mat); grp.add(face);
   // a soft gold halo behind the card, lit while the card is being explained
-  const halo = new THREE.Mesh(new THREE.PlaneGeometry(w + 0.35, ch / PX + 0.35), new THREE.MeshBasicMaterial({ color: 0xffd86b, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending }));
-  halo.position.z = -0.03; grp.add(halo);
-  const back = new THREE.Mesh(new THREE.BoxGeometry(w * 0.985, ch / PX * 0.985, 0.08), new THREE.MeshStandardMaterial({ color: gold ? 0x9c7b12 : 0x132245, metalness: 0.6, roughness: 0.35, transparent: true }));
+  const hw = w + 0.13, hh = ch / PX + 0.13, hr = 0.2, hs = new THREE.Shape(); // rounded gold border
+  hs.moveTo(-hw / 2 + hr, -hh / 2); hs.lineTo(hw / 2 - hr, -hh / 2); hs.quadraticCurveTo(hw / 2, -hh / 2, hw / 2, -hh / 2 + hr); hs.lineTo(hw / 2, hh / 2 - hr); hs.quadraticCurveTo(hw / 2, hh / 2, hw / 2 - hr, hh / 2);
+  hs.lineTo(-hw / 2 + hr, hh / 2); hs.quadraticCurveTo(-hw / 2, hh / 2, -hw / 2, hh / 2 - hr); hs.lineTo(-hw / 2, -hh / 2 + hr); hs.quadraticCurveTo(-hw / 2, -hh / 2, -hw / 2 + hr, -hh / 2);
+  const halo = new THREE.Mesh(new THREE.ShapeGeometry(hs, 12), new THREE.MeshBasicMaterial({ color: gold ? 0xfff0c0 : 0xe8c350, transparent: true, opacity: 0, depthWrite: false }));
+  halo.position.z = -0.012; halo.renderOrder = -1; grp.add(halo);
+  const back = new THREE.Mesh(new THREE.BoxGeometry(w - 0.12, ch / PX - 0.12, 0.08), new THREE.MeshStandardMaterial({ color: gold ? 0x9c7b12 : 0x132245, metalness: 0.6, roughness: 0.35, transparent: true }));
   back.position.z = -0.06; grp.add(back);
   grp.userData = { w, h: ch / PX, halo };
   return grp;
 }
-function setHalo(card, v) { card.userData.halo.material.opacity = 0.3 * v; }
+function setHalo(card, v) { card.userData.halo.material.opacity = 0.95 * v; card.userData.halo.visible = v > 0.01; }
 // card entrance: from depth with a tilt, a blur-free 3D swing
 function enter(o, home, lt, ti, from = new THREE.Vector3(0, -1.5, -10), spin = 0.9) {
   const q = clamp((lt - ti) / 0.9), e = eo(q);
@@ -384,12 +387,56 @@ function lookSmooth(target, lt, keys, dist, height = 0.6) {
   camera.lookAt(p.x * 0.75, p.y * 0.7, p.z);
 }
 
+// frame a w×h content box (centred on cx,cy) in the area under the header band, with a gentle lean to the active item
+function fitCam(w, h, cx, cy, lt, fx = 0, fy = 0, min = 8) {
+  const d = Math.max(min, w / 1.25, h / 0.545), oy = 0.075 * d;
+  camera.position.set(cx + Math.sin(lt * 0.15) * 0.5 + (fx - cx) * 0.06, cy + oy + 0.15 + (fy - cy) * 0.05, d);
+  camera.lookAt(cx + (fx - cx) * 0.04, cy + oy + (fy - cy) * 0.04, 0);
+}
+// eased focus point between the revealed items
+function focusAt(times, homes, lt) {
+  const a = activeIndex(times, lt); if (a < 0) return new THREE.Vector3();
+  const e = eio(clamp((lt - times[a]) / 1.1)); return (a ? homes[a - 1].clone() : new THREE.Vector3()).lerp(homes[a], e);
+}
+// what the narrator introduces before the first item lands (keyed by the first item)
+const LEADS = {
+  "LEVEL 1 · POSITION · Rights": "The Five Levels of Leadership", "Organize or agonize": "6 Rules for Choosing", "Builds trust": "INTEGRITY · 7 Functions",
+  "1 · Build trust": "Leading Change · 6 Steps", "1 · Identify": "Problem Solving · 9 Steps", "Problem feelings": "Changing Attitude · 6 Stages",
+  "Building people, or using them?": "6 Questions for People Developers", "Look within": "6 Sources of VISION", "Small team, big impact": "5 Hiring Principles",
+  "Measures the climate ↔ Sets the climate": "Thermometer vs. Thermostat", "Model leadership": "A Climate That Grows Leaders", "Character": "10 Qualities of a Potential Leader",
+  "I model": "Equipping · 5 Steps", "Ask 3 motivation questions": "Developing the Few · 6 Tools", "Care for one another": "10 Qualities of a Dream Team",
+  "Chooses players well": "The Leader as Coach · 10 Tasks", "Insecurity": "Why Leaders Don't Delegate", "LEVEL 1 · From follower to leader": "LEGACY · 4 Stages",
+  "Think big": "6 Ways Leaders Think", "Lead with influence, focus on the vital 20%": "10 Lessons to Remember", "Start with yourself": "SELF-DISCIPLINE · The Price Tag of Leadership",
+  "See it before it's an emergency": "PROBLEM SOLVING", "It is not what happens to me… it is what happens in me.": "ATTITUDE · The Extra Plus",
+  "20% · of your time produces 80% of your results": "80 / 20 · The Pareto Principle", "Ask the right questions": "8 Mentoring Guidelines",
+};
+function makeLead(sp) {
+  const its = sp.items || [], t0 = (sp.itemTimes || [])[0];
+  if (!its.length || t0 === undefined || t0 < 1.2) return null;
+  const txt = LEADS[its[0].label] || (sp.phrases || []).join(sp.type === "compare" ? "  vs.  " : " · "); if (!txt) return null;
+  const lines = []; let cur = ""; for (const w of txt.split(" ")) { if ((cur + " " + w).length > 42 && cur) { lines.push(cur); cur = w; } else cur = cur ? cur + " " + w : w; } lines.push(cur);
+  const o = new THREE.Group(); o.visible = false; camera.add(o);
+  let wide = 0; lines.forEach((l, k) => { const m = text3D(l, 0.62, { color: "#ffd86b", bright: true, glow: 3, edge: "#6b5410" }, 5); m.position.y = ((lines.length - 1) / 2 - k) * 0.72; o.add(m); });
+  wide = new THREE.Box3().setFromObject(o).getSize(new THREE.Vector3()).x;
+  const line = new THREE.Mesh(new THREE.PlaneGeometry(1, 0.02), new THREE.MeshBasicMaterial({ color: 0xe8c350, transparent: true })); line.position.y = -lines.length * 0.36 - 0.18; o.add(line);
+  return { o, line, t0, wide, n: lines.length };
+}
+function updateLead(L, lt, dur, on) {
+  if (!L) return; const v = on && lt > 0.05; L.o.visible = v; if (!v) return;
+  const e = eo(clamp((lt - 0.1) / 0.9)), up = eio(clamp((lt - (L.t0 - 0.75)) / 0.8)), out = clamp((dur - lt) / 0.3);
+  const big = Math.min(1.3, 7.6 / L.wide), small = Math.min(L.n > 1 ? 0.42 : 0.55, 5.6 / L.wide);
+  setOpacity(L.o, e * out); L.o.scale.setScalar(lerp(big, small, up) * (0.8 + 0.2 * e) * (1 + 0.012 * lt * (1 - up) / Math.max(1, L.t0) * 4));
+  L.o.position.set(0, lerp(0.1, 2.12, up), -7 - (1 - e) * 5); L.o.rotation.set(0, (1 - e) * 0.6, 0);
+  L.line.scale.x = Math.max(0.001, L.wide * 0.6 * eo(clamp((lt - 0.5) / 0.9)) * (1 - up));
+}
+
 const T3 = {};
 // key phrases flying in from depth
 T3.phrase = (g, s) => {
   const ph = s.phrases.slice(0, 3);
   const objs = ph.map((p, k) => { const o = text3D(p, k === 0 ? 1.15 : 0.8, { color: k === 0 ? "#ffd86b" : "#ffffff", bright: k === 0, glow: k === 0 ? 4 : 0, edge: "#6b5410" }, k === 0 ? 8 : 4);
-    o.userData.home = new THREE.Vector3(0, ph.length === 1 ? 0 : 1.1 - k * 1.5, 0); g.add(o); return o; });
+    const bw = new THREE.Box3().setFromObject(o).getSize(new THREE.Vector3()).x, holder = new THREE.Group(); o.scale.setScalar(Math.min(1, 9.6 / bw)); holder.add(o);
+    holder.userData.home = new THREE.Vector3(0, ph.length === 1 ? 0 : 1.1 - k * 1.5, 0); g.add(holder); return holder; });
   const ring = new THREE.Mesh(new THREE.TorusGeometry(5.5, 0.02, 8, 200), new THREE.MeshBasicMaterial({ color: GOLD, transparent: true, opacity: 0.35 })); ring.position.z = -3; g.add(ring);
   return { update(lt, dur) {
     objs.forEach((o, k) => enter(o, o.userData.home, lt, 0.3 + k * 0.6, new THREE.Vector3(0, 0, -16), 0.7));
@@ -422,7 +469,7 @@ T3.counter = (g, s) => {
       o.num.position.set(o.x, -2.6 + o.h * eo(q) + 0.75, 0.75); setOpacity(o.num, clamp((lt - ti) / 0.4));
       if (o.lab) { o.lab.position.set(o.x, -3.3, 1.2); setOpacity(o.lab, clamp((lt - ti - 0.4) / 0.5)); }
     });
-    camera.position.set(Math.sin(lt * 0.1) * 2.5, 1.2, lerp(13.5, 12, eio(clamp(lt / dur)))); camera.lookAt(0, -0.4, 0);
+    fitCam(cols.length * 3.5 + 1, 6.7, 0, -0.75, lt);
     return { floor: false }; } };
 };
 // staircase / pyramid of levels, each level lands when it is explained
@@ -433,7 +480,7 @@ T3.steps = (g, s) => {
     const block = new THREE.Mesh(new THREE.BoxGeometry(2.35, h, 2.35), new THREE.MeshStandardMaterial({ color: top ? 0xe8c350 : 0x2f4c9a, metalness: top ? 0.85 : 0.4, roughness: 0.3, emissive: top ? 0x6a4e08 : 0x0d1a3a, emissiveIntensity: 0.4 }));
     block.geometry.translate(0, h / 2, 0); block.position.set(x, -3, 0); g.add(block);
     const [lv, ...rest] = it.label.split(" · ");
-    const card = cardMesh(rest[0] || lv, rest.slice(1).join(" · "), { w: 2.4, titleSize: 54, bodySize: 36, gold: top });
+    const card = cardMesh(rest[0] || lv, rest.slice(1).join(" · "), { w: 2.4, titleSize: 56, bodySize: 46, gold: top });
     const lvl = text3D(lv, 0.3, { font: "Inter", color: "#e8c350", size: 80, weight: "800" }, 1);
     g.add(card, lvl); return { block, card, lvl, x, h };
   });
@@ -443,23 +490,23 @@ T3.steps = (g, s) => {
       o.block.scale.y = 0.02 + 0.98 * eb(q); o.block.visible = q > 0;
       o.card.position.set(o.x, -3 + o.h + 0.25 + o.card.userData.h / 2 + (1 - eo(q)) * 1.5, 1.2); setOpacity(o.card, clamp((lt - ti - 0.3) / 0.5)); setHalo(o.card, k === a ? 1 : 0);
       o.lvl.position.set(o.x, -3 + o.h * eb(q) * 0 + 0.35, 1.35); setOpacity(o.lvl, clamp((lt - ti - 0.2) / 0.5)); });
-    const tgt = a >= 0 ? steps[a] : steps[0];
-    const p = new THREE.Vector3(tgt.x, -3 + tgt.h, 0), k2 = eio(clamp((lt - (s.itemTimes[Math.max(a, 0)] || 0)) / 1.2));
-    camera.position.set(p.x * 0.55, p.y * 0.5 + 1.3, 12.5); camera.lookAt(p.x * 0.65, p.y * 0.55, 0);
+const f = focusAt(s.itemTimes, steps.map((o) => new THREE.Vector3(o.x, 0, 0)), lt);
+    fitCam(n * 2.55 + 0.3, 1 + (n - 1) * 0.85 + 2.5, 0, -2.9 + (1 + (n - 1) * 0.85 + 1.5) / 2, lt, f.x, 0, 9.5);
     return { floor: false }; } };
 };
 // numbered process along a glowing 3D path
 T3.path = (g, s) => {
-  const n = s.items.length, pts = s.items.map((_, k) => new THREE.Vector3((k - (n - 1) / 2) * 3.1, Math.sin(k * 0.9) * 0.7, -Math.cos(k * 0.55) * 1.5));
+  const n = s.items.length, cols = Math.ceil(n / 2), gap = cols > 3 ? 3.0 : 3.6,
+    pts = s.items.map((_, k) => { const r = k < cols ? 0 : 1, c = r ? cols - 1 - (k - cols) : k; return new THREE.Vector3((c - (cols - 1) / 2) * gap, (r ? -1.0 : 1.75) + Math.sin(c * 1.3) * 0.18, 0); });
   const curve = new THREE.CatmullRomCurve3(pts);
   const tube = new THREE.Mesh(new THREE.TubeGeometry(curve, 200, 0.05, 8), new THREE.MeshBasicMaterial({ color: 0xffd86b }));
   g.add(tube); tube.geometry.setDrawRange(0, 0);
   const nodes = s.items.map((it, k) => {
-    const sph = new THREE.Mesh(new THREE.SphereGeometry(0.42, 32, 24), new THREE.MeshStandardMaterial({ color: 0xe8c350, metalness: 0.9, roughness: 0.2, emissive: 0x6a4e08, emissiveIntensity: 0.4 }));
+    const sph = new THREE.Mesh(new THREE.SphereGeometry(0.3, 32, 24), new THREE.MeshStandardMaterial({ color: 0xe8c350, metalness: 0.9, roughness: 0.2, emissive: 0x6a4e08, emissiveIntensity: 0.4 }));
     sph.position.copy(pts[k]); g.add(sph);
     const m = it.label.match(/^(\d+)\s*·?\s*(.*)$/);
-    const card = cardMesh(m ? m[2] : it.label, "", { num: m ? m[1] : String(k + 1), w: 2.8, titleSize: 52 });
-    card.position.copy(pts[k]).add(new THREE.Vector3(0, k % 2 ? 1.6 : -1.6, 0.4)); g.add(card);
+    const card = cardMesh(m ? m[2] : it.label, "", { num: m ? m[1] : String(k + 1), w: 2.75, titleSize: 54 });
+    card.position.copy(pts[k]).add(new THREE.Vector3(0, -1.1, 0.4)); g.add(card);
     return { sph, card };
   });
   const total = tube.geometry.index.count;
@@ -468,28 +515,28 @@ T3.path = (g, s) => {
     const reach = a < 0 ? 0 : (a + clamp((lt - s.itemTimes[a]) / 0.8)) / Math.max(1, n - 1);
     tube.geometry.setDrawRange(0, Math.floor(total * clamp(reach)));
     nodes.forEach((o, k) => { const q = clamp((lt - s.itemTimes[k]) / 0.6); o.sph.scale.setScalar(eb(q) * (k === a ? 1.25 : 1)); o.sph.visible = q > 0;
-      const home = pts[k].clone().add(new THREE.Vector3(0, k % 2 ? 1.6 : -1.6, 0.4)); enter(o.card, home, lt, s.itemTimes[k] + 0.15, new THREE.Vector3(0, k % 2 ? 2 : -2, -4), 0.5); setHalo(o.card, k === a ? 1 : 0); });
-    const keys = [{ t: 0, p: pts[0].clone() }, ...s.itemTimes.map((t, k) => ({ t, p: pts[k].clone() }))];
-    lookSmooth(null, lt, keys, 8.5, 0.8);
+      const home = pts[k].clone().add(new THREE.Vector3(0, -1.1, 0.4)); enter(o.card, home, lt, s.itemTimes[k] + 0.15, new THREE.Vector3(0, -2, -4), 0.5); setHalo(o.card, k === a ? 1 : 0); });
+    const f = focusAt(s.itemTimes, pts, lt); fitCam(cols * gap + 0.1, 5.0, 0, -0.2, lt, f.x, f.y);
     return { floor: false }; } };
 };
 // cards on an arc (≤6) or a grid (7+), the explained card glows and the camera turns to it
 T3.arc = T3.grid = (g, s) => {
-  const n = s.items.length, grid = n >= 7, cols = grid ? (n > 8 ? 5 : 4) : n <= 3 ? n : Math.ceil(n / 2);
+  const n = s.items.length, grid = n >= 7, cols = grid ? 4 : n <= 3 ? n : Math.ceil(n / 2);
   const cw = grid ? 3.0 : 3.6;
   const cards = s.items.map((it, k) => {
-    const [t1, ...r] = it.label.split(" · "); const card = cardMesh(t1, r.join(" · "), { num: grid ? String(k + 1).padStart(2, "0") : "", w: cw, titleSize: grid ? 48 : 58, bodySize: 36 });
+    const [t1, ...r] = it.label.split(" · "); const card = cardMesh(t1, r.join(" · "), { num: grid ? String(k + 1).padStart(2, "0") : "", w: cw, titleSize: grid ? 52 : 62, bodySize: 46 });
     let home;
     const row = Math.floor(k / cols), col = k % cols, rows = Math.ceil(n / cols);
-    home = new THREE.Vector3((col - (cols - 1) / 2) * (cw + 0.4), ((rows - 1) / 2 - row) * (grid ? 2.0 : 2.3), -Math.abs(col - (cols - 1) / 2) * 0.5);
+    const inRow = row === rows - 1 ? n - row * cols : cols; // centre a short last row
+    home = new THREE.Vector3((col - (inRow - 1) / 2) * (cw + 0.35), ((rows - 1) / 2 - row) * (grid ? 1.75 : 2.1), 0);
     card.userData.home = home; g.add(card); return card;
   });
   return { update(lt, dur) {
     const a = activeIndex(s.itemTimes, lt);
     cards.forEach((c, k) => { enter(c, c.userData.home, lt, s.itemTimes[k], new THREE.Vector3(0, -2, -12), 0.8); if (c.userData.ry !== undefined && lt > s.itemTimes[k] + 0.9) c.rotation.y = c.userData.ry;
-      setHalo(c, k === a ? clamp((lt - s.itemTimes[k] - 0.3) / 0.4) : 0); const sc = k === a ? 1.06 : 1; c.scale.setScalar(sc); });
-    const keys = [{ t: 0, p: new THREE.Vector3(0, 0, 0) }, ...s.itemTimes.map((t, k) => ({ t, p: cards[k].userData.home.clone() }))];
-    lookSmooth(null, lt, keys, Math.max(grid ? 10.5 : 9.5, cols * (cw + 0.4) * 0.78), 0.4);
+      setHalo(c, k === a ? clamp((lt - s.itemTimes[k] - 0.3) / 0.4) : 0); const act = k === a ? clamp((lt - s.itemTimes[k] - 0.3) / 0.5) : 0; c.scale.setScalar(1 + 0.05 * act); c.position.z += 0.35 * act; });
+    const R = Math.ceil(n / cols), f = focusAt(s.itemTimes, cards.map((c) => c.userData.home), lt);
+    fitCam(cols * (cw + 0.35) + 0.5, (R - 1) * (grid ? 1.75 : 2.1) + 1.7, 0, 0, lt, f.x, f.y, 9);
     return { floor: false }; } };
 };
 // two sides: rows fly in from left and right and meet at a glowing divider
@@ -501,11 +548,11 @@ T3.compare = (g, s) => {
   const H = s.items.length;
   return { update(lt, dur) {
     const a = activeIndex(s.itemTimes, lt);
-    blade.scale.y = 0.01 + eo(clamp(lt / 1)) * (H * 1.35 + 1);
-    rows.forEach((o, k) => { const y = (H - 1) / 2 * 1.3 - k * 1.3, ti = s.itemTimes[k];
+    blade.scale.y = 0.01 + eo(clamp(lt / 1)) * (H * 1.08 + 0.3);
+    rows.forEach((o, k) => { const y = ((H - 1) / 2 - k) * 1.08, ti = s.itemTimes[k];
       enter(o.L, new THREE.Vector3(-2.9, y, 0), lt, ti, new THREE.Vector3(-9, 0, -4), -0.6); enter(o.R, new THREE.Vector3(2.9, y, 0), lt, ti + 0.25, new THREE.Vector3(9, 0, -4), 0.6);
       setHalo(o.L, k === a ? 0.7 : 0); setHalo(o.R, k === a ? 1 : 0); });
-    camera.position.set(Math.sin(lt * 0.1) * 1.5, 0.3, Math.max(11, H * 1.6 + 4)); camera.lookAt(0, 0, 0);
+    fitCam(11.6, H * 1.08 + 0.2, 0, 0, lt, 0, 0, 9.5);
     return { floor: false }; } };
 };
 // Egypt lens: a big glass panel – what we see, then what leaders can do
@@ -522,7 +569,7 @@ T3.egypt = (g, s) => {
   return { update(lt, dur) {
     setOpacity(head, clamp((lt - 0.1) / 0.5));
     objs.forEach((o, k) => enter(o, homes[k], lt, k === 2 ? s.doAt : 0.3 + k * 0.35, new THREE.Vector3(0, -1, -8), 0.4));
-    if (objs[2]) { setHalo(objs[1], lt < s.doAt ? 1 : 0); setHalo(objs[2], lt >= s.doAt ? 1 : 0); }
+    if (objs[2]) { setHalo(objs[0], 0); setHalo(objs[1], lt < s.doAt ? 1 : 0); setHalo(objs[2], lt >= s.doAt ? 1 : 0); }
     const focusY = objs[2] && lt >= s.doAt + 0.5 ? -1.2 : 0.6;
     camera.position.set(Math.sin(lt * 0.1) * 1.2, focusY * 0.4 + 0.3, lerp(10.5, 9.4, eio(clamp(lt / dur)))); camera.lookAt(0, focusY * 0.5, 0);
     return { floor: false }; } };
@@ -537,8 +584,8 @@ T3.twolist = (g, s) => {
   return { update(lt, dur) {
     const mid = dur * 0.48;
     setOpacity(hl, clamp((lt - 0.2) / 0.5)); setOpacity(hr, clamp((lt - mid) / 0.5));
-    L.forEach((c, k) => enter(c, c.userData.home, lt, 0.5 + k * (mid - 0.8) / L.length, new THREE.Vector3(-6, 0, -4), -0.5));
-    R.forEach((c, k) => enter(c, c.userData.home, lt, mid + 0.3 + k * (dur - mid - 1.2) / R.length, new THREE.Vector3(6, 0, -4), 0.5));
+    L.forEach((c, k) => enter(c, c.userData.home, lt, 0.5 + k * (mid - 0.8) / L.length, new THREE.Vector3(-6, 0, -4), -0.5)); [...L, ...R].forEach((c) => setHalo(c, 0));
+    R.forEach((c, k) => enter(c, c.userData.home, lt, mid + 0.3 + k * (dur - mid - 1.2) / R.length, new THREE.Vector3(6, 0, -4), 0.5)); R.forEach((c) => setHalo(c, 0));
     camera.position.set(Math.sin(lt * 0.1) * 1.5, 0.4, 11.5); camera.lookAt(0, 0, 0);
     return { floor: false }; } };
 };
@@ -547,6 +594,9 @@ T3.gate = (g, s) => chapterGate(g, s.num, s.title, s.big);
 // ── illustrative 3D icons: extruded gold shapes that ride with the camera (top-right of the frame)
 scene.add(camera);
 const iconGeo = {};
+const goldCap = (() => { const c = document.createElement("canvas"); c.width = c.height = 256; const x = c.getContext("2d");
+  const g = x.createRadialGradient(100, 88, 6, 128, 128, 130); g.addColorStop(0, "#f0cf78"); g.addColorStop(0.35, "#d9ad45"); g.addColorStop(0.7, "#a87a1f"); g.addColorStop(0.92, "#6b4a10"); g.addColorStop(1, "#c79a3a");
+  x.fillStyle = g; x.fillRect(0, 0, 256, 256); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; })();
 function iconMesh(name, withDisc) {
   if (!iconGeo[name]) {
     const data = new SVGLoader().parse(window.ICONS[name]);
@@ -556,7 +606,7 @@ function iconMesh(name, withDisc) {
     geo.translate(-c.x, -c.y, -c.z); geo.scale(1 / Math.max(sz.x, sz.y), -1 / Math.max(sz.x, sz.y), 1 / Math.max(sz.x, sz.y));
     iconGeo[name] = geo;
   }
-  const m = new THREE.Mesh(iconGeo[name], new THREE.MeshStandardMaterial({ color: 0xd9a828, metalness: 0.6, roughness: 0.55, emissive: 0x7a5508, emissiveIntensity: 0.4, envMapIntensity: 0.22, transparent: true }));
+  const m = new THREE.Mesh(iconGeo[name], new THREE.MeshMatcapMaterial({ matcap: goldCap, transparent: true, fog: false }));
   const holder = new THREE.Group(); holder.add(m);
   const disc = new THREE.Mesh(new THREE.CircleGeometry(0.85, 64), new THREE.MeshBasicMaterial({ color: 0x2c4682, transparent: true, opacity: 0.55, depthWrite: false }));
   disc.position.z = -0.25; holder.add(disc); disc.visible = !!withDisc;
@@ -574,15 +624,14 @@ const starTex = (() => { const c = document.createElement("canvas"); c.width = c
 function makeIcons(spec) {
   return (spec.icons || []).map((ic) => {
     // the backing disc is only used where the frame is busy (many cards); elsewhere the shape stands alone
-    const h = iconMesh(ic.name, ["grid", "compare", "path"].includes(spec.type)); h.visible = false; camera.add(h);
+    const h = iconMesh(ic.name, false); h.visible = false; camera.add(h);
     // two thin rings that open outward on entrance
     const rings = [0, 1].map(() => { const r = new THREE.Mesh(new THREE.TorusGeometry(0.9, 0.012, 8, 120), new THREE.MeshBasicMaterial({ color: 0xffe08a, transparent: true, opacity: 0, depthWrite: false })); r.position.z = -0.2; h.add(r); return r; });
     // sparks that burst out once, and a glint that crosses the icon
     const sparks = Array.from({ length: 14 }, (_, k) => { const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: starTex, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending }));
       const a = (k / 14) * Math.PI * 2 + k * 0.37; sp.userData.dir = new THREE.Vector3(Math.cos(a), Math.sin(a), 0); sp.userData.len = 0.9 + ((k * 37) % 10) / 14; h.add(sp); return sp; });
     const glint = new THREE.Sprite(new THREE.SpriteMaterial({ map: starTex, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending })); glint.position.z = 0.25; h.add(glint);
-    const shine = new THREE.PointLight(0xfff0c8, 0, 3); h.add(shine);
-    return { h, t: ic.t, rings, sparks, glint, shine };
+    return { h, t: ic.t, rings, sparks, glint, corner: !["phrase"].includes(spec.type) };
   });
 }
 function updateIcons(list, lt, dur, on) {
@@ -591,13 +640,13 @@ function updateIcons(list, lt, dur, on) {
     const age = lt - o.t, inn = clamp(age / 0.75), out = clamp((lt - next) / 0.5);
     const v = on && age >= 0 && out < 1;
     o.h.visible = v; if (!v) return;
-    o.h.scale.setScalar(Math.max(0.001, 0.95 * eb(inn) * (1 - eio(out) * 0.85)));
-    o.h.position.set(3.05, 1.42 + Math.sin(age * 1.3) * 0.06, -7);
+    o.h.scale.setScalar(Math.max(0.001, (o.corner ? 0.72 : 0.95) * eb(inn) * (1 - eio(out) * 0.85)));
+    o.h.position.set(o.corner ? 3.95 : 3.05, (o.corner ? 1.95 : 1.42) + Math.sin(age * 1.3) * 0.06, -7);
     const m = o.h.userData.mesh;
     m.rotation.set(0.12 * Math.sin(lt * 0.9), (1 - eo(inn)) * -Math.PI * 2 + Math.sin(age * 0.8) * 0.3 + eio(out) * 3, 0);
     m.material.opacity = 1 - out; o.h.children[1].material.opacity = 0.55 * eo(inn) * (1 - out); o.h.children[2].material.opacity = eo(inn) * (1 - out);
     // rings open outward
-    o.rings.forEach((r, j) => { const q = clamp((age - 0.15 - j * 0.18) / 0.9); r.scale.setScalar(1 + eo(q) * 0.9); r.material.opacity = q > 0 && q < 1 ? 0.45 * (1 - q) : 0; });
+    o.rings.forEach((r, j) => { const q = clamp((age - 0.15 - j * 0.18) / 0.9); r.scale.setScalar(0.75 + eo(q) * 0.55); r.material.opacity = q > 0 && q < 1 ? 0.45 * (1 - q) : 0; });
     // sparks burst on entrance and again (smaller) on exit
     o.sparks.forEach((sp) => { const qb = clamp((age - 0.1) / 0.8), qe = clamp((lt - next) / 0.5);
       const q = qe > 0 ? qe : qb, len = sp.userData.len * (qe > 0 ? 0.8 : 1.1);
@@ -608,19 +657,18 @@ function updateIcons(list, lt, dur, on) {
     const g = clamp(cyc);
     o.glint.position.set(-0.55 + g * 1.1, 0.45 - g * 0.9, 0.3); o.glint.scale.setScalar(0.32 + Math.sin(Math.PI * g) * 0.18);
     o.glint.material.opacity = cyc > 0 && cyc < 1 ? Math.sin(Math.PI * g) * 0.55 * (1 - out) : 0;
-    o.shine.position.set(-0.8 + g * 1.6, 0.6 - g * 1.2, 0.9); o.shine.intensity = cyc > 0 && cyc < 1 ? Math.sin(Math.PI * g) * 0.9 : 0;
   });
 }
 
 // ── timeline: window.SHOTS = [{type:"set", k}|{type:<template>, ...spec, start, end}]
 const shots = window.SHOTS.map((sp) => { const g = new THREE.Group(); g.visible = false; scene.add(g);
-  const s = (sp.type === "set" ? SET[sp.k](g) : T3[sp.type](g, sp)) || {}; s.g = g; s.start = sp.start; s.end = sp.end; s.icons = makeIcons(sp); return s; });
+  const s = (sp.type === "set" ? SET[sp.k](g) : T3[sp.type](g, sp)) || {}; s.g = g; s.start = sp.start; s.end = sp.end; s.lead = makeLead(sp); if (s.lead && sp.icons && sp.icons[0]) sp.icons[0].t = 0.5; s.icons = makeIcons(sp); return s; });
 const tmpV = new THREE.Vector3();
 window.setTime = function (t) {
   let floorOn = false;
   for (const s of shots) {
     const lt = t - s.start, dur = s.end - s.start, on = lt >= 0 && lt < dur; s.g.visible = on;
-    updateIcons(s.icons, lt, dur, on);
+    updateIcons(s.icons, lt, dur, on); updateLead(s.lead, lt, dur, on);
     if (!on) continue;
     const r = s.update(lt, dur) || {}; floorOn = !!r.floor;
     const tin = 1 - eo(clamp(lt / 0.5)), tout = 1 - clamp((dur - lt) / 0.3);
