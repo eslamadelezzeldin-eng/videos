@@ -1,0 +1,2448 @@
+{
+ "total": 1669.7,
+ "slides": [
+  {
+   "slide": 1,
+   "template": "opener",
+   "kicker": "MBA LEADERSHIP · GROUP PRESENTATION",
+   "title": "Developing the Leader Within You",
+   "sub": "& Developing the Leaders Around You — Lessons from John C. Maxwell for Egypt and the Middle East",
+   "start": 0.0,
+   "end": 13.26,
+   "blocks": [],
+   "times": [],
+   "lead": "أهلًا بيكم. النهارده هنتكلم عن كتابين لـ John Maxwell في عرض واحد: Developing the Leader Within You و Developing the Leaders Around You. وهنشوف الدروس دي إزاي بتتطبق عندنا في مصر والشرق الأوسط."
+  },
+  {
+   "slide": 2,
+   "template": "agenda",
+   "kicker": "Our Journey Today",
+   "title": "Two Books · Twenty Chapters · Ten Sections",
+   "sub": "",
+   "start": 13.26,
+   "end": 51.01,
+   "blocks": [
+    {
+     "raw": "PART 1 · DEVELOPING THE LEADER WITHIN YOU 03 Problem Solving\nAttitude 04 People\nVision 05 Self-Discipline\nStaff Development",
+     "head": "PART 1 · DEVELOPING THE LEADER WITHIN YOU 03 Problem Solving",
+     "desc": "Attitude 04 People Vision 05 Self-Discipline Staff Development"
+    },
+    {
+     "raw": "01 Influence\nPriorities ↔ 02 Integrity\nPositive Change ↔  ↔ ",
+     "head": "01 Influence",
+     "desc": "Priorities ↔ 02 Integrity Positive Change ↔  ↔"
+    },
+    {
+     "raw": "PART 2 · DEVELOPING THE LEADERS AROUND YOU 08 Equipping\nDeveloping 09 Dream Team\nCoaching 10 Realizing Value\nReproducing Leaders",
+     "head": "PART 2 · DEVELOPING THE LEADERS AROUND YOU 08 Equipping",
+     "desc": "Developing 09 Dream Team Coaching 10 Realizing Value Reproducing Leaders"
+    },
+    {
+     "raw": "06 Raising Leaders\nCreating a Climate ↔ 07 Identifying\nNurturing ↔  ↔ ",
+     "head": "06 Raising Leaders",
+     "desc": "Creating a Climate ↔ 07 Identifying Nurturing ↔  ↔"
+    }
+   ],
+   "times": [
+    6.37,
+    9.59,
+    22.53,
+    25.73
+   ],
+   "lead": "رحلتنا النهارده: كتابين، عشرين فصل، قسمناهم عشر أقسام."
+  },
+  {
+   "slide": 3,
+   "template": "stats",
+   "kicker": "Introduction",
+   "title": "About the Book",
+   "sub": "John C. Maxwell is one of the best-known leadership authors in the world. His main message: leaders are not only born — leadership can be learned.",
+   "start": 51.01,
+   "end": 83.88,
+   "blocks": [
+    {
+     "raw": "1993 / Developing the Leader Within You",
+     "num": "1993",
+     "head": "Developing the Leader Within You",
+     "desc": ""
+    },
+    {
+     "raw": "1995 / Developing the Leaders Around You",
+     "num": "1995",
+     "head": "Developing the Leaders Around You",
+     "desc": ""
+    },
+    {
+     "raw": "20 / chapters in two parts",
+     "num": "20",
+     "head": "chapters in two parts",
+     "desc": ""
+    },
+    {
+     "raw": "10 / sections today, each with an Egypt lens",
+     "num": "10",
+     "head": "sections today, each with an Egypt lens",
+     "desc": ""
+    }
+   ],
+   "times": [
+    11.54,
+    17.56,
+    23.72,
+    27.2
+   ],
+   "lead": "قبل ما نبدأ، كلمتين عن الكتاب. John Maxwell من أشهر الكتّاب في القيادة في العالم، ورسالته الأساسية إن القائد مش بس بيتولد، القيادة بتتعلم."
+  },
+  {
+   "slide": 4,
+   "template": "opener",
+   "kicker": "PART 1",
+   "title": "Developing the Leader Within You",
+   "sub": "Lead yourself first: influence, priorities, integrity, change, problems, attitude, people, vision, discipline and team.",
+   "start": 83.88,
+   "end": 100.01,
+   "blocks": [],
+   "times": [],
+   "lead": "نبدأ بالجزء الأول: Developing the Leader Within You. والفكرة إنك تقود نفسك الأول: بالـ Influence، والأولويات، والـ Integrity، والتغيير، وحل المشاكل، والـ Attitude، والناس، والـ Vision، والـ Discipline، والفريق."
+  },
+  {
+   "slide": 5,
+   "template": "quote",
+   "kicker": "Part 1 · Chapter 1 — The Definition of Leadership",
+   "title": "Leadership Is Influence",
+   "sub": "",
+   "start": 100.01,
+   "end": 130.04,
+   "blocks": [
+    {
+     "raw": "A job title gives you a position. Only influence makes people truly follow you. / KEY IDEA",
+     "quote": true,
+     "head": "A job title gives you a position. Only influence makes people truly follow you.",
+     "desc": ""
+    },
+    {
+     "raw": "Everyone influences someone / Even a very quiet person influences about 10,000 people in a lifetime.",
+     "head": "Everyone influences someone",
+     "desc": "Even a very quiet person influences about 10,000 people in a lifetime."
+    },
+    {
+     "raw": "Influence can be developed / It is a skill. Anyone can learn it and grow it over time.",
+     "head": "Influence can be developed",
+     "desc": "It is a skill. Anyone can learn it and grow it over time."
+    },
+    {
+     "raw": "Invest in influence today / The influence you build now is your best investment in the future.",
+     "head": "Invest in influence today",
+     "desc": "The influence you build now is your best investment in the future."
+    }
+   ],
+   "times": [
+    4.69,
+    12.2,
+    19.12,
+    24.12
+   ],
+   "lead": "أول فصل بيعرّف القيادة في كلمة واحدة: Influence."
+  },
+  {
+   "slide": 6,
+   "template": "levels",
+   "kicker": "Part 1 · Chapter 1 — The Definition of Leadership",
+   "title": "The Five Levels of Leadership",
+   "sub": "The higher you climb, the longer it takes — but the easier it becomes to lead.",
+   "start": 130.04,
+   "end": 166.7,
+   "blocks": [
+    {
+     "raw": "LEVEL 1 / Position / People follow because they have to.",
+     "level": "1",
+     "head": "Position",
+     "desc": "People follow because they have to."
+    },
+    {
+     "raw": "LEVEL 2 / Permission / People follow because they want to.",
+     "level": "2",
+     "head": "Permission",
+     "desc": "People follow because they want to."
+    },
+    {
+     "raw": "LEVEL 3 / Production / People follow because of results you deliver.",
+     "level": "3",
+     "head": "Production",
+     "desc": "People follow because of results you deliver."
+    },
+    {
+     "raw": "LEVEL 4 / People Development / People follow because of what you did for them.",
+     "level": "4",
+     "head": "People Development",
+     "desc": "People follow because of what you did for them."
+    },
+    {
+     "raw": "LEVEL 5 / Personhood / People follow because of who you are.",
+     "level": "5",
+     "head": "Personhood",
+     "desc": "People follow because of who you are."
+    }
+   ],
+   "times": [
+    7.47,
+    13.79,
+    18.99,
+    24.19,
+    30.59
+   ],
+   "lead": "وده أشهر Framework في الكتاب: الخمس مستويات للقيادة. كل ما تطلع الوقت بيطول، بس القيادة بتسهل."
+  },
+  {
+   "slide": 7,
+   "template": "stats",
+   "kicker": "Part 1 · Chapter 2 — The Key to Leadership",
+   "title": "Priorities: The 80/20 Rule",
+   "sub": "Leaders do not work harder on everything. They work smarter on the few things that matter most.",
+   "start": 166.7,
+   "end": 192.0,
+   "blocks": [
+    {
+     "raw": "20% / of your time produces 80% of your results",
+     "head": "20%",
+     "desc": "of your time produces 80% of your results"
+    },
+    {
+     "raw": "20% / of your people bring 80% of the success",
+     "head": "20%",
+     "desc": "of your people bring 80% of the success"
+    },
+    {
+     "raw": "80% / of your \"people time\" should go to the top 20%",
+     "head": "80%",
+     "desc": "of your \"people time\" should go to the top 20%"
+    }
+   ],
+   "times": [
+    11.09,
+    15.83,
+    19.99
+   ],
+   "lead": "الفصل التاني عن مفتاح القيادة: الأولويات. القائد مش بيشتغل أكتر في كل حاجة، بيشتغل أذكى في الحاجات القليلة اللي بتفرق."
+  },
+  {
+   "slide": 8,
+   "template": "hero",
+   "kicker": "Part 1 · Chapter 2 — The Key to Leadership",
+   "title": "How Leaders Choose What Comes First",
+   "sub": "",
+   "start": 192.0,
+   "end": 233.9,
+   "blocks": [
+    {
+     "raw": "Organize or agonize / Plan your time, or other people will plan it for you.",
+     "head": "Organize or agonize",
+     "desc": "Plan your time, or other people will plan it for you."
+    },
+    {
+     "raw": "Choose or lose / Leaders choose their priorities. Followers react to whatever comes.",
+     "head": "Choose or lose",
+     "desc": "Leaders choose their priorities. Followers react to whatever comes."
+    },
+    {
+     "raw": "Evaluate or stalemate / Ask: What is required of me? What gives the best return?",
+     "head": "Evaluate or stalemate",
+     "desc": "Ask: What is required of me? What gives the best return?"
+    },
+    {
+     "raw": "Good vs. best / The good is often the enemy of the best.",
+     "head": "Good vs. best",
+     "desc": "The good is often the enemy of the best."
+    },
+    {
+     "raw": "You can't have it all / To get the best things, you must say no to many good things.",
+     "head": "You can't have it all",
+     "desc": "To get the best things, you must say no to many good things."
+    },
+    {
+     "raw": "Too many priorities / When everything is important, nothing gets done.",
+     "head": "Too many priorities",
+     "desc": "When everything is important, nothing gets done."
+    }
+   ],
+   "times": [
+    3.79,
+    10.59,
+    18.03,
+    24.53,
+    30.95,
+    36.89
+   ],
+   "lead": "طب القائد بيختار يبدأ بإيه؟ الكتاب بيدّينا ست قواعد."
+  },
+  {
+   "slide": 9,
+   "template": "egypt",
+   "kicker": "Egypt & MENA Lens",
+   "title": "Influence & Priorities in Egyptian Workplaces",
+   "sub": "",
+   "start": 233.9,
+   "end": 271.36,
+   "blocks": [
+    {
+     "raw": "Influence / WHAT WE SEE / Many organizations still lead from Level 1: title, age and seniority. Young employees often obey but do not engage. / WHAT LEADERS CAN DO / Earn permission: listen, build personal relationships, and keep your word. In Egypt, relationships open doors that titles cannot.",
+     "tag": "Influence",
+     "see": "Many organizations still lead from Level 1: title, age and seniority. Young employees often obey but do not engage.",
+     "do": "Earn permission: listen, build personal relationships, and keep your word. In Egypt, relationships open doors that titles cannot."
+    },
+    {
+     "raw": "Priorities / WHAT WE SEE / Managers lose days to urgent calls, WhatsApp messages and long meetings. Important work waits. / WHAT LEADERS CAN DO / Apply the 80/20 rule weekly: name the 3 tasks that matter most, protect time for them, and delegate the rest.",
+     "tag": "Priorities",
+     "see": "Managers lose days to urgent calls, WhatsApp messages and long meetings. Important work waits.",
+     "do": "Apply the 80/20 rule weekly: name the 3 tasks that matter most, protect time for them, and delegate the rest."
+    }
+   ],
+   "times": [
+    2.35,
+    20.65
+   ],
+   "lead": "طب ده شكله إيه في شغلنا في مصر؟"
+  },
+  {
+   "slide": 10,
+   "template": "quote",
+   "kicker": "Part 1 · Chapter 3 — The Most Important Ingredient",
+   "title": "Integrity: Words and Actions Match",
+   "sub": "",
+   "start": 271.36,
+   "end": 305.84,
+   "blocks": [
+    {
+     "raw": "Image is what people think we are. Integrity is what we really are. / KEY IDEA",
+     "quote": true,
+     "head": "Image is what people think we are. Integrity is what we really are.",
+     "desc": ""
+    },
+    {
+     "raw": "Integrity builds trust / People follow leaders they can trust, not leaders who only look good.",
+     "head": "Integrity builds trust",
+     "desc": "People follow leaders they can trust, not leaders who only look good."
+    },
+    {
+     "raw": "Live it before you lead it / You cannot ask others to do what you will not do yourself.",
+     "head": "Live it before you lead it",
+     "desc": "You cannot ask others to do what you will not do yourself."
+    },
+    {
+     "raw": "Reputation, not image / Image can be built fast. A real reputation is earned slowly.",
+     "head": "Reputation, not image",
+     "desc": "Image can be built fast. A real reputation is earned slowly."
+    }
+   ],
+   "times": [
+    7.65,
+    13.77,
+    21.61,
+    27.65
+   ],
+   "lead": "الفصل التالت عن أهم مكوّن في القيادة: الـ Integrity، يعني كلامك وأفعالك يبقوا حاجة واحدة."
+  },
+  {
+   "slide": 11,
+   "template": "hero",
+   "kicker": "Part 1 · Chapter 3 — The Most Important Ingredient",
+   "title": "Seven Ways Integrity Shapes a Leader",
+   "sub": "",
+   "start": 305.84,
+   "end": 341.52,
+   "blocks": [
+    {
+     "raw": "1 / Builds trust\nTrust is the base of all leadership.",
+     "num": "1",
+     "head": "Builds trust",
+     "desc": "Trust is the base of all leadership."
+    },
+    {
+     "raw": "2 / Has high influence value\nPeople believe leaders who are consistent.",
+     "num": "2",
+     "head": "Has high influence value",
+     "desc": "People believe leaders who are consistent."
+    },
+    {
+     "raw": "3 / Supports high standards\nLeaders must hold themselves to more than others.",
+     "num": "3",
+     "head": "Supports high standards",
+     "desc": "Leaders must hold themselves to more than others."
+    },
+    {
+     "raw": "4 / Creates a real reputation\nWho you are, not just how you look.",
+     "num": "4",
+     "head": "Creates a real reputation",
+     "desc": "Who you are, not just how you look."
+    },
+    {
+     "raw": "5 / Starts with me\nLive it first, then lead others.",
+     "num": "5",
+     "head": "Starts with me",
+     "desc": "Live it first, then lead others."
+    },
+    {
+     "raw": "6 / Makes you credible\nCredible is better than clever.",
+     "num": "6",
+     "head": "Makes you credible",
+     "desc": "Credible is better than clever."
+    },
+    {
+     "raw": "7 / Is hard-won\nIt is built daily, in small choices.",
+     "num": "7",
+     "head": "Is hard-won",
+     "desc": "It is built daily, in small choices."
+    }
+   ],
+   "times": [
+    4.13,
+    8.03,
+    13.29,
+    19.23,
+    24.17,
+    27.93,
+    32.61
+   ],
+   "lead": "والكتاب بيقول إن الـ Integrity بتشكّل القائد بسبع طرق."
+  },
+  {
+   "slide": 12,
+   "template": "hero",
+   "kicker": "Part 1 · Chapter 4 — The Ultimate Test of Leadership",
+   "title": "Why People Resist Change",
+   "sub": "",
+   "start": 341.52,
+   "end": 382.06,
+   "blocks": [
+    {
+     "raw": "Not their idea / People resist change they did not help create.",
+     "head": "Not their idea",
+     "desc": "People resist change they did not help create."
+    },
+    {
+     "raw": "Routine is broken / Change disrupts habits that feel safe and easy.",
+     "head": "Routine is broken",
+     "desc": "Change disrupts habits that feel safe and easy."
+    },
+    {
+     "raw": "Fear of the unknown / People prefer a known problem to an unknown future.",
+     "head": "Fear of the unknown",
+     "desc": "People prefer a known problem to an unknown future."
+    },
+    {
+     "raw": "Purpose is unclear / If people don't know why, they will not support it.",
+     "head": "Purpose is unclear",
+     "desc": "If people don't know why, they will not support it."
+    },
+    {
+     "raw": "Fear of failure / People worry they will look bad in the new way.",
+     "head": "Fear of failure",
+     "desc": "People worry they will look bad in the new way."
+    },
+    {
+     "raw": "Effort > reward / If the benefit seems small, the effort feels too big.",
+     "head": "Effort > reward",
+     "desc": "If the benefit seems small, the effort feels too big."
+    }
+   ],
+   "times": [
+    10.15,
+    14.07,
+    17.79,
+    25.17,
+    29.85,
+    34.87
+   ],
+   "lead": "الفصل الرابع عن الاختبار النهائي للقائد: التغيير الإيجابي. وأول حاجة لازم نفهم الناس بتقاوم التغيير ليه."
+  },
+  {
+   "slide": 13,
+   "template": "timeline",
+   "kicker": "Part 1 · Chapter 4 — The Ultimate Test of Leadership",
+   "title": "Creating a Climate for Change",
+   "sub": "",
+   "start": 382.06,
+   "end": 411.94,
+   "blocks": [
+    {
+     "raw": "1 / Build trust",
+     "num": "1",
+     "head": "Build trust",
+     "desc": ""
+    },
+    {
+     "raw": "2 / Change yourself first",
+     "num": "2",
+     "head": "Change yourself first",
+     "desc": ""
+    },
+    {
+     "raw": "3 / Know the history",
+     "num": "3",
+     "head": "Know the history",
+     "desc": ""
+    },
+    {
+     "raw": "4 / Win the influencers",
+     "num": "4",
+     "head": "Win the influencers",
+     "desc": ""
+    },
+    {
+     "raw": "5 / Show the benefit",
+     "num": "5",
+     "head": "Show the benefit",
+     "desc": ""
+    },
+    {
+     "raw": "6 / Give ownership",
+     "num": "6",
+     "head": "Give ownership",
+     "desc": ""
+    }
+   ],
+   "times": [
+    5.47,
+    10.73,
+    15.17,
+    19.23,
+    22.89,
+    26.79
+   ],
+   "lead": "طب إزاي تعمل بيئة تتقبل التغيير؟ ست خطوات."
+  },
+  {
+   "slide": 14,
+   "template": "egypt",
+   "kicker": "Egypt & MENA Lens",
+   "title": "Integrity & Change in Egypt",
+   "sub": "",
+   "start": 411.94,
+   "end": 452.56,
+   "blocks": [
+    {
+     "raw": "Integrity / WHAT WE SEE / Employees watch closely how promotions, pay and promises are handled. One broken promise can damage trust for years. / WHAT LEADERS CAN DO / Keep small promises, explain decisions openly, and treat everyone by the same rules — including relatives and friends.",
+     "tag": "Integrity",
+     "see": "Employees watch closely how promotions, pay and promises are handled. One broken promise can damage trust for years.",
+     "do": "Keep small promises, explain decisions openly, and treat everyone by the same rules — including relatives and friends."
+    },
+    {
+     "raw": "Creating Change / WHAT WE SEE / Egypt is changing fast: digital payments, government e-services and new ways of working. Many people still resist. / WHAT LEADERS CAN DO / Digital payments like InstaPay spread quickly once people saw a clear personal benefit. Show the benefit and win influencers first.",
+     "tag": "Creating Change",
+     "see": "Egypt is changing fast: digital payments, government e-services and new ways of working. Many people still resist.",
+     "do": "Digital payments like InstaPay spread quickly once people saw a clear personal benefit. Show the benefit and win influencers first."
+    }
+   ],
+   "times": [
+    4.11,
+    22.81
+   ],
+   "lead": "والـ Integrity والتغيير في مصر شكلهم إيه؟"
+  },
+  {
+   "slide": 15,
+   "template": "quote",
+   "kicker": "Part 1 · Chapter 5 — The Quickest Way to Gain Leadership",
+   "title": "Problem Solving Builds Leaders",
+   "sub": "",
+   "start": 452.56,
+   "end": 481.84,
+   "blocks": [
+    {
+     "raw": "Everyone has problems. Leaders are the ones who face them early and solve them well. / KEY IDEA",
+     "quote": true,
+     "head": "Everyone has problems. Leaders are the ones who face them early and solve them well.",
+     "desc": ""
+    },
+    {
+     "raw": "See it before it's an emergency / A real test of a leader: spotting a problem early.",
+     "head": "See it before it's an emergency",
+     "desc": "A real test of a leader: spotting a problem early."
+    },
+    {
+     "raw": "Size of the problem / You can judge leaders by the size of problems they take on.",
+     "head": "Size of the problem",
+     "desc": "You can judge leaders by the size of problems they take on."
+    },
+    {
+     "raw": "Right attitude first / A problem is simply something you can do something about.",
+     "head": "Right attitude first",
+     "desc": "A problem is simply something you can do something about."
+    }
+   ],
+   "times": [
+    6.25,
+    13.25,
+    19.25,
+    24.09
+   ],
+   "lead": "الفصل الخامس عن أسرع طريق تكسب بيه قيادة: حل المشاكل."
+  },
+  {
+   "slide": 16,
+   "template": "hero",
+   "kicker": "Part 1 · Chapter 5 — The Quickest Way to Gain Leadership",
+   "title": "The Problem-Solving Process",
+   "sub": "",
+   "start": 481.84,
+   "end": 510.68,
+   "blocks": [
+    {
+     "raw": "1 / Identify the problem",
+     "num": "1",
+     "head": "Identify the problem",
+     "desc": ""
+    },
+    {
+     "raw": "2 / Prioritize the problem",
+     "num": "2",
+     "head": "Prioritize the problem",
+     "desc": ""
+    },
+    {
+     "raw": "3 / Define the problem clearly",
+     "num": "3",
+     "head": "Define the problem clearly",
+     "desc": ""
+    },
+    {
+     "raw": "4 / Select people to help you",
+     "num": "4",
+     "head": "Select people to help you",
+     "desc": ""
+    },
+    {
+     "raw": "5 / Collect the causes",
+     "num": "5",
+     "head": "Collect the causes",
+     "desc": ""
+    },
+    {
+     "raw": "6 / Collect possible solutions",
+     "num": "6",
+     "head": "Collect possible solutions",
+     "desc": ""
+    },
+    {
+     "raw": "7 / Implement the best solution",
+     "num": "7",
+     "head": "Implement the best solution",
+     "desc": ""
+    },
+    {
+     "raw": "8 / Evaluate the result",
+     "num": "8",
+     "head": "Evaluate the result",
+     "desc": ""
+    },
+    {
+     "raw": "9 / Set rules so it doesn't come back",
+     "num": "9",
+     "head": "Set rules so it doesn't come back",
+     "desc": ""
+    }
+   ],
+   "times": [
+    6.1,
+    8.77,
+    13.25,
+    16.39,
+    17.75,
+    20.08,
+    21.81,
+    24.01,
+    26.17
+   ],
+   "lead": "وده الـ Process اللي الكتاب بيقترحه لحل أي مشكلة، تسع خطوات."
+  },
+  {
+   "slide": 17,
+   "template": "quote",
+   "kicker": "Part 1 · Chapter 6 — The Extra Plus in Leadership",
+   "title": "Attitude Makes the Difference",
+   "sub": "",
+   "start": 510.68,
+   "end": 537.54,
+   "blocks": [
+    {
+     "raw": "It is not what happens to me that matters most. It is what happens in me. / KEY IDEA",
+     "quote": true,
+     "head": "It is not what happens to me that matters most. It is what happens in me.",
+     "desc": ""
+    },
+    {
+     "raw": "Our most important asset / Attitude often decides success more than skill or talent.",
+     "head": "Our most important asset",
+     "desc": "Attitude often decides success more than skill or talent."
+    },
+    {
+     "raw": "We choose our attitude / We are responsible for it — no one else is.",
+     "head": "We choose our attitude",
+     "desc": "We are responsible for it — no one else is."
+    },
+    {
+     "raw": "It spreads / The leader's attitude shapes the attitude of the whole team.",
+     "head": "It spreads",
+     "desc": "The leader's attitude shapes the attitude of the whole team."
+    }
+   ],
+   "times": [
+    5.13,
+    10.77,
+    16.97,
+    21.11
+   ],
+   "lead": "الفصل السادس عن الـ Extra Plus في القيادة: الـ Attitude."
+  },
+  {
+   "slide": 18,
+   "template": "timeline",
+   "kicker": "Part 1 · Chapter 6 — The Extra Plus in Leadership",
+   "title": "Six Stages of Attitude Change",
+   "sub": "",
+   "start": 537.54,
+   "end": 568.22,
+   "blocks": [
+    {
+     "raw": "1 / Problem feelings",
+     "num": "1",
+     "head": "Problem feelings",
+     "desc": ""
+    },
+    {
+     "raw": "2 / Problem behavior",
+     "num": "2",
+     "head": "Problem behavior",
+     "desc": ""
+    },
+    {
+     "raw": "3 / Problem thinking",
+     "num": "3",
+     "head": "Problem thinking",
+     "desc": ""
+    },
+    {
+     "raw": "4 / Right thinking",
+     "num": "4",
+     "head": "Right thinking",
+     "desc": ""
+    },
+    {
+     "raw": "5 / Public commitment",
+     "num": "5",
+     "head": "Public commitment",
+     "desc": ""
+    },
+    {
+     "raw": "6 / A plan",
+     "num": "6",
+     "head": "A plan",
+     "desc": ""
+    }
+   ],
+   "times": [
+    4.55,
+    8.77,
+    12.89,
+    16.87,
+    21.27,
+    26.29
+   ],
+   "lead": "وإزاي الـ Attitude بتتغير؟ ست مراحل."
+  },
+  {
+   "slide": 19,
+   "template": "egypt",
+   "kicker": "Egypt & MENA Lens",
+   "title": "Problems & Attitude in Egypt",
+   "sub": "",
+   "start": 568.22,
+   "end": 601.4,
+   "blocks": [
+    {
+     "raw": "Problem Solving / WHAT WE SEE / Inflation, currency changes and import limits since 2022 forced many Egyptian businesses to solve problems fast. / WHAT LEADERS CAN DO / Leaders who spotted the problem early — finding local suppliers or changing prices smartly — won the trust of their teams.",
+     "tag": "Problem Solving",
+     "see": "Inflation, currency changes and import limits since 2022 forced many Egyptian businesses to solve problems fast.",
+     "do": "Leaders who spotted the problem early — finding local suppliers or changing prices smartly — won the trust of their teams."
+    },
+    {
+     "raw": "Attitude / WHAT WE SEE / In hard economic times, negative talk spreads quickly in the office and on social media. / WHAT LEADERS CAN DO / The leader sets the mood. Stay realistic but hopeful, focus on what the team can control, and celebrate small wins.",
+     "tag": "Attitude",
+     "see": "In hard economic times, negative talk spreads quickly in the office and on social media.",
+     "do": "The leader sets the mood. Stay realistic but hopeful, focus on what the team can control, and celebrate small wins."
+    }
+   ],
+   "times": [
+    3.01,
+    17.53
+   ],
+   "lead": "وحل المشاكل والـ Attitude في مصر؟"
+  },
+  {
+   "slide": 20,
+   "template": "hero",
+   "kicker": "Part 1 · Chapter 7 — Your Most Appreciable Asset",
+   "title": "People: What Good Leaders Assume",
+   "sub": "",
+   "start": 601.4,
+   "end": 626.54,
+   "blocks": [
+    {
+     "raw": "Everyone wants to feel worthwhile\nShow people they matter.",
+     "head": "Everyone wants to feel worthwhile",
+     "desc": "Show people they matter."
+    },
+    {
+     "raw": "Everyone needs encouragement\nPraise often and honestly.",
+     "head": "Everyone needs encouragement",
+     "desc": "Praise often and honestly."
+    },
+    {
+     "raw": "People buy into the leader first\nThey accept the leader before the plan.",
+     "head": "People buy into the leader first",
+     "desc": "They accept the leader before the plan."
+    },
+    {
+     "raw": "Most people don't know how to succeed\nShow them the way.",
+     "head": "Most people don't know how to succeed",
+     "desc": "Show them the way."
+    }
+   ],
+   "times": [
+    8.63,
+    11.91,
+    16.41,
+    21.15
+   ],
+   "lead": "الفصل السابع عن أغلى أصل: الناس. والقادة الكويسين بيفترضوا أربع حاجات عن الناس."
+  },
+  {
+   "slide": 21,
+   "template": "hero",
+   "kicker": "Part 1 · Chapter 7 — Your Most Appreciable Asset",
+   "title": "Questions Every People Developer Asks",
+   "sub": "",
+   "start": 626.54,
+   "end": 657.92,
+   "blocks": [
+    {
+     "raw": "1 / Am I building people, or using them?\nBuild people, not just your own dream.",
+     "num": "1",
+     "head": "Am I building people, or using them?",
+     "desc": "Build people, not just your own dream."
+    },
+    {
+     "raw": "2 / Do I care enough to confront?\nHonest talk is a sign of care.",
+     "num": "2",
+     "head": "Do I care enough to confront?",
+     "desc": "Honest talk is a sign of care."
+    },
+    {
+     "raw": "3 / Am I listening beyond words?\nHear feelings, not only words.",
+     "num": "3",
+     "head": "Am I listening beyond words?",
+     "desc": "Hear feelings, not only words."
+    },
+    {
+     "raw": "4 / What are this person's strengths?\nDevelop strengths, don't only fix weaknesses.",
+     "num": "4",
+     "head": "What are this person's strengths?",
+     "desc": "Develop strengths, don't only fix weaknesses."
+    },
+    {
+     "raw": "5 / Is growing people a priority?\nGive them time and attention.",
+     "num": "5",
+     "head": "Is growing people a priority?",
+     "desc": "Give them time and attention."
+    },
+    {
+     "raw": "6 / Do they see value in our relationship?\nBoth sides must gain.",
+     "num": "6",
+     "head": "Do they see value in our relationship?",
+     "desc": "Both sides must gain."
+    }
+   ],
+   "times": [
+    3.25,
+    8.27,
+    13.07,
+    17.59,
+    23.55,
+    27.01
+   ],
+   "lead": "واللي بيطوّر الناس بيسأل نفسه ست أسئلة."
+  },
+  {
+   "slide": 22,
+   "template": "levels",
+   "kicker": "Part 1 · Chapter 8 — The Indispensable Quality",
+   "title": "Vision: Four Kinds of People",
+   "sub": "Great leaders know where they are going — and can persuade others to follow.",
+   "start": 657.92,
+   "end": 680.86,
+   "blocks": [
+    {
+     "raw": "LEVEL 1 / Wanderers / Never see the vision.",
+     "level": "1",
+     "head": "Wanderers",
+     "desc": "Never see the vision."
+    },
+    {
+     "raw": "LEVEL 2 / Followers / See it, but never pursue it alone.",
+     "level": "2",
+     "head": "Followers",
+     "desc": "See it, but never pursue it alone."
+    },
+    {
+     "raw": "LEVEL 3 / Achievers / See it and pursue it.",
+     "level": "3",
+     "head": "Achievers",
+     "desc": "See it and pursue it."
+    },
+    {
+     "raw": "LEVEL 4 / Leaders / See it, pursue it, and help others see it.",
+     "level": "4",
+     "head": "Leaders",
+     "desc": "See it, pursue it, and help others see it."
+    }
+   ],
+   "times": [
+    5.97,
+    9.89,
+    17.43,
+    17.83
+   ],
+   "lead": "الفصل التامن عن الصفة اللي مينفعش قائد يستغنى عنها: الـ Vision. والناس فيها أربع أنواع."
+  },
+  {
+   "slide": 23,
+   "template": "hero",
+   "kicker": "Part 1 · Chapter 8 — The Indispensable Quality",
+   "title": "Where a Vision Comes From",
+   "sub": "",
+   "start": 680.86,
+   "end": 705.26,
+   "blocks": [
+    {
+     "raw": "Look within / What do you feel strongly about?",
+     "head": "Look within",
+     "desc": "What do you feel strongly about?"
+    },
+    {
+     "raw": "Look behind / What have you learned from the past?",
+     "head": "Look behind",
+     "desc": "What have you learned from the past?"
+    },
+    {
+     "raw": "Look around / What is happening to other people?",
+     "head": "Look around",
+     "desc": "What is happening to other people?"
+    },
+    {
+     "raw": "Look ahead / What is the big picture?",
+     "head": "Look ahead",
+     "desc": "What is the big picture?"
+    },
+    {
+     "raw": "Look above / What do your faith and values ask of you?",
+     "head": "Look above",
+     "desc": "What do your faith and values ask of you?"
+    },
+    {
+     "raw": "Look beside / What resources do you have?",
+     "head": "Look beside",
+     "desc": "What resources do you have?"
+    }
+   ],
+   "times": [
+    4.17,
+    7.79,
+    10.73,
+    14.47,
+    18.15,
+    21.79
+   ],
+   "lead": "طب الـ Vision بتيجي منين؟ بص في ست اتجاهات."
+  },
+  {
+   "slide": 24,
+   "template": "egypt",
+   "kicker": "Egypt & MENA Lens",
+   "title": "People & Vision in Egypt",
+   "sub": "",
+   "start": 705.26,
+   "end": 741.36,
+   "blocks": [
+    {
+     "raw": "People / WHAT WE SEE / Many talented young Egyptians leave for the Gulf or for remote jobs. Salary matters, but feeling valued matters too. / WHAT LEADERS CAN DO / Recognize people often, give clear growth paths, and treat staff as partners — not just as cost.",
+     "tag": "People",
+     "see": "Many talented young Egyptians leave for the Gulf or for remote jobs. Salary matters, but feeling valued matters too.",
+     "do": "Recognize people often, give clear growth paths, and treat staff as partners — not just as cost."
+    },
+    {
+     "raw": "Vision / WHAT WE SEE / Egypt Vision 2030 shows how a national vision can guide big projects. But many companies never share their vision with staff. / WHAT LEADERS CAN DO / Turn the company vision into a simple picture each team understands: where we are going, and what is their part.",
+     "tag": "Vision",
+     "see": "Egypt Vision 2030 shows how a national vision can guide big projects. But many companies never share their vision with staff.",
+     "do": "Turn the company vision into a simple picture each team understands: where we are going, and what is their part."
+    }
+   ],
+   "times": [
+    3.27,
+    18.79
+   ],
+   "lead": "والناس والـ Vision في مصر؟"
+  },
+  {
+   "slide": 25,
+   "template": "timeline",
+   "kicker": "Part 1 · Chapter 9 — The Price Tag of Leadership",
+   "title": "Self-Discipline: How to Start",
+   "sub": "",
+   "start": 741.36,
+   "end": 761.3,
+   "blocks": [
+    {
+     "raw": "1 / Start with yourself",
+     "num": "1",
+     "head": "Start with yourself",
+     "desc": ""
+    },
+    {
+     "raw": "2 / Start early",
+     "num": "2",
+     "head": "Start early",
+     "desc": ""
+    },
+    {
+     "raw": "3 / Start small",
+     "num": "3",
+     "head": "Start small",
+     "desc": ""
+    },
+    {
+     "raw": "4 / Start now",
+     "num": "4",
+     "head": "Start now",
+     "desc": ""
+    }
+   ],
+   "times": [
+    7.31,
+    9.61,
+    13.69,
+    18.15
+   ],
+   "lead": "الفصل التاسع عن تمن القيادة: الـ Self-Discipline. ونبدأ إزاي؟ أربع خطوات."
+  },
+  {
+   "slide": 26,
+   "template": "compare",
+   "kicker": "Part 1 · Chapter 9 — The Price Tag of Leadership",
+   "title": "Character-Driven vs. Emotion-Driven",
+   "sub": "",
+   "start": 761.3,
+   "end": 802.06,
+   "blocks": [
+    {
+     "raw": "Character-driven people ↔ Emotion-driven people",
+     "head": "Character-driven people ↔ Emotion-driven people",
+     "desc": ""
+    },
+    {
+     "raw": "Do right, then feel good ↔ Feel good, then do right",
+     "head": "Do right, then feel good ↔ Feel good, then do right",
+     "desc": ""
+    },
+    {
+     "raw": "Are driven by commitment ↔ Are driven by convenience",
+     "head": "Are driven by commitment ↔ Are driven by convenience",
+     "desc": ""
+    },
+    {
+     "raw": "Make principle-based decisions ↔ Make popular decisions",
+     "head": "Make principle-based decisions ↔ Make popular decisions",
+     "desc": ""
+    },
+    {
+     "raw": "Create momentum ↔ Wait for momentum",
+     "head": "Create momentum ↔ Wait for momentum",
+     "desc": ""
+    },
+    {
+     "raw": "Ask, \"What are my responsibilities?\" ↔ Ask, \"What are my rights?\"",
+     "head": "Ask, \"What are my responsibilities?\" ↔ Ask, \"What are my rights?\"",
+     "desc": ""
+    },
+    {
+     "raw": "Continue when problems come ↔ Quit when problems come",
+     "head": "Continue when problems come ↔ Quit when problems come",
+     "desc": ""
+    }
+   ],
+   "times": [
+    5.69,
+    12.01,
+    17.83,
+    22.81,
+    27.37,
+    30.89,
+    36.41
+   ],
+   "lead": "والكتاب بيفرّق بين نوعين من الناس: اللي بيحركهم الـ Character، واللي بيحركهم مزاجهم."
+  },
+  {
+   "slide": 27,
+   "template": "quote",
+   "kicker": "Part 1 · Chapter 10 — The Most Important Lesson",
+   "title": "Staff Development: Build Your Team",
+   "sub": "",
+   "start": 802.06,
+   "end": 830.04,
+   "blocks": [
+    {
+     "raw": "The people closest to a leader decide how successful that leader will be. / KEY IDEA",
+     "quote": true,
+     "head": "The people closest to a leader decide how successful that leader will be.",
+     "desc": ""
+    },
+    {
+     "raw": "Winning teams have great leaders / They create the right environment and know what people need.",
+     "head": "Winning teams have great leaders",
+     "desc": "They create the right environment and know what people need."
+    },
+    {
+     "raw": "Winning teams pick good people / Hiring is one of the leader's most important decisions.",
+     "head": "Winning teams pick good people",
+     "desc": "Hiring is one of the leader's most important decisions."
+    },
+    {
+     "raw": "Winning teams keep improving / They help every member become more successful.",
+     "head": "Winning teams keep improving",
+     "desc": "They help every member become more successful."
+    }
+   ],
+   "times": [
+    4.89,
+    11.13,
+    16.61,
+    23.71
+   ],
+   "lead": "الفصل العاشر عن أهم درس: تطوير الفريق."
+  },
+  {
+   "slide": 28,
+   "template": "hero",
+   "kicker": "Part 1 · Chapter 10 — The Most Important Lesson",
+   "title": "Five Rules for Hiring Well",
+   "sub": "",
+   "start": 830.04,
+   "end": 858.33,
+   "blocks": [
+    {
+     "raw": "1 / Small team, big impact\nThe smaller the organization, the more each hire matters.",
+     "num": "1",
+     "head": "Small team, big impact",
+     "desc": "The smaller the organization, the more each hire matters."
+    },
+    {
+     "raw": "2 / Know the person you need\nCharacter, attitude and fit.",
+     "num": "2",
+     "head": "Know the person you need",
+     "desc": "Character, attitude and fit."
+    },
+    {
+     "raw": "3 / Know what the job requires\nBe clear before you interview.",
+     "num": "3",
+     "head": "Know what the job requires",
+     "desc": "Be clear before you interview."
+    },
+    {
+     "raw": "4 / Know what the candidate wants\nMatch their goals to the role.",
+     "num": "4",
+     "head": "Know what the candidate wants",
+     "desc": "Match their goals to the role."
+    },
+    {
+     "raw": "5 / Can't afford the best?\nHire young people who will become the best.",
+     "num": "5",
+     "head": "Can't afford the best?",
+     "desc": "Hire young people who will become the best."
+    }
+   ],
+   "times": [
+    2.79,
+    10.42,
+    15.39,
+    19.02,
+    23.24
+   ],
+   "lead": "وخمس قواعد للتعيين الصح."
+  },
+  {
+   "slide": 29,
+   "template": "egypt",
+   "kicker": "Egypt & MENA Lens",
+   "title": "Discipline & Team Building in Egypt",
+   "sub": "",
+   "start": 858.33,
+   "end": 893.31,
+   "blocks": [
+    {
+     "raw": "Self-Discipline / WHAT WE SEE / Meetings that start late and deadlines that move are common. Over time, the team copies the leader's habits. / WHAT LEADERS CAN DO / Be on time, put priorities in your calendar, and keep commitments. Discipline at the top becomes culture.",
+     "tag": "Self-Discipline",
+     "see": "Meetings that start late and deadlines that move are common. Over time, the team copies the leader's habits.",
+     "do": "Be on time, put priorities in your calendar, and keep commitments. Discipline at the top becomes culture."
+    },
+    {
+     "raw": "Staff Development / WHAT WE SEE / Many family businesses hire through relatives and personal contacts. Yet Egypt has many educated young graduates looking for a chance. / WHAT LEADERS CAN DO / Hire for potential and attitude, then train. Use internships and graduate programs to grow your own talent.",
+     "tag": "Staff Development",
+     "see": "Many family businesses hire through relatives and personal contacts. Yet Egypt has many educated young graduates looking for a chance.",
+     "do": "Hire for potential and attitude, then train. Use internships and graduate programs to grow your own talent."
+    }
+   ],
+   "times": [
+    1.85,
+    18.25
+   ],
+   "lead": "والـ Discipline وبناء الفريق في مصر؟"
+  },
+  {
+   "slide": 30,
+   "template": "opener",
+   "kicker": "PART 2",
+   "title": "Developing the Leaders Around You",
+   "sub": "Multiply your impact: find, nurture, equip, develop and coach the next generation of leaders.",
+   "start": 893.31,
+   "end": 904.53,
+   "blocks": [],
+   "times": [],
+   "lead": "ننتقل للجزء التاني: Developing the Leaders Around You. والفكرة هنا إنك تضاعف تأثيرك: تلاقي الجيل الجاي من القادة، وترعاه، وتجهزه، وتطوره، وتدربه."
+  },
+  {
+   "slide": 31,
+   "template": "quote",
+   "kicker": "Part 2 · Chapter 1 — The Leader's Key Question",
+   "title": "Am I Raising Up New Leaders?",
+   "sub": "",
+   "start": 904.53,
+   "end": 930.17,
+   "blocks": [
+    {
+     "raw": "There is no success without a successor. / KEY IDEA",
+     "quote": true,
+     "head": "There is no success without a successor.",
+     "desc": ""
+    },
+    {
+     "raw": "Those closest decide success / A leader's success depends on the leaders around them.",
+     "head": "Those closest decide success",
+     "desc": "A leader's success depends on the leaders around them."
+    },
+    {
+     "raw": "People potential = growth / An organization can only grow as much as its people.",
+     "head": "People potential = growth",
+     "desc": "An organization can only grow as much as its people."
+    },
+    {
+     "raw": "Leaders carry the load / New leaders share the work and the pressure.",
+     "head": "Leaders carry the load",
+     "desc": "New leaders share the work and the pressure."
+    }
+   ],
+   "times": [
+    4.93,
+    8.85,
+    15.43,
+    20.79
+   ],
+   "lead": "أول فصل بيبدأ بالسؤال الأهم: أنا بطلّع قادة جداد؟"
+  },
+  {
+   "slide": 32,
+   "template": "stats",
+   "kicker": "Part 2 · Chapter 1 — The Leader's Key Question",
+   "title": "Leaders Multiply, Not Just Add",
+   "sub": "One strong horse pulled 4,500 pounds; the runner-up pulled 4,400. Together, as a team, they pulled over 12,000.",
+   "start": 930.17,
+   "end": 951.51,
+   "blocks": [
+    {
+     "raw": "4,500 / pounds — the champion horse alone",
+     "head": "4,500",
+     "desc": "pounds — the champion horse alone"
+    },
+    {
+     "raw": "4,400 / pounds — the second horse alone",
+     "head": "4,400",
+     "desc": "pounds — the second horse alone"
+    },
+    {
+     "raw": "12,000+ / pounds — both horses working together",
+     "head": "12,000+",
+     "desc": "pounds — both horses working together"
+    }
+   ],
+   "times": [
+    7.29,
+    11.65,
+    15.39
+   ],
+   "lead": "والقادة بيضاعفوا، مش بيجمعوا بس. والكتاب بيحكي قصة حصانين في مسابقة جر."
+  },
+  {
+   "slide": 33,
+   "template": "compare",
+   "kicker": "Part 2 · Chapter 2 — The Leader's Toughest Challenge",
+   "title": "Be a Thermostat, Not a Thermometer",
+   "sub": "",
+   "start": 951.51,
+   "end": 981.89,
+   "blocks": [
+    {
+     "raw": "Thermometer leader ↔ Thermostat leader",
+     "head": "Thermometer leader ↔ Thermostat leader",
+     "desc": ""
+    },
+    {
+     "raw": "Only measures the climate ↔ Sets the climate",
+     "head": "Only measures the climate ↔ Sets the climate",
+     "desc": ""
+    },
+    {
+     "raw": "Is passive ↔ Is active",
+     "head": "Is passive ↔ Is active",
+     "desc": ""
+    },
+    {
+     "raw": "Reacts to the mood of the team ↔ Creates the mood of the team",
+     "head": "Reacts to the mood of the team ↔ Creates the mood of the team",
+     "desc": ""
+    },
+    {
+     "raw": "Waits for momentum ↔ Builds momentum before asking for change",
+     "head": "Waits for momentum ↔ Builds momentum before asking for change",
+     "desc": ""
+    }
+   ],
+   "times": [
+    6.95,
+    10.97,
+    15.71,
+    19.89,
+    24.73
+   ],
+   "lead": "الفصل التاني عن أصعب تحدي: إنك تكون ترموستات مش ترمومتر."
+  },
+  {
+   "slide": 34,
+   "template": "hero",
+   "kicker": "Part 2 · Chapter 2 — The Leader's Toughest Challenge",
+   "title": "Creating a Climate for Potential Leaders",
+   "sub": "",
+   "start": 981.89,
+   "end": 1012.83,
+   "blocks": [
+    {
+     "raw": "Model leadership / Show the style you want others to copy.",
+     "head": "Model leadership",
+     "desc": "Show the style you want others to copy."
+    },
+    {
+     "raw": "See the potential / Look for the leader inside each person.",
+     "head": "See the potential",
+     "desc": "Look for the leader inside each person."
+    },
+    {
+     "raw": "Results over titles / Reward production, not position.",
+     "head": "Results over titles",
+     "desc": "Reward production, not position."
+    },
+    {
+     "raw": "Growth opportunities / Give people room and resources to grow.",
+     "head": "Growth opportunities",
+     "desc": "Give people room and resources to grow."
+    },
+    {
+     "raw": "Do big things / Big goals attract big people.",
+     "head": "Do big things",
+     "desc": "Big goals attract big people."
+    },
+    {
+     "raw": "Make hard decisions / Protect the climate, even when it is difficult.",
+     "head": "Make hard decisions",
+     "desc": "Protect the climate, even when it is difficult."
+    }
+   ],
+   "times": [
+    4.27,
+    8.59,
+    13.59,
+    17.59,
+    22.59,
+    27.59
+   ],
+   "lead": "وإزاي تعمل بيئة تطلّع قادة؟ ست حاجات."
+  },
+  {
+   "slide": 35,
+   "template": "egypt",
+   "kicker": "Egypt & MENA Lens",
+   "title": "Raising Leaders in Egypt",
+   "sub": "",
+   "start": 1012.83,
+   "end": 1043.33,
+   "blocks": [
+    {
+     "raw": "Raising Up Leaders / WHAT WE SEE / In many Egyptian companies, the founder or general manager decides everything. When they leave, the business struggles. / WHAT LEADERS CAN DO / Plan succession early. Ask every manager: \"Who will take your place?\"",
+     "tag": "Raising Up Leaders",
+     "see": "In many Egyptian companies, the founder or general manager decides everything. When they leave, the business struggles.",
+     "do": "Plan succession early. Ask every manager: \"Who will take your place?\""
+    },
+    {
+     "raw": "Creating a Climate / WHAT WE SEE / Fear of mistakes and strict hierarchy can stop young people from speaking up. / WHAT LEADERS CAN DO / Be a thermostat: make it safe to share ideas, reward results over seniority, and give real responsibility.",
+     "tag": "Creating a Climate",
+     "see": "Fear of mistakes and strict hierarchy can stop young people from speaking up.",
+     "do": "Be a thermostat: make it safe to share ideas, reward results over seniority, and give real responsibility."
+    }
+   ],
+   "times": [
+    2.63,
+    17.12
+   ],
+   "lead": "وتطليع القادة في مصر؟"
+  },
+  {
+   "slide": 36,
+   "template": "quote",
+   "kicker": "Part 2 · Chapter 3 — The Leader's Primary Responsibility",
+   "title": "Identifying Potential Leaders",
+   "sub": "",
+   "start": 1043.33,
+   "end": 1078.71,
+   "blocks": [
+    {
+     "raw": "Hiring is like skydiving: once you jump, you are committed. So choose carefully. / KEY IDEA",
+     "quote": true,
+     "head": "Hiring is like skydiving: once you jump, you are committed. So choose carefully.",
+     "desc": ""
+    },
+    {
+     "raw": "Select the right players / Good choices multiply benefits. Bad choices multiply problems.",
+     "head": "Select the right players",
+     "desc": "Good choices multiply benefits. Bad choices multiply problems."
+    },
+    {
+     "raw": "Know what you need / Assess your current leaders and the gaps you must fill.",
+     "head": "Know what you need",
+     "desc": "Assess your current leaders and the gaps you must fill."
+    },
+    {
+     "raw": "Don't hire in a hurry / Desperation and lack of time lead to poor choices.",
+     "head": "Don't hire in a hurry",
+     "desc": "Desperation and lack of time lead to poor choices."
+    }
+   ],
+   "times": [
+    10.23,
+    17.07,
+    23.27,
+    29.55
+   ],
+   "lead": "الفصل التالت عن المسؤولية الأساسية: إنك تلاقي القادة المحتملين."
+  },
+  {
+   "slide": 37,
+   "template": "hero",
+   "kicker": "Part 2 · Chapter 3 — The Leader's Primary Responsibility",
+   "title": "Ten Qualities to Look For",
+   "sub": "",
+   "start": 1078.71,
+   "end": 1102.23,
+   "blocks": [
+    {
+     "raw": "1 / Character",
+     "num": "1",
+     "head": "Character",
+     "desc": ""
+    },
+    {
+     "raw": "2 / Influence",
+     "num": "2",
+     "head": "Influence",
+     "desc": ""
+    },
+    {
+     "raw": "3 / Positive attitude",
+     "num": "3",
+     "head": "Positive attitude",
+     "desc": ""
+    },
+    {
+     "raw": "4 / Excellent people skills",
+     "num": "4",
+     "head": "Excellent people skills",
+     "desc": ""
+    },
+    {
+     "raw": "5 / Evident gifts",
+     "num": "5",
+     "head": "Evident gifts",
+     "desc": ""
+    },
+    {
+     "raw": "6 / Proven track record",
+     "num": "6",
+     "head": "Proven track record",
+     "desc": ""
+    },
+    {
+     "raw": "7 / Confidence",
+     "num": "7",
+     "head": "Confidence",
+     "desc": ""
+    },
+    {
+     "raw": "8 / Self-discipline",
+     "num": "8",
+     "head": "Self-discipline",
+     "desc": ""
+    },
+    {
+     "raw": "9 / Good communication",
+     "num": "9",
+     "head": "Good communication",
+     "desc": ""
+    },
+    {
+     "raw": "10 / Discontent with the status quo",
+     "num": "10",
+     "head": "Discontent with the status quo",
+     "desc": ""
+    }
+   ],
+   "times": [
+    5.49,
+    6.24,
+    6.99,
+    9.07,
+    10.97,
+    13.49,
+    15.97,
+    18.33,
+    19.91,
+    21.79
+   ],
+   "lead": "وعشر صفات تدور عليها في القائد المحتمل."
+  },
+  {
+   "slide": 38,
+   "template": "hero",
+   "kicker": "Part 2 · Chapter 4 — The Leader's Crucial Task",
+   "title": "Nurturing Potential Leaders",
+   "sub": "",
+   "start": 1102.23,
+   "end": 1132.23,
+   "blocks": [
+    {
+     "raw": "Build trust / Trust is the foundation of growth.",
+     "head": "Build trust",
+     "desc": "Trust is the foundation of growth."
+    },
+    {
+     "raw": "Offer time / People grow when leaders invest time.",
+     "head": "Offer time",
+     "desc": "People grow when leaders invest time."
+    },
+    {
+     "raw": "Believe & encourage / Show belief in them, out loud.",
+     "head": "Believe & encourage",
+     "desc": "Show belief in them, out loud."
+    },
+    {
+     "raw": "Be consistent / People need a steady leader.",
+     "head": "Be consistent",
+     "desc": "People need a steady leader."
+    },
+    {
+     "raw": "Hold hope high / See potential in every situation.",
+     "head": "Hold hope high",
+     "desc": "See potential in every situation."
+    },
+    {
+     "raw": "Give security / Make it safe to try and grow.",
+     "head": "Give security",
+     "desc": "Make it safe to try and grow."
+    }
+   ],
+   "times": [
+    6.11,
+    9.25,
+    14.21,
+    17.55,
+    22.25,
+    26.15
+   ],
+   "lead": "الفصل الرابع عن المهمة الحاسمة: الرعاية، أو الـ Nurturing."
+  },
+  {
+   "slide": 39,
+   "template": "hero",
+   "kicker": "Part 2 · Chapter 4 — The Leader's Crucial Task",
+   "title": "Guidelines for Mentoring",
+   "sub": "",
+   "start": 1132.23,
+   "end": 1155.13,
+   "blocks": [
+    {
+     "raw": "1 / Ask the right questions",
+     "num": "1",
+     "head": "Ask the right questions",
+     "desc": ""
+    },
+    {
+     "raw": "2 / Clarify expectations",
+     "num": "2",
+     "head": "Clarify expectations",
+     "desc": ""
+    },
+    {
+     "raw": "3 / Accept a learning position",
+     "num": "3",
+     "head": "Accept a learning position",
+     "desc": ""
+    },
+    {
+     "raw": "4 / Respect the mentor — don't idolize",
+     "num": "4",
+     "head": "Respect the mentor — don't idolize",
+     "desc": ""
+    },
+    {
+     "raw": "5 / Apply what you learn right away",
+     "num": "5",
+     "head": "Apply what you learn right away",
+     "desc": ""
+    },
+    {
+     "raw": "6 / Be disciplined with the mentor's time",
+     "num": "6",
+     "head": "Be disciplined with the mentor's time",
+     "desc": ""
+    },
+    {
+     "raw": "7 / Reward the mentor with progress",
+     "num": "7",
+     "head": "Reward the mentor with progress",
+     "desc": ""
+    },
+    {
+     "raw": "8 / Don't threaten to give up",
+     "num": "8",
+     "head": "Don't threaten to give up",
+     "desc": ""
+    }
+   ],
+   "times": [
+    2.17,
+    5.25,
+    6.99,
+    10.25,
+    12.75,
+    15.27,
+    17.75,
+    21.25
+   ],
+   "lead": "وتمن نصايح للي بيتعلم من Mentor."
+  },
+  {
+   "slide": 40,
+   "template": "egypt",
+   "kicker": "Egypt & MENA Lens",
+   "title": "Finding & Nurturing Leaders in Egypt",
+   "sub": "",
+   "start": 1155.13,
+   "end": 1187.99,
+   "blocks": [
+    {
+     "raw": "Identifying / WHAT WE SEE / Hiring often relies on wasta, CVs and university names. Real leadership qualities are rarely tested. / WHAT LEADERS CAN DO / Use structured interviews and real tasks to test character, attitude and people skills — not just connections.",
+     "tag": "Identifying",
+     "see": "Hiring often relies on wasta, CVs and university names. Real leadership qualities are rarely tested.",
+     "do": "Use structured interviews and real tasks to test character, attitude and people skills — not just connections."
+    },
+    {
+     "raw": "Nurturing / WHAT WE SEE / Formal mentoring is still rare in many Egyptian organizations, though young staff ask for it. / WHAT LEADERS CAN DO / Start simple mentoring programs: pair each new manager with a senior leader and meet regularly.",
+     "tag": "Nurturing",
+     "see": "Formal mentoring is still rare in many Egyptian organizations, though young staff ask for it.",
+     "do": "Start simple mentoring programs: pair each new manager with a senior leader and meet regularly."
+    }
+   ],
+   "times": [
+    3.19,
+    19.21
+   ],
+   "lead": "والاختيار والرعاية في مصر؟"
+  },
+  {
+   "slide": 41,
+   "template": "stats",
+   "kicker": "Part 2 · Chapter 5 — The Leader's Daily Requirement",
+   "title": "Equipping: How People Learn",
+   "sub": "Equipping means training people for the job. The best training lets people see, say and do — not just hear.",
+   "start": 1187.99,
+   "end": 1212.07,
+   "blocks": [
+    {
+     "raw": "10% / of what we hear",
+     "head": "10%",
+     "desc": "of what we hear"
+    },
+    {
+     "raw": "50% / of what we see",
+     "head": "50%",
+     "desc": "of what we see"
+    },
+    {
+     "raw": "70% / of what we say",
+     "head": "70%",
+     "desc": "of what we say"
+    },
+    {
+     "raw": "90% / of what we hear, see, say and do",
+     "head": "90%",
+     "desc": "of what we hear, see, say and do"
+    }
+   ],
+   "times": [
+    12.11,
+    15.71,
+    19.01,
+    20.91
+   ],
+   "lead": "الفصل الخامس عن المطلوب كل يوم: الـ Equipping، يعني تدريب الناس على الشغل. وأحسن تدريب هو اللي الناس فيه بتشوف وبتقول وبتعمل، مش بتسمع بس."
+  },
+  {
+   "slide": 42,
+   "template": "timeline",
+   "kicker": "Part 2 · Chapter 5 — The Leader's Daily Requirement",
+   "title": "The Five-Step Training Process",
+   "sub": "",
+   "start": 1212.07,
+   "end": 1232.11,
+   "blocks": [
+    {
+     "raw": "1 / I model",
+     "num": "1",
+     "head": "I model",
+     "desc": ""
+    },
+    {
+     "raw": "2 / I mentor",
+     "num": "2",
+     "head": "I mentor",
+     "desc": ""
+    },
+    {
+     "raw": "3 / I monitor",
+     "num": "3",
+     "head": "I monitor",
+     "desc": ""
+    },
+    {
+     "raw": "4 / I motivate",
+     "num": "4",
+     "head": "I motivate",
+     "desc": ""
+    },
+    {
+     "raw": "5 / I multiply",
+     "num": "5",
+     "head": "I multiply",
+     "desc": ""
+    }
+   ],
+   "times": [
+    2.07,
+    4.23,
+    9.61,
+    12.47,
+    16.15
+   ],
+   "lead": "وده التدريب في خمس خطوات."
+  },
+  {
+   "slide": 43,
+   "template": "table",
+   "kicker": "Part 2 · Chapter 6 — The Leader's Lifelong Commitment",
+   "title": "Nurture, Equip, Develop",
+   "sub": "",
+   "start": 1232.11,
+   "end": 1266.83,
+   "blocks": [
+    {
+     "raw": "Nurturing | Equipping | Developing | Care | Training for work | Training for personal growth | Focus on need | Focus on task | Focus on person | Relational | Transactional | Transformational | Maintains leadership | Adds leadership | Multiplies leadership | For all | For many | For a few",
+     "head": "Nurturing | Equipping | Developing | Care | Training for work | Training for personal growth | Focus on need | Focus on task | Focus on person | Relational | Transactional | Transformational | Maintains leadership | Adds leadership | Multiplies leadership | For all | For many | For a few",
+     "desc": ""
+    }
+   ],
+   "times": [
+    6.83
+   ],
+   "lead": "الفصل السادس بيقارن بين تلات حاجات: الرعاية، والتجهيز، والتطوير."
+  },
+  {
+   "slide": 44,
+   "template": "hero",
+   "kicker": "Part 2 · Chapter 6 — The Leader's Lifelong Commitment",
+   "title": "How to Develop Leaders",
+   "sub": "",
+   "start": 1266.83,
+   "end": 1299.83,
+   "blocks": [
+    {
+     "raw": "Ask 3 motivation questions / What do they want? Can they get it? Will they be rewarded?",
+     "head": "Ask 3 motivation questions",
+     "desc": "What do they want? Can they get it? Will they be rewarded?"
+    },
+    {
+     "raw": "Be a good listener / Understand their goals and dreams.",
+     "head": "Be a good listener",
+     "desc": "Understand their goals and dreams."
+    },
+    {
+     "raw": "Plan personal growth / Set daily time to learn and apply.",
+     "head": "Plan personal growth",
+     "desc": "Set daily time to learn and apply."
+    },
+    {
+     "raw": "Give varied experiences / New challenges build new skills.",
+     "head": "Give varied experiences",
+     "desc": "New challenges build new skills."
+    },
+    {
+     "raw": "Care enough to confront / Be specific, kind and quick.",
+     "head": "Care enough to confront",
+     "desc": "Be specific, kind and quick."
+    },
+    {
+     "raw": "Make hard decisions / Not everyone will grow — accept it.",
+     "head": "Make hard decisions",
+     "desc": "Not everyone will grow — accept it."
+    }
+   ],
+   "times": [
+    3.13,
+    9.89,
+    13.33,
+    18.27,
+    22.65,
+    28.19
+   ],
+   "lead": "وإزاي تطور القادة؟ ست حاجات."
+  },
+  {
+   "slide": 45,
+   "template": "egypt",
+   "kicker": "Egypt & MENA Lens",
+   "title": "Equipping & Developing in Egypt",
+   "sub": "",
+   "start": 1299.83,
+   "end": 1333.43,
+   "blocks": [
+    {
+     "raw": "Equipping / WHAT WE SEE / Training in many organizations is lectures and slides. Graduates often lack practical job skills. / WHAT LEADERS CAN DO / Use the 5-step model on the job: show, do together, watch, release, and let them teach others.",
+     "tag": "Equipping",
+     "see": "Training in many organizations is lectures and slides. Graduates often lack practical job skills.",
+     "do": "Use the 5-step model on the job: show, do together, watch, release, and let them teach others."
+    },
+    {
+     "raw": "Developing / WHAT WE SEE / Training budgets are often the first cut when costs rise. / WHAT LEADERS CAN DO / Development is not a cost; it is how you keep your best people. Choose a few high-potential staff and invest deeply.",
+     "tag": "Developing",
+     "see": "Training budgets are often the first cut when costs rise.",
+     "do": "Development is not a cost; it is how you keep your best people. Choose a few high-potential staff and invest deeply."
+    }
+   ],
+   "times": [
+    2.09,
+    20.47
+   ],
+   "lead": "والتجهيز والتطوير في مصر؟"
+  },
+  {
+   "slide": 46,
+   "template": "quote",
+   "kicker": "Part 2 · Chapter 7 — The Leader's Highest Return",
+   "title": "Forming a Dream Team",
+   "sub": "",
+   "start": 1333.43,
+   "end": 1359.09,
+   "blocks": [
+    {
+     "raw": "A dream team of leaders gives the highest return on a leader's time. / KEY IDEA",
+     "quote": true,
+     "head": "A dream team of leaders gives the highest return on a leader's time.",
+     "desc": ""
+    },
+    {
+     "raw": "Members care for each other / Caring builds unity and trust.",
+     "head": "Members care for each other",
+     "desc": "Caring builds unity and trust."
+    },
+    {
+     "raw": "They know what is important / Everyone shares the same goal.",
+     "head": "They know what is important",
+     "desc": "Everyone shares the same goal."
+    },
+    {
+     "raw": "Team comes first / Personal rights come below the team's interest.",
+     "head": "Team comes first",
+     "desc": "Personal rights come below the team's interest."
+    }
+   ],
+   "times": [
+    5.25,
+    11.05,
+    15.33,
+    20.25
+   ],
+   "lead": "الفصل السابع عن أعلى عائد للقائد: الـ Dream Team."
+  },
+  {
+   "slide": 47,
+   "template": "hero",
+   "kicker": "Part 2 · Chapter 7 — The Leader's Highest Return",
+   "title": "Qualities of a Dream Team",
+   "sub": "",
+   "start": 1359.09,
+   "end": 1383.23,
+   "blocks": [
+    {
+     "raw": "1 / Members care for one another",
+     "num": "1",
+     "head": "Members care for one another",
+     "desc": ""
+    },
+    {
+     "raw": "2 / Know what is important",
+     "num": "2",
+     "head": "Know what is important",
+     "desc": ""
+    },
+    {
+     "raw": "3 / Communicate openly",
+     "num": "3",
+     "head": "Communicate openly",
+     "desc": ""
+    },
+    {
+     "raw": "4 / Grow together",
+     "num": "4",
+     "head": "Grow together",
+     "desc": ""
+    },
+    {
+     "raw": "5 / Have a good team fit",
+     "num": "5",
+     "head": "Have a good team fit",
+     "desc": ""
+    },
+    {
+     "raw": "6 / Put the team before themselves",
+     "num": "6",
+     "head": "Put the team before themselves",
+     "desc": ""
+    },
+    {
+     "raw": "7 / Each plays a special role",
+     "num": "7",
+     "head": "Each plays a special role",
+     "desc": ""
+    },
+    {
+     "raw": "8 / Have a strong bench",
+     "num": "8",
+     "head": "Have a strong bench",
+     "desc": ""
+    },
+    {
+     "raw": "9 / Know where the team stands",
+     "num": "9",
+     "head": "Know where the team stands",
+     "desc": ""
+    },
+    {
+     "raw": "10 / Will pay the price",
+     "num": "10",
+     "head": "Will pay the price",
+     "desc": ""
+    }
+   ],
+   "times": [
+    2.59,
+    4.47,
+    7.59,
+    9.53,
+    11.59,
+    13.61,
+    15.15,
+    18.59,
+    19.39,
+    22.59
+   ],
+   "lead": "وعشر صفات للـ Dream Team."
+  },
+  {
+   "slide": 48,
+   "template": "hero",
+   "kicker": "Part 2 · Chapter 8 — The Leader's Greatest Joy",
+   "title": "What a Dream Team Coach Does",
+   "sub": "",
+   "start": 1383.23,
+   "end": 1412.95,
+   "blocks": [
+    {
+     "raw": "1 / Chooses players well",
+     "num": "1",
+     "head": "Chooses players well",
+     "desc": ""
+    },
+    {
+     "raw": "2 / Communicates the game plan",
+     "num": "2",
+     "head": "Communicates the game plan",
+     "desc": ""
+    },
+    {
+     "raw": "3 / Takes time to huddle",
+     "num": "3",
+     "head": "Takes time to huddle",
+     "desc": ""
+    },
+    {
+     "raw": "4 / Knows what players prefer",
+     "num": "4",
+     "head": "Knows what players prefer",
+     "desc": ""
+    },
+    {
+     "raw": "5 / Solves problems well",
+     "num": "5",
+     "head": "Solves problems well",
+     "desc": ""
+    },
+    {
+     "raw": "6 / Gives needed support",
+     "num": "6",
+     "head": "Gives needed support",
+     "desc": ""
+    },
+    {
+     "raw": "7 / Earns respect",
+     "num": "7",
+     "head": "Earns respect",
+     "desc": ""
+    },
+    {
+     "raw": "8 / Doesn't treat everyone the same",
+     "num": "8",
+     "head": "Doesn't treat everyone the same",
+     "desc": ""
+    },
+    {
+     "raw": "9 / Keeps on winning",
+     "num": "9",
+     "head": "Keeps on winning",
+     "desc": ""
+    },
+    {
+     "raw": "10 / Understands each player's level",
+     "num": "10",
+     "head": "Understands each player's level",
+     "desc": ""
+    }
+   ],
+   "times": [
+    7.17,
+    10.17,
+    12.17,
+    14.99,
+    17.71,
+    19.65,
+    21.59,
+    23.41,
+    26.05,
+    27.85
+   ],
+   "lead": "الفصل التامن عن أكبر متعة للقائد: إنه يدرّب الـ Dream Team. وده اللي المدرب الشاطر بيعمله."
+  },
+  {
+   "slide": 49,
+   "template": "hero",
+   "kicker": "Part 2 · Chapter 8 — The Leader's Greatest Joy",
+   "title": "Why Leaders Don't Delegate",
+   "sub": "",
+   "start": 1412.95,
+   "end": 1440.83,
+   "blocks": [
+    {
+     "raw": "Insecurity / Fear of losing control or position.",
+     "head": "Insecurity",
+     "desc": "Fear of losing control or position."
+    },
+    {
+     "raw": "No confidence in others / \"Nobody can do it like me.\"",
+     "head": "No confidence in others",
+     "desc": "\"Nobody can do it like me.\""
+    },
+    {
+     "raw": "Can't train others / They never learned how to teach.",
+     "head": "Can't train others",
+     "desc": "They never learned how to teach."
+    },
+    {
+     "raw": "Enjoy the task / They keep work they like doing.",
+     "head": "Enjoy the task",
+     "desc": "They keep work they like doing."
+    },
+    {
+     "raw": "Past failures / One bad experience stops them.",
+     "head": "Past failures",
+     "desc": "One bad experience stops them."
+    },
+    {
+     "raw": "Lack of time / \"It's faster to do it myself.\"",
+     "head": "Lack of time",
+     "desc": "\"It's faster to do it myself.\""
+    }
+   ],
+   "times": [
+    5.43,
+    10.07,
+    13.25,
+    17.29,
+    21.01,
+    25.45
+   ],
+   "lead": "طب ليه قادة كتير مش بيعملوا Delegate؟ ست أسباب."
+  },
+  {
+   "slide": 50,
+   "template": "egypt",
+   "kicker": "Egypt & MENA Lens",
+   "title": "Teams & Coaching in Egypt",
+   "sub": "",
+   "start": 1440.83,
+   "end": 1472.01,
+   "blocks": [
+    {
+     "raw": "Dream Teams / WHAT WE SEE / Strong family and social ties can build loyal teams — or create groups and favorites inside a company. / WHAT LEADERS CAN DO / Build one shared team identity: clear roles, a shared goal, and the same rules for everyone.",
+     "tag": "Dream Teams",
+     "see": "Strong family and social ties can build loyal teams — or create groups and favorites inside a company.",
+     "do": "Build one shared team identity: clear roles, a shared goal, and the same rules for everyone."
+    },
+    {
+     "raw": "Coaching & Delegation / WHAT WE SEE / Many managers keep decisions at the top, so staff wait for approval on small things. / WHAT LEADERS CAN DO / Delegate step by step. Give authority with the task, and coach instead of control.",
+     "tag": "Coaching & Delegation",
+     "see": "Many managers keep decisions at the top, so staff wait for approval on small things.",
+     "do": "Delegate step by step. Give authority with the task, and coach instead of control."
+    }
+   ],
+   "times": [
+    2.57,
+    17.0
+   ],
+   "lead": "والفرق والتدريب في مصر؟"
+  },
+  {
+   "slide": 51,
+   "template": "compare",
+   "kicker": "Part 2 · Chapter 9 — The Leader's Finest Hour",
+   "title": "Salary Takers vs. Salary Makers",
+   "sub": "",
+   "start": 1472.01,
+   "end": 1510.29,
+   "blocks": [
+    {
+     "raw": "Salary takers ↔ Salary makers",
+     "head": "Salary takers ↔ Salary makers",
+     "desc": ""
+    },
+    {
+     "raw": "What will I receive? ↔ What can I give?",
+     "head": "What will I receive? ↔ What can I give?",
+     "desc": ""
+    },
+    {
+     "raw": "It's not my job. ↔ Whatever the job, I can help.",
+     "head": "It's not my job. ↔ Whatever the job, I can help.",
+     "desc": ""
+    },
+    {
+     "raw": "Someone else is responsible. ↔ I'm responsible.",
+     "head": "Someone else is responsible. ↔ I'm responsible.",
+     "desc": ""
+    },
+    {
+     "raw": "How can I look good? ↔ How can the team look good?",
+     "head": "How can I look good? ↔ How can the team look good?",
+     "desc": ""
+    },
+    {
+     "raw": "Pay me now, I'll produce later. ↔ I'll produce now; pay me later.",
+     "head": "Pay me now, I'll produce later. ↔ I'll produce now; pay me later.",
+     "desc": ""
+    }
+   ],
+   "times": [
+    8.27,
+    10.95,
+    14.4,
+    20.4,
+    25.6,
+    32.3
+   ],
+   "lead": "الفصل التاسع عن أحسن ساعة للقائد. والكتاب بيفرّق بين اللي بياخد مرتب، واللي بيصنع قيمة."
+  },
+  {
+   "slide": 52,
+   "template": "twolist",
+   "kicker": "Part 2 · Chapter 9 — The Leader's Finest Hour",
+   "title": "Value Flows Both Ways",
+   "sub": "",
+   "start": 1510.29,
+   "end": 1531.39,
+   "blocks": [
+    {
+     "raw": "Value added to new leaders / Modeling / Vision and direction / Encouragement / Belief in themselves / Personal development / Empowerment",
+     "head": "Value added to new leaders",
+     "desc": "Modeling Vision and direction Encouragement Belief in themselves Personal development Empowerment"
+    },
+    {
+     "raw": "Value added to the leader / Loyalty / Encouragement / Counsel and support / Follow-through / Balance of gifts / Increased influence",
+     "head": "Value added to the leader",
+     "desc": "Loyalty Encouragement Counsel and support Follow-through Balance of gifts Increased influence"
+    }
+   ],
+   "times": [
+    2.67,
+    11.79
+   ],
+   "lead": "والقيمة بتمشي في الاتجاهين."
+  },
+  {
+   "slide": 53,
+   "template": "levels",
+   "kicker": "Part 2 · Chapter 10 — The Leader's Lasting Contribution",
+   "title": "Reproducing Generations of Leaders",
+   "sub": "Real success is leaders who develop leaders — again and again.",
+   "start": 1531.39,
+   "end": 1565.01,
+   "blocks": [
+    {
+     "raw": "LEVEL 1 / From follower to leader / Believe in them and empower them.",
+     "level": "1",
+     "head": "From follower to leader",
+     "desc": "Believe in them and empower them."
+    },
+    {
+     "raw": "LEVEL 2 / From manager to leader / Teach them to think like leaders.",
+     "level": "2",
+     "head": "From manager to leader",
+     "desc": "Teach them to think like leaders."
+    },
+    {
+     "raw": "LEVEL 3 / From leader to better leader / Model, give feedback, help them change.",
+     "level": "3",
+     "head": "From leader to better leader",
+     "desc": "Model, give feedback, help them change."
+    },
+    {
+     "raw": "LEVEL 4 / From good to great / Personal growth plans and new stretch.",
+     "level": "4",
+     "head": "From good to great",
+     "desc": "Personal growth plans and new stretch."
+    }
+   ],
+   "times": [
+    10.81,
+    16.11,
+    20.77,
+    27.99
+   ],
+   "lead": "الفصل العاشر عن المساهمة اللي بتعيش: إنك تطلّع أجيال من القادة. والنجاح الحقيقي قادة بيطلّعوا قادة، تاني وتالت."
+  },
+  {
+   "slide": 54,
+   "template": "hero",
+   "kicker": "Part 2 · Chapter 10 — The Leader's Lasting Contribution",
+   "title": "How Leaders Think",
+   "sub": "",
+   "start": 1565.01,
+   "end": 1593.79,
+   "blocks": [
+    {
+     "raw": "Think big / Look past small goals.",
+     "head": "Think big",
+     "desc": "Look past small goals."
+    },
+    {
+     "raw": "Think of people / Every plan is about people.",
+     "head": "Think of people",
+     "desc": "Every plan is about people."
+    },
+    {
+     "raw": "Think continually / Leadership never switches off.",
+     "head": "Think continually",
+     "desc": "Leadership never switches off."
+    },
+    {
+     "raw": "Think bottom line / Focus on results.",
+     "head": "Think bottom line",
+     "desc": "Focus on results."
+    },
+    {
+     "raw": "Think without lines / Go beyond job boundaries.",
+     "head": "Think without lines",
+     "desc": "Go beyond job boundaries."
+    },
+    {
+     "raw": "Think quickly / Decide and act on time.",
+     "head": "Think quickly",
+     "desc": "Decide and act on time."
+    }
+   ],
+   "times": [
+    3.77,
+    8.13,
+    12.37,
+    16.57,
+    20.33,
+    23.71
+   ],
+   "lead": "والقادة بيفكروا إزاي؟ ست طرق."
+  },
+  {
+   "slide": 55,
+   "template": "egypt",
+   "kicker": "Egypt & MENA Lens",
+   "title": "Leaving a Legacy in Egypt",
+   "sub": "",
+   "start": 1593.79,
+   "end": 1624.21,
+   "blocks": [
+    {
+     "raw": "Realizing Value / WHAT WE SEE / Many employees see work as \"just a salary\" — especially when pay doesn't keep up with prices. / WHAT LEADERS CAN DO / Help people find meaning: show their impact, share success, and give a voice in decisions.",
+     "tag": "Realizing Value",
+     "see": "Many employees see work as \"just a salary\" — especially when pay doesn't keep up with prices.",
+     "do": "Help people find meaning: show their impact, share success, and give a voice in decisions."
+    },
+    {
+     "raw": "Reproducing Leaders / WHAT WE SEE / Egypt has a very young population — a huge leadership opportunity. / WHAT LEADERS CAN DO / Every manager should grow at least one successor. That is how organizations — and the economy — keep growing.",
+     "tag": "Reproducing Leaders",
+     "see": "Egypt has a very young population — a huge leadership opportunity.",
+     "do": "Every manager should grow at least one successor. That is how organizations — and the economy — keep growing."
+    }
+   ],
+   "times": [
+    2.18,
+    16.69
+   ],
+   "lead": "وترك إرث في مصر؟"
+  },
+  {
+   "slide": 56,
+   "template": "hero",
+   "kicker": "Closing",
+   "title": "Ten Lessons to Take Home",
+   "sub": "",
+   "start": 1624.21,
+   "end": 1662.47,
+   "blocks": [
+    {
+     "raw": "1 / Lead with influence, focus on the vital 20%\nEarn permission; protect your top priorities.",
+     "num": "1",
+     "head": "Lead with influence, focus on the vital 20%",
+     "desc": "Earn permission; protect your top priorities."
+    },
+    {
+     "raw": "2 / Be trusted, then lead change\nIntegrity first; win influencers early.",
+     "num": "2",
+     "head": "Be trusted, then lead change",
+     "desc": "Integrity first; win influencers early."
+    },
+    {
+     "raw": "3 / Solve problems with the right attitude\nSee problems early; choose hope.",
+     "num": "3",
+     "head": "Solve problems with the right attitude",
+     "desc": "See problems early; choose hope."
+    },
+    {
+     "raw": "4 / Value people, share a vision\nMake people feel worthwhile and part of the picture.",
+     "num": "4",
+     "head": "Value people, share a vision",
+     "desc": "Make people feel worthwhile and part of the picture."
+    },
+    {
+     "raw": "5 / Discipline yourself, build your team\nLead yourself; hire for potential.",
+     "num": "5",
+     "head": "Discipline yourself, build your team",
+     "desc": "Lead yourself; hire for potential."
+    },
+    {
+     "raw": "6 / Raise successors, set the climate\nBe a thermostat, not a thermometer.",
+     "num": "6",
+     "head": "Raise successors, set the climate",
+     "desc": "Be a thermostat, not a thermometer."
+    },
+    {
+     "raw": "7 / Choose carefully, nurture deeply\nTest character; mentor on purpose.",
+     "num": "7",
+     "head": "Choose carefully, nurture deeply",
+     "desc": "Test character; mentor on purpose."
+    },
+    {
+     "raw": "8 / Equip many, develop a few\nModel, mentor, monitor, motivate, multiply.",
+     "num": "8",
+     "head": "Equip many, develop a few",
+     "desc": "Model, mentor, monitor, motivate, multiply."
+    },
+    {
+     "raw": "9 / Build and coach a dream team\nShared goals, clear roles, real delegation.",
+     "num": "9",
+     "head": "Build and coach a dream team",
+     "desc": "Shared goals, clear roles, real delegation."
+    },
+    {
+     "raw": "10 / Add value and reproduce leaders\nSuccess means leaving leaders behind you.",
+     "num": "10",
+     "head": "Add value and reproduce leaders",
+     "desc": "Success means leaving leaders behind you."
+    }
+   ],
+   "times": [
+    3.53,
+    7.57,
+    11.27,
+    14.43,
+    17.61,
+    20.47,
+    23.31,
+    26.65,
+    29.63,
+    32.49
+   ],
+   "lead": "ونقفل بعشر دروس تاخدهم معاك."
+  },
+  {
+   "slide": 57,
+   "template": "opener",
+   "kicker": "THANK YOU",
+   "title": "Questions & Discussion",
+   "sub": "One question to take home: Who are you developing to take your place?",
+   "start": 1662.47,
+   "end": 1669.7,
+   "blocks": [],
+   "times": [],
+   "lead": "شكرًا لحسن استماعكم. ونسيبكم بسؤال تاخدوه معاكم: مين اللي انت بتطوّره عشان ياخد مكانك؟"
+  }
+ ]
+}
