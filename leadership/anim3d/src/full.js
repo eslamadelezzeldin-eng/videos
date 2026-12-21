@@ -138,7 +138,7 @@ shot((g) => {
     const m = new THREE.Mesh(new THREE.BoxGeometry(3, 4, 0.55), mats); g.add(m); return m;
   };
   const b1 = book("Developing|the Leader|Within You", "1993"), b2 = book("Developing|the Leaders|Around You", "1995");
-  const sweep = new THREE.PointLight(0xfff0c0, 35, 12); g.add(sweep);
+  const sweep = new THREE.PointLight(0xfff0c0, 9, 12); g.add(sweep);
   return {
     update(lt, dur) {
       const rise1 = eo(clamp(lt / 1.4)), rise2 = eo(clamp((lt - 0.5) / 1.4));
@@ -548,7 +548,7 @@ T3.compare = (g, s) => {
   const H = s.items.length;
   return { update(lt, dur) {
     const a = activeIndex(s.itemTimes, lt);
-    blade.scale.y = 0.01 + eo(clamp(lt / 1)) * (H * 1.08 + 0.3);
+    blade.scale.y = 0.01 + eo(clamp((lt - (s.itemTimes[0] - 0.5)) / 0.9)) * (H * 1.08 + 0.3); blade.visible = lt > s.itemTimes[0] - 0.5;
     rows.forEach((o, k) => { const y = ((H - 1) / 2 - k) * 1.08, ti = s.itemTimes[k];
       enter(o.L, new THREE.Vector3(-2.9, y, 0), lt, ti, new THREE.Vector3(-9, 0, -4), -0.6); enter(o.R, new THREE.Vector3(2.9, y, 0), lt, ti + 0.25, new THREE.Vector3(9, 0, -4), 0.6);
       setHalo(o.L, k === a ? 0.7 : 0); setHalo(o.R, k === a ? 1 : 0); });
