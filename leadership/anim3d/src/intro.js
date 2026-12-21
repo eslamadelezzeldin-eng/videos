@@ -26,12 +26,12 @@ scene.fog = new THREE.FogExp2(0x050a18, 0.028);
 const camera = new THREE.PerspectiveCamera(42, W / H, 0.1, 400);
 const composer = new EffectComposer(renderer);
 composer.addPass(new RenderPass(scene, camera));
-const bloom = new UnrealBloomPass(new THREE.Vector2(W, H), 0.9, 0.5, 0.9);
+const bloom = new UnrealBloomPass(new THREE.Vector2(W, H), 0.55, 0.4, 0.85);
 composer.addPass(bloom);
 composer.addPass(new OutputPass());
 
 scene.add(new THREE.AmbientLight(0x3a4a7a, 0.6));
-const key = new THREE.SpotLight(0xffe2a0, 220, 60, 0.5, 0.6, 1.4); key.position.set(4, 14, 8); scene.add(key, key.target);
+const key = new THREE.SpotLight(0xffe2a0, 150, 60, 0.5, 0.6, 1.4); key.position.set(4, 14, 8); scene.add(key, key.target);
 const rim = new THREE.PointLight(0x4a7dff, 60, 40); rim.position.set(-8, 4, -6); scene.add(rim);
 
 // ── helpers
@@ -54,7 +54,7 @@ function text3D(str, height, opts = {}, depth = 6) {
   for (let k = depth; k >= 0; k--) {
     const m = new THREE.MeshBasicMaterial({ map: k ? back.t : front.t, transparent: true, depthWrite: false, toneMapped: !opts.bright });
     // highlighted words are pushed above 1.0 so only they bloom; plain text stays crisp
-    if (!k) m.color.setScalar(opts.bright ? 1.9 : 0.86);
+    if (!k) m.color.setScalar(opts.bright ? 1.25 : 0.86);
     const mesh = new THREE.Mesh(geo, m); mesh.position.z = -k * 0.012 * height; grp.add(mesh);
   }
   grp.userData.width = height * front.aspect;
@@ -69,7 +69,7 @@ const dotTex = (() => { const c = document.createElement("canvas"); c.width = c.
 const dustN = 2500, dustPos = new Float32Array(dustN * 3), dustBase = [];
 for (let i = 0; i < dustN; i++) { const p = [(rnd() - 0.5) * 80, (rnd() - 0.5) * 40, (rnd() - 0.5) * 80]; dustBase.push(p); }
 const dustGeo = new THREE.BufferGeometry(); dustGeo.setAttribute("position", new THREE.BufferAttribute(dustPos, 3));
-const dust = new THREE.Points(dustGeo, new THREE.PointsMaterial({ size: 0.16, map: dotTex, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, color: GOLD }));
+const dust = new THREE.Points(dustGeo, new THREE.PointsMaterial({ size: 0.11, map: dotTex, transparent: true, opacity: 0.55, depthWrite: false, blending: THREE.AdditiveBlending, color: GOLD }));
 scene.add(dust);
 
 // ── reflective floor (shots with objects standing on it)
@@ -85,11 +85,11 @@ const shot = (build) => { const g = new THREE.Group(); scene.add(g); const s = b
 shot((g) => {
   const nodes = [];
   for (let i = 0; i < 150; i++) { const r = 2 + rnd() * 16, a = rnd() * Math.PI * 2, b = (rnd() - 0.5) * 1.6; nodes.push(new THREE.Vector3(Math.cos(a) * r, Math.sin(b) * r * 0.55, Math.sin(a) * r)); }
-  const spheres = new THREE.InstancedMesh(new THREE.SphereGeometry(0.12, 16, 12), new THREE.MeshBasicMaterial({ color: GOLD2 }), nodes.length);
+  const spheres = new THREE.InstancedMesh(new THREE.SphereGeometry(0.12, 16, 12), new THREE.MeshBasicMaterial({ color: 0xc9a227 }), nodes.length);
   g.add(spheres);
   const segs = []; nodes.forEach((a, i) => nodes.forEach((b, j) => { if (j > i && a.distanceTo(b) < 4.2) segs.push([i, j]); }));
   const lp = new Float32Array(segs.length * 6), lineGeo = new THREE.BufferGeometry(); lineGeo.setAttribute("position", new THREE.BufferAttribute(lp, 3));
-  const lines = new THREE.LineSegments(lineGeo, new THREE.LineBasicMaterial({ color: GOLD, transparent: true, opacity: 0.55, blending: THREE.AdditiveBlending, depthWrite: false }));
+  const lines = new THREE.LineSegments(lineGeo, new THREE.LineBasicMaterial({ color: GOLD, transparent: true, opacity: 0.32, blending: THREE.AdditiveBlending, depthWrite: false }));
   g.add(lines);
   const seedLine = new THREE.Mesh(new THREE.BoxGeometry(1, 0.04, 0.04), new THREE.MeshBasicMaterial({ color: 0xfff0c0 })); g.add(seedLine);
   const m4 = new THREE.Matrix4();
@@ -128,7 +128,7 @@ shot((g) => {
     const m = new THREE.Mesh(new THREE.BoxGeometry(3, 4, 0.55), mats); g.add(m); return m;
   };
   const b1 = book("Developing|the Leader|Within You", "1993"), b2 = book("Developing|the Leaders|Around You", "1995");
-  const sweep = new THREE.PointLight(0xfff0c0, 80, 12); g.add(sweep);
+  const sweep = new THREE.PointLight(0xfff0c0, 35, 12); g.add(sweep);
   return {
     update(lt, dur) {
       const rise1 = eo(clamp(lt / 1.4)), rise2 = eo(clamp((lt - 0.5) / 1.4));
@@ -149,7 +149,7 @@ shot((g) => {
   for (let i = 0; i < 10; i++) {
     const a = -0.95 + (i / 9) * 1.9, r = 9;
     const h = 3.2 + (i % 5) * 0.55;
-    const mat = new THREE.MeshStandardMaterial({ color: i < 5 ? 0xe8c350 : 0xffd86b, emissive: i < 5 ? 0x8a6a10 : 0xb08418, emissiveIntensity: 0.45, metalness: 0.7, roughness: 0.3 });
+    const mat = new THREE.MeshStandardMaterial({ color: i < 5 ? 0xe8c350 : 0xffd86b, emissive: i < 5 ? 0x8a6a10 : 0xb08418, emissiveIntensity: 0.22, metalness: 0.7, roughness: 0.3 });
     const p = new THREE.Mesh(new THREE.BoxGeometry(0.9, h, 0.9), mat); p.geometry.translate(0, h / 2, 0);
     p.position.set(Math.sin(a) * r, -3, -Math.cos(a) * r + 4); p.rotation.y = -a;
     const label = text3D(String(i + 1).padStart(2, "0"), 0.9, { color: "#ffffff", glow: 0 }, 3); label.position.set(0, h + 0.8, 0.5); p.add(label);
@@ -175,7 +175,7 @@ shot((g) => {
   const words = "Leadership is not only born. It can be learned.".split(" ");
   const rows = [words.slice(0, 5), words.slice(5)], objs = [];
   rows.forEach((row, r) => {
-    const items = row.map((w) => text3D(w, 1.25, w === "learned." ? { color: "#ffd86b", bright: true, glow: 18, edge: "#7a5a00" } : { color: "#ffffff" }));
+    const items = row.map((w) => text3D(w, 1.25, w === "learned." ? { color: "#ffd86b", bright: true, glow: 8, edge: "#7a5a00" } : { color: "#ffffff" }));
     const total = items.reduce((s, o) => s + o.userData.width * 0.86 + 0.25, 0) - 0.25;
     let x = -total / 2;
     items.forEach((o) => { const w = o.userData.width * 0.86; o.userData.home = new THREE.Vector3(x + w / 2, r ? -0.95 : 0.95, 0); x += w + 0.25; g.add(o); objs.push(o); });
@@ -183,14 +183,14 @@ shot((g) => {
   const burstN = 600, bp = new Float32Array(burstN * 3), bdir = [];
   for (let i = 0; i < burstN; i++) bdir.push(new THREE.Vector3(rnd() - 0.5, rnd() - 0.5, rnd() - 0.5).normalize().multiplyScalar(2 + rnd() * 7));
   const bg = new THREE.BufferGeometry(); bg.setAttribute("position", new THREE.BufferAttribute(bp, 3));
-  const burst = new THREE.Points(bg, new THREE.PointsMaterial({ size: 0.12, map: dotTex, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, color: GOLD2 })); g.add(burst);
+  const burst = new THREE.Points(bg, new THREE.PointsMaterial({ size: 0.1, map: dotTex, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, color: GOLD })); g.add(burst);
   return {
     update(lt, dur) {
       objs.forEach((o, k) => { const ti = 0.3 + k * 0.32 + (k === objs.length - 1 ? 0.4 : 0), q = clamp((lt - ti) / 0.9), e = eo(q);
         o.position.copy(o.userData.home).add(new THREE.Vector3(0, 0, -(1 - e) * 30)); o.rotation.set((1 - e) * 1.4, (1 - e) * -0.6, 0); setOpacity(o, clamp((lt - ti) / 0.4)); });
       const bt = lt - (0.3 + (objs.length - 1) * 0.32 + 0.4 + 0.6), last = objs[objs.length - 1].userData.home;
       for (let i = 0; i < burstN; i++) { const e = eo(clamp(bt / 2.2)); const p = bdir[i].clone().multiplyScalar(e).add(last); bp.set([p.x, p.y, p.z], i * 3); }
-      bg.attributes.position.needsUpdate = true; burst.material.opacity = bt > 0 ? 1 - clamp((bt - 0.8) / 1.8) : 0;
+      bg.attributes.position.needsUpdate = true; burst.material.opacity = bt > 0 ? 0.6 - clamp((bt - 0.8) / 1.8) : 0;
       camera.position.set(Math.sin(lt * 0.12) * 3.5, 0.6 + Math.sin(lt * 0.2) * 0.4, lerp(12, 10.5, eio(clamp(lt / dur)))); camera.lookAt(0, 0, 0);
       return { floor: false };
     },
@@ -200,7 +200,7 @@ shot((g) => {
 // ── 4: a blade of light splits the world: one sphere on the left, spheres dividing on the right
 shot((g) => {
   const blade = new THREE.Mesh(new THREE.BoxGeometry(0.06, 1, 0.06), new THREE.MeshBasicMaterial({ color: 0xfff0c0 })); g.add(blade);
-  const gold = () => new THREE.MeshStandardMaterial({ color: 0xe8c350, metalness: 0.95, roughness: 0.18, emissive: 0x7a5a00, emissiveIntensity: 0.5 });
+  const gold = () => new THREE.MeshStandardMaterial({ color: 0xe8c350, metalness: 0.95, roughness: 0.18, emissive: 0x7a5a00, emissiveIntensity: 0.2 });
   const one = new THREE.Mesh(new THREE.SphereGeometry(0.9, 48, 32), gold()); one.position.set(-4.2, 0, 0); g.add(one);
   const many = Array.from({ length: 8 }, () => { const m = new THREE.Mesh(new THREE.SphereGeometry(0.55, 40, 28), gold()); g.add(m); return m; });
   const l1 = text3D("PART 1", 0.5, { font: "Inter", color: "#e8c350", size: 80 }, 1), t1 = text3D("Lead Yourself", 1.05, { color: "#ffffff" });
@@ -233,29 +233,29 @@ shot((g) => {
   box(2.2, 0.2, 2.0, 0, 0, 0); [[-0.95, -0.85], [0.95, -0.85], [-0.95, 0.85], [0.95, 0.85]].forEach(([x, z]) => box(0.16, 1.9, 0.16, x, -1.05, z));
   box(2.2, 2.4, 0.18, 0, 1.3, -0.92);
   chair.position.set(3.2, -0.6, 0); chair.rotation.y = -0.5; g.add(chair);
-  const cone = new THREE.Mesh(new THREE.ConeGeometry(3.4, 11, 48, 1, true), new THREE.MeshBasicMaterial({ color: 0xffe7a0, transparent: true, opacity: 0.12, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide }));
+  const cone = new THREE.Mesh(new THREE.ConeGeometry(3.4, 11, 48, 1, true), new THREE.MeshBasicMaterial({ color: 0xffe7a0, transparent: true, opacity: 0.08, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide }));
   cone.position.set(3.2, 3.2, 0); g.add(cone);
   const tag = text3D("TITLE", 0.6, { font: "Inter", color: "#c9cfdd", size: 90 }, 1); tag.position.set(3.2, -2.5, 1.5); g.add(tag);
-  const num = text3D("01", 2.6, { color: "#e8c350", glow: 12, bright: true }); num.position.set(-5.2, 2.2, -1); g.add(num);
+  const num = text3D("01", 2.6, { color: "#e8c350", glow: 4, bright: true }); num.position.set(-5.2, 2.2, -1); g.add(num);
   const sub = text3D("LEADERSHIP = INFLUENCE", 0.62, { font: "Inter", color: "#ffffff", size: 90, weight: "800" }, 1); sub.position.set(-4.3, 0.55, -1); g.add(sub);
   // particles that leave the chair and settle into a network
   const N = 900, pp = new Float32Array(N * 3), from = [], to = [];
   for (let i = 0; i < N; i++) { from.push(new THREE.Vector3(3.2 + (rnd() - 0.5) * 2.2, -0.6 + (rnd() - 0.3) * 3, (rnd() - 0.5) * 2));
     const r = 2 + rnd() * 9, a = rnd() * Math.PI * 2; to.push(new THREE.Vector3(Math.cos(a) * r, (rnd() - 0.5) * 6, Math.sin(a) * r * 0.6 - 2)); }
   const pg = new THREE.BufferGeometry(); pg.setAttribute("position", new THREE.BufferAttribute(pp, 3));
-  const parts = new THREE.Points(pg, new THREE.PointsMaterial({ size: 0.14, map: dotTex, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, color: GOLD2 })); g.add(parts);
-  const infl = text3D("INFLUENCE", 1.9, { color: "#ffe7a0", glow: 16, bright: true, edge: "#8a6a10" }); infl.position.set(0, 0, 1.5); g.add(infl);
+  const parts = new THREE.Points(pg, new THREE.PointsMaterial({ size: 0.1, map: dotTex, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, color: GOLD })); g.add(parts);
+  const infl = text3D("INFLUENCE", 1.9, { color: "#ffe7a0", glow: 6, bright: true, edge: "#8a6a10" }); infl.position.set(0, 0, 1.5); g.add(infl);
   return {
     update(lt, dur) {
       const fade = clamp((lt - 4.2) / 1.2);
       setOpacity(num, clamp((lt - 0.2) / 0.6) * (1 - clamp((lt - 5.2) / 0.8))); setOpacity(sub, clamp((lt - 0.5) / 0.6) * (1 - clamp((lt - 5.2) / 0.8)));
-      cone.material.opacity = 0.12 * clamp((lt - 0.6) / 0.8) * (1 - fade);
+      cone.material.opacity = 0.08 * clamp((lt - 0.6) / 0.8) * (1 - fade);
       chair.traverse((m) => { if (m.material) { m.material.transparent = true; m.material.opacity = clamp((lt - 0.9) / 0.8) * (1 - fade); } });
       setOpacity(tag, clamp((lt - 1.6) / 0.6) * (1 - fade));
       const q = eio(clamp((lt - 4.3) / 2.6));
       for (let i = 0; i < N; i++) { const p = from[i].clone().lerp(to[i], q); bp(i, p); }
       function bp(i, p) { pp.set([p.x, p.y, p.z], i * 3); }
-      pg.attributes.position.needsUpdate = true; parts.material.opacity = clamp((lt - 4.2) / 0.4);
+      pg.attributes.position.needsUpdate = true; parts.material.opacity = 0.6 * clamp((lt - 4.2) / 0.4);
       const ip = clamp((lt - 5.6) / 1.0); setOpacity(infl, ip); infl.scale.setScalar(0.6 + 0.4 * eb(ip)); infl.position.z = 1.5 + (1 - eo(ip)) * -8;
       camera.position.set(lerp(0, -1.5, eio(clamp(lt / dur))), 0.8, lerp(13, 11, eio(clamp(lt / dur)))); camera.lookAt(0, 0.3, 0);
       return { floor: lt < 5 };
