@@ -10,7 +10,7 @@ ffmpeg -y -loglevel error -i "$VOICE" -i sfx.wav -filter_complex \
 -map "[a]" -ar 48000 -c:a aac -b:a 160k mix.m4a
 # re-rendered clips laid over the full render: patches.txt lines are "file first_frame last_frame"
 IN=(); F="[0:v]null[v0]"; L=v0; n=2
-if [ -f patches.txt ]; then while read -r f a b; do IN+=(-i "$f"); F+=";[$n:v]setpts=PTS-STARTPTS+$a/25/TB[p$n];[$L][p$n]overlay=eof_action=pass:enable='between(n,$a,$b)'[v$n]"; L=v$n; n=$((n+1)); done < patches.txt; fi
+if [ -f patches.txt ]; then while read -r f a b; do IN+=(-i "$f"); F+=";[$n:v]setpts=PTS-STARTPTS+$a/25/TB[p$n];[$L][p$n]overlay=eof_action=pass:enable='between(t,$a/25-0.01,$b/25+0.01)'[v$n]"; L=v$n; n=$((n+1)); done < patches.txt; fi
 ffmpeg -y -xerror -loglevel error -f concat -safe 0 -i segs.txt -i mix.m4a "${IN[@]}" -filter_complex "$F;[$L]scale=1280:720:flags=lanczos,format=yuv420p[out]" -map "[out]" -map 1:a -c:v libx264 -preset medium -crf 21 -c:a copy -movflags +faststart "$TMP"
 # publish only a complete file: the picture must run as long as the voice
 D=$(ffprobe -v error -select_streams v -show_entries stream=duration -of csv=p=0 "$TMP")
