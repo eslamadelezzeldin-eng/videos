@@ -140,7 +140,7 @@ shot((g) => {
       b1.rotation.set(0.12, -0.55 + lt * 0.09, 0.04); b2.rotation.set(0.12, 0.55 - lt * 0.09, -0.04);
       sweep.position.set(lerp(-8, 8, ((lt * 0.35) % 1)), 2, 3);
       camera.position.set(Math.sin(lt * 0.07) * 2, 1.2, lerp(11.5, 9.5, eio(clamp(lt / dur)))); camera.lookAt(0, 0.4, 0);
-      return { floor: true };
+      return { floor: false };
     },
   };
 });
@@ -228,6 +228,41 @@ shot((g) => {
     },
   };
 });
+
+// ── chapter gate: the camera flies through a turning ring of light onto the chapter number
+function chapterGate(g, num, title, big = false) {
+  const goldM = () => new THREE.MeshStandardMaterial({ color: 0xe8c350, metalness: 0.95, roughness: 0.2, emissive: 0x6a4e08, emissiveIntensity: 0.35 });
+  const R = big ? 4.2 : 3.2;
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(R, 0.14, 24, 160), goldM()); g.add(ring);
+  const ring2 = new THREE.Mesh(new THREE.TorusGeometry(R * 0.86, 0.05, 16, 160), goldM()); g.add(ring2);
+  const ticks = new THREE.Group();
+  for (let i = 0; i < 24; i++) { const t = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.5, 0.08), goldM()); const a = (i / 24) * Math.PI * 2; t.position.set(Math.cos(a) * R * 1.12, Math.sin(a) * R * 1.12, 0); t.rotation.z = a + Math.PI / 2; ticks.add(t); }
+  g.add(ticks);
+  // streaks rushing past the camera
+  const N = 700, sp = new Float32Array(N * 3), base = [];
+  for (let i = 0; i < N; i++) { const a = rnd() * Math.PI * 2, r = 1.5 + rnd() * 9; base.push([Math.cos(a) * r, Math.sin(a) * r, -rnd() * 60 + 20]); }
+  const sg = new THREE.BufferGeometry(); sg.setAttribute("position", new THREE.BufferAttribute(sp, 3));
+  const streaks = new THREE.Points(sg, new THREE.PointsMaterial({ size: 0.09, map: dotTex, transparent: true, opacity: 0.7, depthWrite: false, blending: THREE.AdditiveBlending, color: GOLD })); g.add(streaks);
+  const n = text3D(num, big ? 3.2 : 2.8, { color: "#e8c350", bright: true, glow: 4, edge: "#6b5410" }, 10); n.position.set(0, 0.5, -14); g.add(n);
+  const tl = text3D(title, 0.62, { font: "Inter", color: "#ffffff", size: 90, weight: "800" }, 1); tl.position.set(0, -1.15, -14); g.add(tl);
+  const sweep = new THREE.PointLight(0xfff0c0, 40, 8); g.add(sweep);
+  return {
+    update(lt, dur) {
+      // fly-through: fast in, gentle landing in front of the number
+      const fly = eio(clamp(lt / 1.7));
+      camera.position.set(Math.sin(lt * 0.6) * 0.4, 0.2, lerp(16, -5.5, fly)); camera.lookAt(0, 0, -14);
+      ring.rotation.z = lt * 0.9; ring2.rotation.z = -lt * 1.4; ticks.rotation.z = lt * 0.35;
+      const rs = eb(clamp(lt / 0.6)); ring.scale.setScalar(rs); ring2.scale.setScalar(rs); ticks.scale.setScalar(rs);
+      for (let i = 0; i < N; i++) { const b = base[i]; let z = b[2] + lt * 26; z = ((z + 40) % 60) - 40; sp.set([b[0], b[1], z], i * 3); }
+      sg.attributes.position.needsUpdate = true; streaks.material.opacity = 0.7 * (1 - clamp((lt - 1.6) / 0.6));
+      const np = clamp((lt - 1.2) / 0.7); setOpacity(n, np); n.rotation.y = (1 - eo(np)) * -1.2; n.scale.setScalar(0.7 + 0.3 * eb(np));
+      setOpacity(tl, clamp((lt - 1.9) / 0.5)); tl.position.y = -1.15 - (1 - eo(clamp((lt - 1.9) / 0.5))) * 0.5;
+      sweep.position.set(lerp(-6, 6, clamp((lt - 1.6) / 1.2)), 1.5, -11);
+      return { floor: false };
+    },
+  };
+}
+shot((g) => chapterGate(g, "01", "LEADERSHIP = INFLUENCE"));
 
 // ── 5: an empty chair under a spotlight dissolves into the network of influence
 shot((g) => {
