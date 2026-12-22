@@ -49133,66 +49133,6 @@ void main() {
       if (dusk) ghost(add(s, new three_module_exports.CircleGeometry(3.2, 48), new three_module_exports.MeshBasicMaterial({ color: 16767392, fog: false }), V(4, 6, -30)));
       return { ...q, plate: 1, bed: "wind" };
     },
-    // celebration night: starry gradient sky, glowing moon, pyramids, sky lanterns and fireworks
-    party() {
-      const q = base(0.42, 0.85, 2.1, 16768180, V(-5, 9, 14)), s = q.s, glow = (c) => tex(256, 256, (x) => {
-        const g = x.createRadialGradient(128, 128, 0, 128, 128, 128);
-        g.addColorStop(0, c);
-        g.addColorStop(0.35, c.replace(",1)", ",.35)"));
-        g.addColorStop(1, c.replace(",1)", ",0)"));
-        x.fillStyle = g;
-        x.fillRect(0, 0, 256, 256);
-      }), gm = (c, o = 1) => new three_module_exports.MeshBasicMaterial({ map: glow(c), transparent: true, opacity: o, depthWrite: false, blending: three_module_exports.AdditiveBlending, fog: false }), M2 = (c) => new three_module_exports.MeshBasicMaterial({ color: c, fog: false });
-      s.background = sky([[0, "#0b1150"], [0.3, "#2a1f7d"], [0.45, "#6a2f9c"], [0.56, "#c84f92"], [0.62, "#ff9470"], [1, "#ff9470"]]);
-      floor(s, hex(3811950));
-      add(s, pl(160, 5), mat(2772160, { roughness: 0.15, metalness: 0.3 }), V(0, 0.02, -8), flat);
-      ghost(add(s, pl(13, 13), gm("rgba(255,210,140,1)", 0.38), V(-7, 4.4, -24.2)));
-      ghost(add(s, new three_module_exports.CircleGeometry(2.3, 64), M2(16773320), V(-7, 4.4, -24)));
-      for (const [x, y, r] of [[-7.7, 5, 0.42], [-6.3, 3.7, 0.55], [-6.2, 5.3, 0.25]]) ghost(add(s, new three_module_exports.CircleGeometry(r, 32), M2(15784356), V(x, y, -23.9)));
-      for (const [x, z, r] of [[-11, -17, 3.6], [-3.5, -20, 4.6], [5, -18, 3.8], [12, -20, 4.8]]) add(s, new three_module_exports.ConeGeometry(r * 1.2, r * 1.35, 4), mat(11561506, { flatShading: true, roughness: 0.9 }), V(x, r * 0.62, z), V(0, Math.PI / 4, 0));
-      const st = Array.from({ length: 90 }, () => {
-        const o = ghost(add(s, sp(0.035 + rnd() * 0.05), M2(16777215), V((rnd() - 0.5) * 44, 3.6 + rnd() * 9, -25)));
-        return [o, rnd() * 6];
-      });
-      const lg = gm("rgba(255,150,50,1)", 0.5), ln = Array.from({ length: 13 }, (_, i) => {
-        const g = new three_module_exports.Group(), z = -3 - i % 4 * 2.6;
-        add(g, cy(0.3, 0.22, 0.52, 20), M2(16751150)).castShadow = false;
-        add(g, cy(0.23, 0.23, 0.07, 20), M2(13129018), V(0, -0.29)).castShadow = false;
-        ghost(add(g, pl(2, 2), lg));
-        s.add(g);
-        return [g, (i - 6) * 1.55 + (rnd() - 0.5), rnd() * 6, z, 0.25 + rnd() * 0.2];
-      });
-      const N = 54, fw = [[-3.6, 5.4, 16758815], [4.4, 5.6, 16723804], [9.4, 5.2, 1627840], [-11, 5.8, 10114559], [1, 6.6, 3120127], [6.8, 6.4, 16747028], [-7.6, 6.6, 3530864], [12, 6.2, 16729520]].map(([x, y, c], i) => {
-        const m = new three_module_exports.InstancedMesh(sp(1), M2(new three_module_exports.Color(c).multiplyScalar(1.25)), N * 4);
-        m.frustumCulled = false;
-        ghost(m);
-        s.add(m);
-        const dir = Array.from({ length: N }, () => {
-          const a = rnd() * 6.283, z = rnd() * 2 - 1, r = Math.sqrt(1 - z * z);
-          return V(Math.cos(a) * r, Math.sin(a) * r, z * 0.4).multiplyScalar(0.8 + rnd() * 0.25);
-        });
-        const f = ghost(add(s, pl(7, 7), gm("rgba(255,225,190,1)", 0.6), V(x, y, -15.2)));
-        return { m, x, y, dir, f, o: i * 0.27 };
-      }), X = new three_module_exports.Object3D();
-      return { ...q, up(T) {
-        st.forEach(([o, p]) => o.scale.setScalar(0.7 + 0.5 * Math.sin(T * 3 + p)));
-        ln.forEach(([g, x, p, z, v]) => g.position.set(x + Math.sin(T * 0.6 + p) * 0.25, 1.4 + (p * 1.1 + T * v) % 5.6, z));
-        fw.forEach(({ m, x, y, dir, f, o }) => {
-          const u = ((T + 0.35 - o) % 2.1 + 2.1) % 2.1 / 1.75, R2 = 2.3 * (1 - (1 - cl(u)) ** 3);
-          f.material.opacity = Math.max(0, 1 - u * 5) * 0.4;
-          dir.forEach((d, i) => {
-            for (let k = 0; k < 4; k++) {
-              const e = R2 * (1 - k * 0.085);
-              X.position.set(x + d.x * e, y + d.y * e - cl(u) ** 2 * 0.9 * (1 - k * 0.06), -15 + d.z * e);
-              X.scale.setScalar(u >= 1 ? 0 : (0.1 - k * 0.018) * Math.min(1, (1 - u) * 2.2));
-              X.updateMatrix();
-              m.setMatrixAt(i * 4 + k, X.matrix);
-            }
-          });
-          m.instanceMatrix.needsUpdate = true;
-        });
-      }, bed: "wind" };
-    },
     hill({ dusk = 0 } = {}) {
       const q = base(0.4, 0.8, 2.2, dusk ? 16758384 : 16773328, V(6, 9, 6)), s = q.s;
       s.background = sky(dusk ? [[0, "#2b2f78"], [0.4, "#8a5aa6"], [0.68, "#f0855c"], [1, "#ffd58a"]] : [[0, "#3f86e0"], [0.6, "#a8d4fa"], [1, "#e8f4ff"]]);
@@ -50236,12 +50176,13 @@ void main() {
   }
   var PK = { fing: 1621, open: 1621.5, wink: 1624.35, shut: 1625.5 };
   SC.peek = () => {
-    const E = ENV.party(), s0 = E.s, DZ = 7.2, s = new three_module_exports.Group(), p = new Person(s, { ...HERO, s: 1.2 }), YC = 2.04, Z = 0.5, HX = 0.8, blk = new three_module_exports.MeshBasicMaterial({ color: 0, side: three_module_exports.DoubleSide }), rim = new three_module_exports.MeshBasicMaterial({ color: 1713992, side: three_module_exports.DoubleSide }), skin = p.a[0][4].material;
+    const E = base(0.42, 0.9, 2.1, 16773850, V(-5, 10, 16)), s0 = E.s, DZ = 7.2, s = new three_module_exports.Group(), p = new Person(s, { ...HERO, s: 1.2 }), YC = 2.04, Z = 0.5, HX = 0.8, blk = new three_module_exports.MeshBasicMaterial({ color: 0, side: three_module_exports.DoubleSide }), rim = new three_module_exports.MeshBasicMaterial({ color: 1713992, side: three_module_exports.DoubleSide }), skin = p.a[0][4].material;
     p.h.children.forEach((o) => {
       const q = o.geometry.parameters;
       if (o === p.h.children[0]) o.geometry = new three_module_exports.SphereGeometry(1, 128, 96);
       else if (q.radius === 0.25) o.geometry = new three_module_exports.SphereGeometry(0.251, 128, 96, 0, Math.PI * 2, 0, Math.PI * 0.46);
     });
+    s0.background = new three_module_exports.Color(window.PKC || 2072211);
     s.position.z = DZ;
     s0.add(s);
     const side = [1, -1].map((d) => {
@@ -50258,7 +50199,6 @@ void main() {
     star.traverse((o) => o.castShadow = false);
     s.add(star);
     return { s: s0, dof: 25e-5, up(T) {
-      E.up && E.up(T);
       const { fing, open, wink, shut } = PK, sh = sm(T, shut, shut + 0.3), o = Math.max(0, 0.04 * sm(T, fing, fing + 0.18) + 0.06 * sm(T, open - 0.12, open) + 0.4 * back(T, open, 0.5)) * (1 - sh), gap = (x) => o * (0.45 + 0.55 * Math.exp(-((x / 1.05) ** 2))), on = o > 4e-3;
       const inn = sm(T, fing, fing + 0.2) * (1 - sm(T, shut + 0.28, shut + 0.42));
       side.forEach(({ d, a, b, f }) => {
@@ -50289,10 +50229,10 @@ void main() {
       p.eyes[1].scale.y = bl2 ? 6e-3 : 0.034 * (1 - 0.8 * wk);
       arc.visible = wk >= 0.5;
       p.brows[1].position.y = 0.095 - 0.022 * wk;
-      p.brows[0].position.y = 0.095 + 0.03 * wk;
+      p.brows[0].position.y = 0.095 + 0.01 * wk;
       const st = cl((T - wink - 0.1) / 0.75);
       star.visible = st > 0 && st < 1;
-      star.position.set(0.27 + st * 0.12, YC + 0.1 + st * 0.12, 1.2);
+      star.position.set(0.35 + st * 0.08, YC + 0.1 + st * 0.12, 1.2);
       star.scale.setScalar(1e-3 + 0.12 * Math.sin(Math.min(1, st * 1.15) * Math.PI));
       star.rotation.z = st * 2.4;
       camera(cam, T, [[1619, 0, 2.05, DZ + 2.75, 0, 2.04, DZ], [open + 0.2, 0, 2.05, DZ + 2.75, 0, 2.04, DZ], [open + 1, 0, 2.05, DZ + 2.6, 0, 2.04, DZ], [shut, 0, 2.05, DZ + 2.5, 0, 2.04, DZ]], 0.1);
