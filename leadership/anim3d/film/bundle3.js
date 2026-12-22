@@ -50355,7 +50355,7 @@ void main() {
       const c = new three_module_exports.Group(), last = n % 2 && i === n - 1;
       add(c, rb(CW, CH, 0.07, 0.034), paper);
       add(c, rb(0.42, CH, 0.085, 0.036), tint2[i % 5], V(-CW / 2 + 0.21));
-      const ic = ico("FaUserTie", white);
+      const ic = ico("FaUser", white);
       ic.scale.setScalar(CH * 0.56);
       ic.position.set(-CW / 2 + 0.21, 0, 0.05);
       c.add(ic);
