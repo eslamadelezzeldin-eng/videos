@@ -19,8 +19,9 @@ P=[("INFLUENCE",[("القيادة هي","Leadership is |influence,| not a title"
 ("DREAM TEAM & LEGACY",[("فريق","|Team| before self"),("والقائد فيه","A coach who |delegates|"),("اسأل","Ask: what can I |give?|"),("وخلّي","Leave |leaders| behind you")])]
 IC="FaUserFriends FaLayerGroup FaFeatherAlt|FaChartLine FaClipboardCheck FaHandsHelping|FaBalanceScale FaHandshake FaGift|FaBinoculars FaSearch FaSmile|FaHeart FaUserPlus FaMountain|FaWalking FaCheckCircle FaUserCheck|FaUserTie FaThermometerHalf FaTrophy|FaClock FaGem FaSeedling|FaTools FaRoute FaUsers|FaUsers FaKey FaGift FaSitemap".split('|')
 WT={0:(1,['بالمنصب','العلاقات','النتايج','تطوير الناس','الاحترام']),8:(1,['أعمل قدامك','نعمل مع','تعمل وأنا','تعمل لوحدك','تدرّب غيرك'])}   # lists revealed word by word as they are spoken
-out=[]; LEAD,TAIL=.9,1.6
+out=[]; TAIL=1.6; LATE={1,2,5,8}   # chapters whose last word runs past the picture cut: the summary voice waits a little longer
 for i,(ti,rows) in enumerate(P):
+    LEAD=1.42 if i in LATE else .9
     a,b,s=lo[i],hi[i],txt[i]; t=[]
     for k,l in rows:
         j=s.index(k); x=a+(b-a)*j/len(s); n=min(small+[a],key=lambda q:abs(q-x)); x=n if abs(n-x)<1.1 and (not t or n-a+LEAD>t[-1]+.8) else x; t.append(round(x-a+LEAD,2))

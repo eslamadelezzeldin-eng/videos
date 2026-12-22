@@ -49917,9 +49917,9 @@ void main() {
         "|Delegate| the rest"
       ],
       t: [
-        5.55,
-        10.74,
-        14.96
+        6.07,
+        11.26,
+        15.48
       ],
       icons: [
         "FaChartLine",
@@ -49928,8 +49928,8 @@ void main() {
       ],
       a: 20.124,
       b: 35.269,
-      lead: 0.9,
-      dur: 17.48
+      lead: 1.42,
+      dur: 18
     },
     {
       words: null,
@@ -49940,9 +49940,9 @@ void main() {
         "Show the |benefit,| share the |ownership|"
       ],
       t: [
-        2.94,
-        8.74,
-        12.93
+        3.46,
+        9.26,
+        13.45
       ],
       icons: [
         "FaBalanceScale",
@@ -49951,8 +49951,8 @@ void main() {
       ],
       a: 36.573,
       b: 52.438,
-      lead: 0.9,
-      dur: 18.2
+      lead: 1.42,
+      dur: 18.72
     },
     {
       words: null,
@@ -50009,9 +50009,9 @@ void main() {
         "Choose your team |with care|"
       ],
       t: [
-        6.34,
-        8.53,
-        14.01
+        6.86,
+        9.05,
+        14.53
       ],
       icons: [
         "FaWalking",
@@ -50020,8 +50020,8 @@ void main() {
       ],
       a: 87.865,
       b: 106.377,
-      lead: 0.9,
-      dur: 20.84
+      lead: 1.42,
+      dur: 21.36
     },
     {
       words: null,
@@ -50073,11 +50073,11 @@ void main() {
       words: [
         1,
         [
-          8.55,
-          9.71,
-          10.97,
-          12.62,
-          14.46
+          9.07,
+          10.23,
+          11.49,
+          13.14,
+          14.98
         ]
       ],
       title: "EQUIP & DEVELOP",
@@ -50087,9 +50087,9 @@ void main() {
         "Nurture all, equip many, |develop a few|"
       ],
       t: [
-        2.94,
-        8.2,
-        15.58
+        3.46,
+        8.72,
+        16.1
       ],
       icons: [
         "FaTools",
@@ -50098,8 +50098,8 @@ void main() {
       ],
       a: 144.268,
       b: 163.518,
-      lead: 0.9,
-      dur: 21.56
+      lead: 1.42,
+      dur: 22.08
     },
     {
       words: null,
