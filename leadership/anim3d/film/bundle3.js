@@ -50334,8 +50334,8 @@ void main() {
     };
   };
   var cards3D = (s) => {
-    const g = new three_module_exports.Group(), n = CR.length, RH = Math.min(0.42, 2.86 / n), CW = 3.8, CH = RH * 0.86, X0 = 2.78, NW = 0.42, wide = (q) => [...q].reduce((a, c) => a + caladea_bold_default.glyphs[c].ha / caladea_bold_default.resolution + 0.012, 0), sz = Math.min(CH * 0.76, (CW - NW - 0.42) / Math.max(...CR.map(wide)));
-    const m = (c, o) => mat(c, { roughness: 0.95, metalness: 0, ...o }), paper = m(15722198), navy = m(1321052), gold = m(14260764), amber = m(9061640), cream = m(15985369), top = (0.46 + n * RH) / 2 + 1.66, STY = window.CSTY || 2;
+    const g = new three_module_exports.Group(), n = CR.length, STY = window.CSTY || 7, RH = Math.min(0.42, (STY === 7 ? 2.7 : 2.86) / n), CW = 3.8, CH = RH * 0.86, X0 = 2.78, NW = 0.42, wide = (q) => [...q].reduce((a, c) => a + caladea_bold_default.glyphs[c].ha / caladea_bold_default.resolution + 0.012, 0), sz = Math.min(CH * 0.76, (CW - NW - 0.42) / Math.max(...CR.map(wide)));
+    const m = (c, o) => mat(c, { roughness: 0.95, metalness: 0, ...o }), paper = m(15722198), navy = m(1321052), gold = m(14260764), amber = m(9061640), cream = m(15985369), top = (0.46 + n * RH) / 2 + 1.66;
     const plate = (w, h, r, d) => {
       const q = new three_module_exports.Shape(), x = w / 2 - 0.012, y = h / 2 - 0.012;
       r = Math.min(r, y);
@@ -50368,8 +50368,9 @@ void main() {
       });
       t.position.set(x(r.w), -k * 0.02, z);
       c.add(t);
+      (c.userData.w ??= []).push(...r.L.map((q) => ({ o: q.o, k })));
     };
-    const wood = [10115622, 8800540, 11036206].map((q) => m(q)), brown = m(3808522), tint2 = [14239535, 14706218, 14256666, 12076412, 9063616, 5918920, 3105484, 2390200, 1920922];
+    const rb = (w, h, d, r) => new RoundedBoxGeometry(w, h, d, 4, r), lite = mat(12090182), oak = m(7224602), honey = m(15910758), wood = [10115622, 8800540, 11036206].map((q) => m(q)), brown = m(3808522), tint2 = [14239535, 14706218, 14256666, 12076412, 9063616, 5918920, 3105484, 2390200, 1920922];
     const cs = CR.map((q, i) => {
       const c = new three_module_exports.Group(), num3 = String(i + 1), mid = (w) => -CW / 2 + 0.2 - w / 2, nx = () => -CW / 2 + 0.56;
       if (STY === 1) {
@@ -50397,6 +50398,16 @@ void main() {
         line(c, q, sz * 1.02, nx, navy, 0.05);
         if (i) add(c, new three_module_exports.BoxGeometry(CW - 0.3, 8e-3, 0.01), gold, V(0, RH / 2, 0.03));
       }
+      if (STY === 7) {
+        line(c, num3, sz * 1.1, mid, gold, 0.09);
+        line(c, q, sz * 1.02, nx, cream, 0.09);
+      }
+      if (STY === 8) {
+        add(c, rb(CH * 1.02, CH * 1.02, 0.3, 0.035), i % 2 ? oak : WOOD, V(-CW / 2 + 0.2, 0, -0.05));
+        add(c, rb(CW - 0.46, CH * 1.02, 0.3, 0.035), i % 2 ? WOOD : oak, V(0.23, 0, -0.05));
+        line(c, num3, sz, mid, honey, 0.105);
+        line(c, q, sz, () => -CW / 2 + 0.6, cream, 0.105);
+      }
       if (STY === 5) {
         const k = Math.min(0.42, 3.75 / wide(q));
         line(c, num3, 1.15, (w) => -w / 2, gold);
@@ -50415,7 +50426,7 @@ void main() {
         c.add(w);
       }
       g.add(c);
-      return { c, t: CT + 0.9 + i * CS, x: STY === 5 ? 2.72 : X0, y: STY === 5 ? 1.5 : top - 0.46 - (i + 0.5) * RH };
+      return { c, t: CT + 0.9 + i * CS, x: STY === 5 ? 2.72 : X0, y: STY === 5 ? 1.5 : top - (STY === 7 ? 0.5 : 0.46) - (i + 0.5) * RH };
     });
     s.add(g);
     if (STY === 4) {
@@ -50425,6 +50436,34 @@ void main() {
       q.position.set(X0, top - 0.46 - n * RH / 2, -0.24);
       s.add(q);
     }
+    const deco = [];
+    if (STY === 7) {
+      const H3 = n * RH + 0.14, q = new three_module_exports.Group();
+      add(q, rb(CW + 0.34, H3 + 0.2, 0.16, 0.04), WOOD);
+      add(q, new three_module_exports.PlaneGeometry(CW + 0.12, H3), m(1915727), V(0, 0, 0.083));
+      add(q, rb(CW + 0.1, 0.05, 0.2, 0.02), lite, V(0, -H3 / 2 - 0.06, 0.12));
+      for (const [x, w, mt] of [[-0.9, 0.2, cream], [-0.62, 0.14, gold], [1.1, 0.34, m(14241839)]]) add(q, w > 0.3 ? rb(w, 0.09, 0.1, 0.02) : new three_module_exports.CylinderGeometry(0.022, 0.022, w, 16), mt, V(x, -H3 / 2 + (w > 0.3 ? 0.01 : -0.012), 0.17), w > 0.3 ? void 0 : V(0, 0, Math.PI / 2));
+      q.position.set(X0, top - 0.5 - n * RH / 2, -0.24);
+      s.add(q);
+      deco.push((a, u) => {
+        q.visible = a > 1e-3 && u > 1e-3;
+        q.position.x = X0 + (1 - a) * 4.5 + (1 - u) * 5;
+        q.rotation.y = (1 - a) * 0.5;
+      });
+      const h = new three_module_exports.Group(), bk2 = [12076335, 2062960, 11050892, 3104688, 11566110].map((x) => m(x));
+      add(h, new three_module_exports.BoxGeometry(1.9, 3.7, 0.06), m(5911062), V(0, 0, -0.25));
+      for (const x of [-0.95, 0.95]) add(h, rb(0.1, 3.75, 0.5, 0.02), WOOD, V(x, 0, 0));
+      for (let r = 0; r < 5; r++) {
+        add(h, rb(1.9, 0.08, 0.5, 0.02), WOOD, V(0, -1.85 + r * 0.92, 0));
+        if (r < 4) for (let k = 0; k < 9; k++) add(h, new three_module_exports.BoxGeometry(0.17, 0.62 + (k * 3 + r) % 4 * 0.05, 0.36), bk2[(k + r * 2) % 5], V(-0.8 + k * 0.2, -1.5 + r * 0.92 + (k * 3 + r) % 4 * 0.025, 0.02));
+      }
+      h.position.set(-0.2, 1.78, -0.75);
+      s.add(h);
+      deco.push((a, u) => {
+        h.visible = a > 1e-3 && u > 1e-3;
+        h.position.x = -0.2 - (1 - a) * 3 - (1 - u) * 3;
+      });
+    }
     if (STY === 5) for (let i = 0; i < n; i++) add(s, new three_module_exports.SphereGeometry(0.06, 24, 16), i <= 4 ? gold : paper, V(2.72 + (i - (n - 1) / 2) * 0.24, 0.55, 0));
     if (STY === 6) for (const x of [X0 - CW * 0.38, X0 + CW * 0.38]) add(s, new three_module_exports.CylinderGeometry(0.05, 0.05, 6, 24), wood[1], V(x, 0, -0.27));
     const wall = new three_module_exports.Mesh(new three_module_exports.PlaneGeometry(16, 10), new three_module_exports.ShadowMaterial({ color: 409919, opacity: 0.3 }));
@@ -50432,6 +50471,7 @@ void main() {
     wall.position.set(1.9, 1.6, -0.32);
     s.add(wall);
     return (T, zo) => {
+      deco.forEach((d) => d(back(T, CT + 0.3, 0.75), 1 - sm(T, CE - 0.25, CE + 0.2)));
       wall.visible = zo > 0.02;
       wall.material.opacity = 0.3 * zo;
       tl.L.forEach((q, i) => {
@@ -50445,6 +50485,18 @@ void main() {
         const a = back(T, t, 0.5), b = sm(T, t + 1.02, t + 1.42), u = 1 - sm(T, CE - 0.4 + i * 0.03, CE - 0.1 + i * 0.03), hop = Math.exp(-(((T - (CE - 1) - i * 0.06) / 0.11) ** 2)), arc = Math.sin(b * Math.PI);
         c.visible = T >= t && u > 1e-3 && (STY !== 5 || i === n - 1 || T < t + CS);
         if (!c.visible) return;
+        if (STY === 7) {
+          c.position.set(x, y, -0.2 + hop * 0.08);
+          c.rotation.set(0, 0, 0);
+          c.scale.setScalar(1);
+          c.userData.w.forEach(({ o, k }, j) => {
+            const z = cl((T - t - j * 0.032) / 0.22), r = j * 0.012 + i * 0.02, e = 1 - sm(T, CE - 0.75 + r, CE - 0.6 + r), v = back(T, t + j * 0.032, 0.3) * (1 + 0.7 * (1 - z)) * e;
+            o.visible = z > 0 && e > 0.01;
+            o.scale.set(k * v, k * v, k * 0.3 * v);
+            o.position.z = (1 - z) * 0.25;
+          });
+          return;
+        }
         c.position.set(lerp2(lerp2(1.6, 2.63, a), x, b), lerp2(lerp2(0.6, 1.7 + (y - 1.7) * 0.8, a), y, b) + arc * 0.08, lerp2(lerp2(0.2, 0.9, cl(a)), -0.2, b) + hop * 0.2);
         c.rotation.set(0.05 * (1 - b), (1 - a) * -1.2 + 0.06 * (1 - b) * Math.sin((T - t) * 3) - arc * 0.2 + hop * 0.12 + (1 - u) * 1.6, 0);
         c.scale.setScalar(Math.max(1e-3, cl(a * 1.5) * u));

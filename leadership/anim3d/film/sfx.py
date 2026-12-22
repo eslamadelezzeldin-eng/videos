@@ -48,7 +48,7 @@ whoosh(1621.65,.16,.55,300,3200); tone(1621.5,170,.07,.5,4,slide=700); tone(1621
 tone(1622.3,620,.03,.18,10,slide=500); tone(1622.9,760,.03,.18,10,slide=-500)
 CE=END-4; WK=CE+1.15; SH=CE+2.3   # credits: pull back, one card per bar, return, wink, shut
 whoosh(1623.8,.12,.9,200,1800)
-for k in range(round((CE-1623.3-2.5)/1.5)): t=1624.2+k*1.5; whoosh(t+.05,.05,.35)
+for k in range(round((CE-1623.3-2.5)/1.5)): t=1624.2+k*1.5; [put(norm(bp(rng.standard_normal(int(.05*SR)),1500,4200))*np.exp(-T(.05)*70),t+j*.085,.014) for j in range(7)]   # soft chalk taps
 whoosh(CE+.45,.12,.8,200,1800)
 bell(WK+.07,.075,(1318.5,1975.5,2637)); tone(WK+.05,1500,.03,.15,18,slide=3000)
 whoosh(SH+.15,.16,.45,300,2600); tone(SH,600,.05,.3,6,slide=-1300); thud(SH+.32,.32,90)
