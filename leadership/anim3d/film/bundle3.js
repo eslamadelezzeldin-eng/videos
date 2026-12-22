@@ -50334,39 +50334,29 @@ void main() {
     };
   };
   var cards3D = (s) => {
-    const g = new three_module_exports.Group(), n = CR.length, rows = Math.ceil(n / 2), RH = Math.min(0.66, 2.72 / rows), CW = 2.02, CH = RH * 0.87, X0 = 1.79, DX = 2.12, wide = (q) => [...q].reduce((a, c) => a + caladea_bold_default.glyphs[c].ha / caladea_bold_default.resolution + 0.012, 0);
-    const split = (q) => {
-      const w = q.split(" ");
-      let b = null;
-      for (let i = 1; i < w.length; i++) {
-        const l = [w.slice(0, i).join(" "), w.slice(i).join(" ")], m2 = Math.max(...l.map(wide));
-        if (!b || m2 <= b.m) b = { l, m: m2 };
-      }
-      return b || { l: [q], m: wide(q) };
-    }, sp2 = CR.map(split), sz = Math.min(CH * 0.37, (CW - 0.26) / Math.max(...sp2.map((q) => q.m)));
-    CR.forEach((q, i) => {
-      if (wide(q) * sz <= CW - 0.26) sp2[i] = { l: [q] };
-    });
-    const m = (c) => mat(c, { roughness: 0.95, metalness: 0 }), paper = m(15327439), navy = m(1321052), gold = m(14260764), amber = m(9061640), rb = (w, h, d, r) => new RoundedBoxGeometry(w, h, d, 4, r), top = (0.6 + rows * RH) / 2 + 1.66;
-    const ttl = new three_module_exports.Group(), tl = letters(ttl, CREDITS_TITLE, 0.42, gold, amber);
-    ttl.position.set(X0 + DX / 2 - tl.w / 2, top - 0.24, -0.1);
+    const g = new three_module_exports.Group(), n = CR.length, RH = Math.min(0.42, 2.86 / n), CW = 3.8, CH = RH * 0.86, X0 = 2.78, NW = 0.42, wide = (q) => [...q].reduce((a, c) => a + caladea_bold_default.glyphs[c].ha / caladea_bold_default.resolution + 0.012, 0), sz = Math.min(CH * 0.8, (CW - NW - 0.36) / Math.max(...CR.map(wide)));
+    const m = (c) => mat(c, { roughness: 0.95, metalness: 0 }), paper = m(15327439), navy = m(1321052), gold = m(14260764), amber = m(9061640), rb = (w, h, d, r) => new RoundedBoxGeometry(w, h, d, 4, r), top = (0.46 + n * RH) / 2 + 1.66;
+    const ttl = new three_module_exports.Group(), tl = letters(ttl, CREDITS_TITLE, 0.36, gold, amber);
+    ttl.position.set(X0 - tl.w / 2, top - 0.17, -0.1);
     s.add(ttl);
-    const cs = sp2.map((q, i) => {
-      const c = new three_module_exports.Group(), last = n % 2 && i === n - 1;
-      add(c, rb(CW, CH, 0.07, 0.034), paper);
-      add(c, rb(0.05, CH, 0.078, 0.022), gold, V(-CW / 2 + 0.025));
-      q.l.forEach((str, k) => {
-        const t = new three_module_exports.Group(), r = letters(t, str, sz, navy, navy);
-        r.L.forEach((z) => {
-          z.o.position.x = z.x;
-          z.o.scale.set(sz, sz, sz * 0.3);
-          z.o.castShadow = false;
-        });
-        t.position.set(0.02 - r.w / 2, q.l.length > 1 ? (k ? -1 : 1) * sz * 0.6 : 0, 0.035);
-        c.add(t);
+    const line = (c, str, k, x, a, b) => {
+      const t = new three_module_exports.Group(), r = letters(t, str, k, a, b);
+      r.L.forEach((z) => {
+        z.o.position.x = z.x;
+        z.o.scale.set(k, k, k * 0.3);
+        z.o.castShadow = false;
       });
+      t.position.set(x(r.w), -k * 0.02, 0.042);
+      c.add(t);
+    };
+    const cs = CR.map((q, i) => {
+      const c = new three_module_exports.Group();
+      add(c, rb(CW, CH, 0.07, 0.03), paper);
+      add(c, rb(NW, CH, 0.082, 0.03), navy, V(-CW / 2 + NW / 2));
+      line(c, String(i + 1), sz * 1.08, (w) => -CW / 2 + NW / 2 - w / 2, gold, gold);
+      line(c, q, sz, () => -CW / 2 + NW + 0.18, navy, navy);
       g.add(c);
-      return { c, t: CT + 0.9 + i * CS, x: last ? X0 + DX / 2 : X0 + i % 2 * DX, y: top - 0.6 - (Math.floor(i / 2) + 0.5) * RH };
+      return { c, t: CT + 0.9 + i * CS, x: X0, y: top - 0.46 - (i + 0.5) * RH };
     });
     s.add(g);
     const wall = new three_module_exports.Mesh(new three_module_exports.PlaneGeometry(16, 10), new three_module_exports.ShadowMaterial({ color: 409919, opacity: 0.3 }));
@@ -50387,8 +50377,8 @@ void main() {
         const a = back(T, t, 0.5), b = sm(T, t + 1.02, t + 1.42), u = 1 - sm(T, CE - 0.4 + i * 0.03, CE - 0.1 + i * 0.03), hop = Math.exp(-(((T - (CE - 1) - i * 0.06) / 0.11) ** 2)), arc = Math.sin(b * Math.PI);
         c.visible = T >= t && u > 1e-3;
         if (!c.visible) return;
-        c.position.set(lerp2(lerp2(1.2, 2.34, a), x, b), lerp2(lerp2(0.6, 1.66, a), y, b) + arc * 0.12, lerp2(lerp2(0.4, 2, cl(a)), -0.2, b) + hop * 0.2);
-        c.rotation.set(0.05 * (1 - b), (1 - a) * -1.5 + 0.1 * (1 - b) * Math.sin((T - t) * 3) - arc * 0.5 + hop * 0.25 + (1 - u) * 1.6, 0);
+        c.position.set(lerp2(lerp2(1.6, 2.63, a), x, b), lerp2(lerp2(0.6, 1.7 + (y - 1.7) * 0.8, a), y, b) + arc * 0.08, lerp2(lerp2(0.2, 0.9, cl(a)), -0.2, b) + hop * 0.2);
+        c.rotation.set(0.05 * (1 - b), (1 - a) * -1.2 + 0.06 * (1 - b) * Math.sin((T - t) * 3) - arc * 0.2 + hop * 0.12 + (1 - u) * 1.6, 0);
         c.scale.setScalar(Math.max(1e-3, cl(a * 1.5) * u));
       });
     };
