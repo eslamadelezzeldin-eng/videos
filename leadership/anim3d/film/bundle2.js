@@ -50176,46 +50176,53 @@ void main() {
   }
   var PK = { fing: 1621, open: 1621.5, wink: 1624.35, shut: 1625.5 };
   SC.peek = () => {
-    const E = ENV.studio({ w: 2909880, a: 2381472, b: 15776078, dx: 0 }), s = E.s, p = new Person(s, { ...HERO, s: 1.2 }), YH = 1.83, Z = 0.5, blk = new three_module_exports.MeshBasicMaterial({ color: 0, side: three_module_exports.DoubleSide }), rim = new three_module_exports.MeshBasicMaterial({ color: 1713992, side: three_module_exports.DoubleSide }), skin = p.a[0][4].material;
-    const side = [-1, 1].map((d) => {
+    const E = ENV.desert({ dusk: 1 }), s0 = E.s, DZ = 7.2, s = new three_module_exports.Group(), team = [["b", -3.8, 1], ["c", -2.3, 1], ["a", 1.45, 1.4], ["d", 2.75, 1], ["e", 3.9, 1]].map(([w, x, z], i) => new Actor(s0, { w, s: w === "a" ? 1.2 : 1.1, k: [[1611, x, z, 0, i % 2 ? "wave" : "up", 1]] }, i + 1)), conf2 = new Prop(s0, { n: "confetti", t: 1616 }), p = new Person(s, { ...HERO, s: 1.2 }), YC = 2.04, Z = 0.5, HX = 0.8, blk = new three_module_exports.MeshBasicMaterial({ color: 0, side: three_module_exports.DoubleSide }), rim = new three_module_exports.MeshBasicMaterial({ color: 1713992, side: three_module_exports.DoubleSide }), skin = p.a[0][4].material;
+    p.h.children.forEach((o) => {
+      const q = o.geometry.parameters;
+      if (o === p.h.children[0]) o.geometry = new three_module_exports.SphereGeometry(1, 128, 96);
+      else if (q.radius === 0.25) o.geometry = new three_module_exports.SphereGeometry(0.251, 128, 96, 0, Math.PI * 2, 0, Math.PI * 0.46);
+    });
+    s.position.z = DZ;
+    s0.add(s);
+    const side = [1, -1].map((d) => {
       const mk = (w, m, z) => {
-        const g = new three_module_exports.PlaneGeometry(1, 9, 1, 160), o = add(s, g, m);
+        const g = new three_module_exports.PlaneGeometry(1, 1, 160, 1), o = add(s, g, m);
         o.castShadow = o.receiveShadow = false;
         o.position.z = z;
         o.frustumCulled = false;
         return { g, w, o };
       };
-      const b = mk(0.035, rim, Z + 4e-3);
-      return { d, a: mk(9, blk, Z), b, rim: b.o, f: Array.from({ length: 4 }, () => add(s, new three_module_exports.CapsuleGeometry(0.03, 0.085, 6, 14), skin)) };
+      return { d, a: mk(6, blk, Z), b: mk(0.03, rim, Z + 4e-3), f: Array.from({ length: 4 }, () => add(s, new three_module_exports.CapsuleGeometry(0.03, 0.085, 6, 14), skin)) };
     });
     const arc = add(p.h, new three_module_exports.TorusGeometry(0.036, 0.0105, 8, 24, Math.PI), DARK, V(0.085, 8e-3, 0.232)), star = ico("FaStar", GOLD);
     star.traverse((o) => o.castShadow = false);
     s.add(star);
-    return { s, dof: 2e-5, up(T) {
-      const { fing, open, wink, shut } = PK, sh = sm(T, shut, shut + 0.3), o = Math.max(0, 0.05 * sm(T, fing, fing + 0.18) + 0.1 * sm(T, open - 0.12, open) + 0.42 * back(T, open, 0.5)) * (1 - sh), gap = (y) => o * (0.4 + 0.6 * Math.exp(-(((y - YH) / 0.75) ** 2)));
+    return { s: s0, dof: 25e-5, up(T) {
+      E.up && E.up(T);
+      team.forEach((c) => c.up(T));
+      conf2.up(T, team);
+      const { fing, open, wink, shut } = PK, sh = sm(T, shut, shut + 0.3), o = Math.max(0, 0.04 * sm(T, fing, fing + 0.18) + 0.06 * sm(T, open - 0.12, open) + 0.4 * back(T, open, 0.5)) * (1 - sh), gap = (x) => o * (0.45 + 0.55 * Math.exp(-((x / 1.05) ** 2))), on = o > 4e-3;
+      const inn = sm(T, fing, fing + 0.2) * (1 - sm(T, shut + 0.28, shut + 0.42));
       side.forEach(({ d, a, b, f }) => {
+        b.o.visible = on;
         for (const q of [a, b]) {
           const P = q.g.attributes.position;
           for (let i = 0; i < P.count; i++) {
-            const y = 2 + 4.5 - Math.floor(i / 2) * (9 / 160), x = gap(y);
-            P.setXYZ(i, d * (i % 2 ? x + q.w : x), y, 0);
+            const x = -3 + i % 161 * (6 / 160), y = gap(x);
+            P.setXYZ(i, x, YC + d * (i > 160 ? y + q.w : y), 0);
           }
           P.needsUpdate = true;
         }
-        const inn = sm(T, fing, fing + 0.2) * (1 - sm(T, shut + 0.28, shut + 0.42));
         f.forEach((c, i) => {
-          const y = YH + 0.1 - i * 0.066;
+          const x = d * HX + (i - 1.5) * 0.066;
           c.visible = inn > 0.01;
-          c.position.set(d * (gap(y) + 0.045 * inn - 0.05 * (1 - inn)), y, Z + 0.03 * inn - 0.06 * (1 - inn));
-          c.rotation.z = Math.PI / 2 + d * (i - 1.5) * 0.09;
+          c.position.set(x, YC + d * (gap(x) + 0.045 * inn - 0.05 * (1 - inn)), Z + 0.03 * inn - 0.06 * (1 - inn));
+          c.rotation.z = -d * (i - 1.5) * 0.09;
         });
       });
-      p.o.visible = o > 4e-3;
-      side.forEach((q) => {
-        q.rim.visible = o > 4e-3;
-      });
-      const hx = Math.max(0.03, gap(YH)) / 1.2 + 0.03, hy = YH / 1.2, hz = (Z - 0.1) / 1.2, pk = back(T, open + 0.2, 0.55) * (1 - sm(T, shut - 0.28, shut + 0.05)), wk = sm(T, wink, wink + 0.09) * (1 - sm(T, wink + 0.55, wink + 0.67));
-      p.at(0, 0, 0).set(pose({ eL: V(-0.46, 1.2, 0.1), hL: V(-hx, hy, hz), eR: V(0.46, 1.2, 0.1), hR: V(hx, hy, hz), neck: V(0, 1.38, 0.06 * pk), head: V(0, 1.42 + 0.27 * pk, 0.02 + 0.27 * pk) }));
+      p.o.visible = on;
+      const hy = gap(HX) - 0.03, hz = (Z - 0.1) / 1.2, pk = back(T, open + 0.22, 0.6) * (1 - sm(T, shut - 0.3, shut + 0.02)), wk = sm(T, wink, wink + 0.09) * (1 - sm(T, wink + 0.55, wink + 0.67)), near = 0.17 * sm(T, wink - 0.35, wink) * (1 - sm(T, shut - 0.35, shut));
+      p.at(0, 0, 0).set(pose({ eR: V(0.62, 1.45, 0.1), hR: V(HX / 1.2, (YC + hy) / 1.2, hz), eL: V(-0.62, 1.3, 0.1), hL: V(-HX / 1.2, (YC - hy) / 1.2, hz), hip: V(0, 0.9, -0.1), neck: V(0, 1.36, -0.05 + 0.6 * pk + near), head: V(0, 1.69, -0.12 + 0.96 * pk + near) }));
       const L2 = 0.42 * (sm(T, open + 0.75, open + 1) - 2 * sm(T, open + 1.3, open + 1.6) + sm(T, open + 1.95, open + 2.2));
       p.look(-L2, 0.02, -0.13 * sm(T, wink - 0.12, wink + 0.1) * (1 - sm(T, wink + 0.7, wink + 0.9))).mood(0.75 + 0.45 * sm(T, wink - 0.2, wink + 0.1), 0);
       const bl2 = Math.abs(T - (open + 1.42)) < 0.06;
@@ -50227,11 +50234,11 @@ void main() {
       p.brows[0].position.y = 0.095 + 0.03 * wk;
       const st = cl((T - wink - 0.1) / 0.75);
       star.visible = st > 0 && st < 1;
-      star.position.set(0.3 + st * 0.2, 2.16 + st * 0.2, 0.75);
-      star.scale.setScalar(1e-3 + 0.15 * Math.sin(Math.min(1, st * 1.15) * Math.PI));
+      star.position.set(0.27 + st * 0.12, YC + 0.1 + st * 0.12, 1.2);
+      star.scale.setScalar(1e-3 + 0.12 * Math.sin(Math.min(1, st * 1.15) * Math.PI));
       star.rotation.z = st * 2.4;
-      camera(cam, T, [[1619, 0, 2.02, 3.55, 0, 1.98, 0], [open + 0.6, 0, 2.02, 3.4, 0, 1.98, 0], [shut, 0, 2.02, 3, 0, 1.99, 0]], 0.12);
-      return V(0, 2, 0.5);
+      camera(cam, T, [[1619, 0, 2.05, DZ + 2.75, 0, 2.04, DZ], [open + 0.2, 0, 2.05, DZ + 2.75, 0, 2.04, DZ], [open + 1, 0, 2.05, DZ + 2.6, 0, 2.04, DZ], [shut, 0, 2.05, DZ + 2.5, 0, 2.04, DZ]], 0.1);
+      return V(0, 2, DZ + 0.9 * pk + 0.2);
     } };
   };
   var composer = new EffectComposer(R, new three_module_exports.WebGLRenderTarget(W, H, { samples: 4, type: three_module_exports.HalfFloatType }));
