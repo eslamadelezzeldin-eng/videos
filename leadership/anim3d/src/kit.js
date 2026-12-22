@@ -24,8 +24,23 @@ export const mix = (a, b, t) => { const o = {}; for (const k in P0) o[k] = (a[k]
 export function walk(ph, amp = 0.5) { const o = { hip: V(0, 0.8 + Math.abs(Math.cos(ph)) * 0.03), neck: V(0, 1.37 + Math.abs(Math.cos(ph)) * 0.03, 0.03), head: V(0, 1.71 + Math.abs(Math.cos(ph)) * 0.03, 0.05) };
   for (const [s, k, f, e, h, q] of [[-1, "kL", "fL", "eL", "hL", 0], [1, "kR", "fR", "eR", "hR", Math.PI]]) { const a = Math.sin(ph + q) * amp, b = Math.max(0, Math.cos(ph + q)) * 0.9; const kn = V(s * 0.11, 0.8 - 0.38 * Math.cos(a), Math.sin(a) * 0.38);
     o[k] = kn; o[f] = kn.clone().add(V(0, -0.37 * Math.cos(a - b), 0.37 * Math.sin(a - b))); const w = -Math.sin(ph + q) * amp; o[e] = V(s * 0.31, 1.05, w * 0.35); o[h] = V(s * 0.3, 0.82, w * 0.75 + 0.1); } return o; }
+// a tailored suit laid over the body: shirt front, tie, lapels, collar, buttons, pocket square, jacket hem and cuffs
+const SHIRT = mat(0xf1ede4, { roughness: 0.8 }), SILK = mat(0xc9503f, { roughness: 0.45 }), BTN = mat(0x10182e);
+function dress(o, m) {
+  const g = new THREE.Group(), R = 0.21, lap = m.clone(); lap.color.multiplyScalar(0.72); lap.roughness = 0.35; o.add(g);
+  // a strip of the chest between two angles, following the round torso and shoulder
+  const patch = (y0, y1, a0, a1, r, mt, n = 14) => { const P = [], I = [], w = 8; for (let j = 0; j <= n; j++) { const y = lerp(y0, y1, j / n), q = y <= 0 ? r : Math.sqrt(Math.max(0, r * r - y * y)), l = a0(y), h = a1(y); for (let i = 0; i <= w; i++) { const a = lerp(l, h, i / w); P.push(Math.sin(a) * q, y, Math.cos(a) * q); if (j < n && i < w) { const k = j * (w + 1) + i; I.push(k, k + 1, k + w + 2, k, k + w + 2, k + w + 1); } } } const ge = new THREE.BufferGeometry(); ge.setAttribute("position", new THREE.Float32BufferAttribute(P, 3)); ge.setIndex(I); ge.computeVertexNormals(); const q = add(g, ge, mt); q.castShadow = false; return q; };
+  const b = -0.2, t = 0.17, v = (y) => 0.02 + 0.5 * cl((y - b) / (t - b)) ** 0.85 * (y > 0 ? 1 + y * 3 : 1); SHIRT.side = SILK.side = lap.side = THREE.DoubleSide;
+  patch(b, t, (y) => -v(y), v, R + 0.004, SHIRT); const tw = (y) => (y > 0.1 ? 0.13 + (y - 0.1) * 1.6 : lerp(0.07, 0.15, cl((0.1 - y) / 0.27)) * (y < -0.15 ? Math.max(0.05, (y - b) / 0.05) : 1)); patch(b + 0.004, 0.155, (y) => -tw(y), tw, R + 0.012, SILK);
+  const lw = (y) => 0.05 + 0.27 * cl((y - b) / 0.26) * (y > 0.075 ? 0.62 : 1); for (const k of [-1, 1]) patch(b, t, (y) => k * v(y), (y) => k * (v(y) + lw(y)), R + 0.01, lap, 40);
+  patch(-0.33, b, () => -0.012, () => 0.012, R + 0.006, BTN); for (const y of [-0.225, -0.3]) add(g, SPH, BTN, V(0.035, y, R + 0.004), null, V(0.013, 0.013, 0.008)); patch(-0.045, -0.012, () => 0.62, () => 0.88, R + 0.014, SHIRT, 2);
+  add(g, new THREE.TorusGeometry(0.093, 0.022, 10, 32), SHIRT, V(0, 0.185, 0.004), V(Math.PI / 2 + 0.12, 0, 0)); add(g, new THREE.CylinderGeometry(0.21, 0.232, 0.17, 32, 1, true), lap === m ? m : Object.assign(m.clone(), { side: THREE.DoubleSide }), V(0, -0.345, 0));
+  return { g, cuff: [0, 1].map(() => add(o, CYL, SHIRT)) };
+}
+export const SUIT = mat(0x27355f, { roughness: 0.7 });
 export class Person {
-  constructor(g, { body = CORAL, legs = PANTS, tie = null, hair = 0x2b1d16, bun = false, hijab = null, skin = SKIN, s = 1.2 } = {}) {
+  constructor(g, { body = CORAL, legs = PANTS, tie = null, hair = 0x2b1d16, bun = false, hijab = null, skin = SKIN, s = 1.2, suit = null } = {}) {
+    if (suit) { body = legs = suit; tie = null; }
     this.o = new THREE.Group(); this.o.scale.setScalar(s); g.add(this.o); const o = this.o, S = (r, m) => { const x = add(o, SPH, m); x.scale.setScalar(r); return x; }, C = (m) => add(o, CYL, m);
     this.t = [C(body), S(0.21, body), S(0.21, body), S(0.2, legs)]; this.nk = C(skin); this.h = new THREE.Group(); o.add(this.h);
     const H = (geo, m, p, r, sc) => add(this.h, geo, m, p, r, sc);
@@ -35,12 +50,14 @@ export class Person {
     if (hijab) { H(SPH, hijab, V(0, 0.015, -0.055), null, V(0.272, 0.285, 0.262)); H(new THREE.TorusGeometry(0.225, 0.04, 12, 40), hijab, V(0, 0, 0.055), null, V(1, 1.08, 1)); H(new THREE.CylinderGeometry(0.17, 0.3, 0.26, 28), hijab, V(0, -0.29, -0.01)); this.brows.forEach((b) => (b.position.y = 0.085)); }
     else { H(new THREE.SphereGeometry(0.25, 36, 26, 0, Math.PI * 2, 0, Math.PI * 0.46), mat(hair), V(0, 0.02, -0.025), V(-0.22, 0, 0)); if (bun) { H(SPH, mat(hair), V(0, 0.2, -0.2), null, V(0.13, 0.13, 0.13)); H(SPH, mat(hair), V(0, -0.02, -0.055), null, V(0.245, 0.245, 0.245)); } }
     this.a = [0, 1].map(() => [C(body), C(body), S(0.075, body), S(0.085, body), S(0.092, skin)]); this.l = [0, 1].map(() => [C(legs), C(legs), S(0.095, legs), S(1, DARK)]);
+    if (suit) this.sg = dress(o, suit);
     this.tie = tie && add(o, new THREE.ConeGeometry(0.06, 0.36, 4), tie); this.set(P0); this.mood(0.6);
   }
   set(J) { J = { ...P0, ...J }; const lo = J.hip.clone().lerp(J.neck, 0.26), hi = J.neck.clone().add(V(0, -0.14)); place(this.t[0], lo, hi, 0.21); this.t[1].position.copy(lo); this.t[2].position.copy(hi); this.t[3].position.copy(J.hip).y += 0.02;
     place(this.nk, hi, J.head, 0.085); this.h.position.copy(J.head);
     [[-0.2, J.eL, J.hL], [0.2, J.eR, J.hR]].forEach(([x, e, h], i) => { const s = J.neck.clone().add(V(x, -0.09)), a = this.a[i]; place(a[0], s, e, 0.08); place(a[1], e, h, 0.068); a[2].position.copy(e); a[3].position.copy(s); a[4].position.copy(h); });
     [[-0.1, J.kL, J.fL], [0.1, J.kR, J.fR]].forEach(([x, k, f], i) => { const s = J.hip.clone().add(V(x, -0.02)), l = this.l[i]; place(l[0], s, k, 0.1); place(l[1], k, f, 0.085); l[2].position.copy(k); l[3].position.copy(f).add(V(0, -0.01, 0.06)); l[3].scale.set(0.1, 0.072, 0.17); });
+    if (this.sg) { const d = hi.clone().sub(lo).normalize(); if (this.sg.upright) d.set(d.x, 1, Math.min(0.12, d.z)).normalize(); this.sg.g.position.copy(hi); this.sg.g.quaternion.setFromUnitVectors(V(0, 1, 0), d); this.sg.cuff.forEach((c, i) => { const [e, h] = i ? [J.eR, J.hR] : [J.eL, J.hL]; place(c, e.clone().lerp(h, 0.66), e.clone().lerp(h, 0.86), 0.074); }); }
     if (this.tie) { this.tie.position.copy(J.neck).add(V(0, -0.3, 0.215)); this.tie.rotation.x = 0.06; } return this; }
   at(x, y, z, ry = 0) { this.o.position.set(x, y, z); this.o.rotation.y = ry; return this; }
   look(y = 0, x = 0, z = 0) { this.h.rotation.set(x, y, z); return this; }

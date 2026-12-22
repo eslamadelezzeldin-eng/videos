@@ -1,0 +1,174 @@
+[
+ {
+  "title": "INFLUENCE",
+  "rows": [
+   "Leadership is influence, not a title",
+   "5 levels: Position > Personhood",
+   "Higher level, easier leadership"
+  ],
+  "t": [
+   2.98,
+   5.01,
+   15.81
+  ],
+  "a": 0,
+  "b": 19.039,
+  "lead": 0.9,
+  "dur": 21.4
+ },
+ {
+  "title": "PRIORITIES",
+  "rows": [
+   "20% of priorities = 80% of results",
+   "Protect your top 3 tasks",
+   "Delegate the rest"
+  ],
+  "t": [
+   5.55,
+   10.74,
+   14.96
+  ],
+  "a": 20.124,
+  "b": 35.269,
+  "lead": 0.9,
+  "dur": 17.48
+ },
+ {
+  "title": "INTEGRITY & CHANGE",
+  "rows": [
+   "Words = Actions",
+   "Trust comes first",
+   "Show the benefit, share the ownership"
+  ],
+  "t": [
+   2.94,
+   8.74,
+   12.93
+  ],
+  "a": 36.573,
+  "b": 52.438,
+  "lead": 0.9,
+  "dur": 18.2
+ },
+ {
+  "title": "PROBLEMS & ATTITUDE",
+  "rows": [
+   "See it early",
+   "Solve the cause, not the symptom",
+   "Attitude is a choice, and it spreads"
+  ],
+  "t": [
+   3.41,
+   6.68,
+   8.56
+  ],
+  "a": 53.34,
+  "b": 70.274,
+  "lead": 0.9,
+  "dur": 19.28
+ },
+ {
+  "title": "PEOPLE & VISION",
+  "rows": [
+   "Everyone wants to feel worthwhile",
+   "Build people, don't use them",
+   "See it, pursue it, share it"
+  ],
+  "t": [
+   5.76,
+   8.34,
+   9.61
+  ],
+  "a": 71.504,
+  "b": 86.805,
+  "lead": 0.9,
+  "dur": 17.64
+ },
+ {
+  "title": "DISCIPLINE & TEAM",
+  "rows": [
+   "Start with yourself, start small, start now",
+   "Do right, then feel good",
+   "Choose your team with care"
+  ],
+  "t": [
+   6.34,
+   8.53,
+   14.01
+  ],
+  "a": 87.865,
+  "b": 106.377,
+  "lead": 0.9,
+  "dur": 20.84
+ },
+ {
+  "title": "RAISING LEADERS",
+  "rows": [
+   "No success without a successor",
+   "Be a thermostat, not a thermometer",
+   "Reward results over titles"
+  ],
+  "t": [
+   3.2,
+   6.08,
+   10.53
+  ],
+  "a": 107.508,
+  "b": 126.25,
+  "lead": 0.9,
+  "dur": 21.08
+ },
+ {
+  "title": "CHOOSE & NURTURE",
+  "rows": [
+   "Don't hire in a hurry",
+   "Character and attitude first",
+   "Trust, time, encouragement, security"
+  ],
+  "t": [
+   7.42,
+   7.97,
+   11.64
+  ],
+  "a": 127.495,
+  "b": 143.034,
+  "lead": 0.9,
+  "dur": 17.88
+ },
+ {
+  "title": "EQUIP & DEVELOP",
+  "rows": [
+   "People learn by doing",
+   "Model > Mentor > Monitor > Motivate > Multiply",
+   "Nurture all, equip many, develop a few"
+  ],
+  "t": [
+   2.94,
+   6.5,
+   15.58
+  ],
+  "a": 144.268,
+  "b": 163.518,
+  "lead": 0.9,
+  "dur": 21.56
+ },
+ {
+  "title": "DREAM TEAM & LEGACY",
+  "rows": [
+   "Team before self",
+   "A coach who delegates",
+   "Ask: what can I give?",
+   "Leave leaders behind you"
+  ],
+  "t": [
+   2.75,
+   6.48,
+   10.56,
+   13.3
+  ],
+  "a": 164.663,
+  "b": 180.168,
+  "lead": 0.9,
+  "dur": 17.96
+ }
+]
