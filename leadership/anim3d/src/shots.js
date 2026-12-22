@@ -117,4 +117,4 @@ export const SHOTS = [...Object.entries(S).map(([k, s], i) => ({ id: +k, tr: +k 
 
 // closing credits, in order
 export const CREDITS_TITLE = "Content Team";
-export const CREDITS = ["Ibrahim ElSayed Ibrahim", "Shaimaa Mohamed Fahmy", "Tasneem Mostafa Maher", "Ahmed Nasser Sayed", "Sherif Ahmed Ahmed", "Mohamed Sabry Mohamed", "Eslam Ali Mahmoud", "AlShaimaa", "Eslam Adel Mohamed EzzElDin"];
+export const CREDITS = ["Ibrahim ElSayed Ibrahim", "Shaimaa Mohamed Fahmy", "Tasneem Mostafa Maher", "Ahmed Nasser Sayed", "Sherif Ahmed Ahmed", "Mohamed Sabry Mohamed", "Eslam Ali Mahmoud", "Alshimaa Hassan Abdelaziz", "Eslam Adel Mohamed EzzElDin"];
