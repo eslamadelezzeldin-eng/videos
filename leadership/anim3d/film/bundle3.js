@@ -49975,7 +49975,8 @@ void main() {
   var TR = ["whip", "slide", "push", "whip", "dip", "slide"];
   var mapEnd = { 6: 67.5, 31: 511.27, 38: 660.69, 45: 805.19, 61: 1061.63, 68: 1192.67, 75: 1315.29 };
   var SHOTS = [...Object.entries(S).map(([k, s], i) => ({ id: +k, tr: +k === 6 || mapEnd[k] || [13, 54].includes(+k) ? "iris" : TR[i % 6], at: mapEnd[k] ?? at(+k), ...s })), ...raw, ...smp, { id: 90, sc: "peek", at: 1620, tr: "none", tx: [] }].sort((a, b) => a.at - b.at);
-  var CREDITS = [["Name One", "Prepared by"], ["Name Two", "Voice Over"], ["Name Three", "Supervised by"]];
+  var CREDITS_TITLE = "Content Team";
+  var CREDITS = ["Eslam Adel Mohamed EzzElDin", "Shaimaa Mohamed Fahmy", "Tasneem Mostafa Maher", "Ibrahim ElSayed Ibrahim", "Ahmed Nasser Sayed"];
 
   // src/film.js
   var LOOK = { h: HERO, a: { body: TEAL, hijab: mat(2850694) }, b: { body: PURPLE, skin: SKIN2 }, c: { body: IVORY, bun: true }, d: { body: BLUE, tie: DARK, hair: 5913116 }, e: { body: mat(15905852), hijab: mat(13195386), skin: SKIN2 }, f: { body: GREEN, hair: 1446157 }, g: { body: mat(5595263), legs: DARK, tie: mat(14241855), hair: 11186365 } };
@@ -50155,12 +50156,12 @@ void main() {
       s.backgroundIntensity = 0.35 + 0.65 * L2;
       A.forEach((a) => a.up(T));
       Q.forEach((q) => q.up(T, A));
-      const K = sp2.cam;
-      camera(cam, T, K, sp2.shake || 0.5);
+      const K2 = sp2.cam;
+      camera(cam, T, K2, sp2.shake || 0.5);
       let lx = 0;
       {
-        let a = K[0], b = K[0];
-        for (const k of K) {
+        let a = K2[0], b = K2[0];
+        for (const k of K2) {
           if (T >= k[0]) a = b = k;
           else {
             b = k;
@@ -50175,7 +50176,7 @@ void main() {
       return V(lx, 1.5, f0(sp2.fz, 0.4));
     } };
   }
-  var CR = window.CREDITS || CREDITS;
+  var CR = CREDITS;
   var CT = 1623.3;
   var CS = 1.5;
   var CE = CT + 0.9 + CR.length * CS + 1.6;
@@ -50241,7 +50242,7 @@ void main() {
       star.position.set(0.35 + st * 0.08, YC + 0.1 + st * 0.12, 1.2);
       star.scale.setScalar(1e-3 + 0.12 * Math.sin(Math.min(1, st * 1.15) * Math.PI));
       star.rotation.z = st * 2.4;
-      camera(cam, T, [[1619, 0, 2.05, DZ + 2.75, 0, 2.04, DZ], [open + 0.2, 0, 2.05, DZ + 2.75, 0, 2.04, DZ], [open + 1, 0, 2.05, DZ + 2.6, 0, 2.04, DZ], [CT, 0, 2.05, DZ + 2.55, 0, 2.04, DZ], [CT + 0.95, 1.4, 1.7, DZ + 5.5, 1.4, 1.62, DZ], [CE, 1.4, 1.7, DZ + 5.25, 1.4, 1.62, DZ], [CE + 0.8, 0, 2.05, DZ + 2.55, 0, 2.04, DZ], [shut, 0, 2.05, DZ + 2.5, 0, 2.04, DZ]], 0.1);
+      camera(cam, T, [[1619, 0, 2.05, DZ + 2.75, 0, 2.04, DZ], [open + 0.2, 0, 2.05, DZ + 2.75, 0, 2.04, DZ], [open + 1, 0, 2.05, DZ + 2.6, 0, 2.04, DZ], [CT, 0, 2.05, DZ + 2.55, 0, 2.04, DZ], [CT + 0.95, 1.95, 1.7, DZ + 5.5, 1.95, 1.62, DZ], [CE, 1.95, 1.7, DZ + 5.25, 1.95, 1.62, DZ], [CE + 0.8, 0, 2.05, DZ + 2.55, 0, 2.04, DZ], [shut, 0, 2.05, DZ + 2.5, 0, 2.04, DZ]], 0.1);
       return V(0, 2, DZ + 0.9 * pk + 0.2);
     } };
   };
@@ -50328,22 +50329,33 @@ void main() {
     });
     return k;
   };
-  var crd = CR.map(([n, role], i) => {
-    const e = document.createElement("div"), k = CR.length, h = Math.min(270, 940 / k), z = Math.min(1, h / 245);
-    e.style.cssText = `position:absolute;left:830px;width:1040px;top:${540 - k * h / 2 + i * h}px;height:${h}px;display:none;font-family:Caladea;font-weight:700;line-height:1.08;color:#fff;text-shadow:0 4px 14px rgba(8,30,50,.35)`;
-    e.innerHTML = `${role ? `<div style="font-size:${76 * z}px;color:#ffd35c">${role}</div>` : ""}<div class="nm" style="font-size:${132 * z}px;white-space:nowrap;transform-origin:0 50%">${n}</div>`;
+  var K = CR.length;
+  var NH = Math.min(170, 800 / K);
+  var Y0 = 540 - (150 + K * NH) / 2;
+  var cel = (h, y, st) => {
+    const e = document.createElement("div");
+    e.style.cssText = `position:absolute;left:740px;top:${y}px;display:none;white-space:nowrap;font-family:Caladea;font-weight:700;line-height:1;text-shadow:0 4px 14px rgba(8,30,50,.35);${st}`;
+    e.textContent = h;
     tx.appendChild(e);
     return e;
-  });
+  };
+  var crd = [cel(CREDITS_TITLE, Y0, "font-size:104px;color:#ffd35c"), ...CR.map((n, i) => cel(n, Y0 + 150 + i * NH + NH * 0.15, `font-size:${Math.min(110, NH * 0.72)}px;color:#fff`))];
+  var fit = 0;
   var credits = (T) => crd.forEach((e, i) => {
-    const t = CT + 0.9 + i * CS, on = T >= t && T < CE + 0.1;
+    const t = CT + 0.9 + Math.max(0, i - 1) * CS - (i ? 0 : 0.35), on = T >= t && T < CE + 0.1;
     e.style.display = on ? "block" : "none";
     if (!on) return;
-    const q = e.querySelector(".nm");
-    if (!q.dataset.f) {
-      q.dataset.f = 1;
-      q.style.width = "max-content";
-      if (q.offsetWidth > 1040) q.style.fontSize = parseFloat(q.style.fontSize) * 1040 / q.offsetWidth + "px";
+    if (!fit) {
+      fit = 1;
+      const ns = crd.slice(1);
+      ns.forEach((q) => {
+        q.style.display = "block";
+      });
+      const w = Math.max(...ns.map((q) => q.offsetWidth)), k = Math.min(1, 1110 / w);
+      ns.forEach((q, m) => {
+        q.style.fontSize = parseFloat(q.style.fontSize) * k + "px";
+        q.style.display = T >= CT + 0.9 + m * CS ? "block" : "none";
+      });
     }
     const a = back(T, t, 0.5), o = sm(T, CE - 0.2, CE + 0.1);
     e.style.opacity = cl((T - t) / 0.2) * (1 - o);
