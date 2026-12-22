@@ -50659,160 +50659,82 @@ void main() {
       }));
     };
   };
-  var cards3D = (s) => {
-    const g = new three_module_exports.Group(), n = CR.length, STY = window.CSTY || 7, RH = Math.min(0.42, (STY === 7 ? 2.7 : 2.86) / n), CW = 3.8, CH = RH * 0.86, X0 = 2.78, NW = 0.42, wide = (q) => [...q].reduce((a, c) => a + caladea_bold_default.glyphs[c].ha / caladea_bold_default.resolution + 0.012, 0), sz = Math.min(CH * 0.76, (CW - NW - 0.42) / Math.max(...CR.map(wide)));
-    const m = (c, o) => mat(c, { roughness: 0.95, metalness: 0, ...o }), paper = m(15722198), navy = m(1321052), gold = m(14260764), amber = m(9061640), cream = m(15985369), top = (0.46 + n * RH) / 2 + 1.66;
-    const plate = (w, h, r, d) => {
-      const q = new three_module_exports.Shape(), x = w / 2 - 0.012, y = h / 2 - 0.012;
-      r = Math.min(r, y);
-      q.moveTo(-x + r, -y);
-      q.lineTo(x - r, -y);
-      q.absarc(x - r, -y + r, r, -Math.PI / 2, 0);
-      q.lineTo(x, y - r);
-      q.absarc(x - r, y - r, r, 0, Math.PI / 2);
-      q.lineTo(-x + r, y);
-      q.absarc(-x + r, y - r, r, Math.PI / 2, Math.PI);
-      q.lineTo(-x, -y + r);
-      q.absarc(-x + r, -y + r, r, Math.PI, Math.PI * 1.5);
-      const e = new three_module_exports.ExtrudeGeometry(q, { depth: d, curveSegments: 20, bevelEnabled: true, bevelThickness: 0.012, bevelSize: 0.012, bevelSegments: 4 });
-      e.translate(0, 0, -d / 2);
-      return e;
-    };
-    const disc = (c, r, z, mt) => {
-      const o = add(c, new three_module_exports.CylinderGeometry(r, r, 0.06, 48), mt, V(-CW / 2 + 0.2, 0, z), V(Math.PI / 2, 0, 0));
-      return o;
-    };
-    const ttl = new three_module_exports.Group(), tl = letters(ttl, CREDITS_TITLE, 0.36, gold, amber);
-    ttl.position.set((STY === 5 ? 2.72 : X0) - tl.w / 2, top - 0.17, -0.1);
-    s.add(ttl);
-    const line = (c, str, k, x, mt, z = 0.05) => {
-      const t = new three_module_exports.Group(), r = letters(t, str, k, mt, mt);
-      r.L.forEach((q) => {
-        q.o.position.x = q.x;
-        q.o.scale.set(k, k, k * 0.3);
+  var frames3D = (s, s0) => {
+    const n = CR.length, X0 = 2.76, W0 = 3.74, top = 2.84, PH = 2.86 / n, FH = PH - 0.052, em = (q) => [...q].reduce((a, c) => a + caladea_bold_default.glyphs[c].ha / caladea_bold_default.resolution + 0.012, 0), K = Math.min(0.205, (W0 - 0.75) / Math.max(...CR.map(em))), m = (c) => mat(c, { roughness: 0.8, metalness: 0 }), white = m(15657180), side = m(3820152), gold = m(15512124), amber = m(8012816), wire = new three_module_exports.MeshBasicMaterial({ color: 13211450, side: three_module_exports.DoubleSide }), spark = new three_module_exports.MeshBasicMaterial({ color: 16768917 }), dot = new three_module_exports.SphereGeometry(1, 16, 12), ease = (x) => 1 - (1 - cl(x)) ** 3, C0 = s0.background.clone(), C1 = new three_module_exports.Color(857911);
+    const halo = add(s, new three_module_exports.PlaneGeometry(9, 7), new three_module_exports.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false, map: tex(512, 512, (x, w) => {
+      const q = x.createRadialGradient(w / 2, w / 2, 10, w / 2, w / 2, w / 2);
+      q.addColorStop(0, "rgba(92,128,214,.95)");
+      q.addColorStop(0.45, "rgba(58,88,170,.5)");
+      q.addColorStop(1, "rgba(30,50,110,0)");
+      x.fillStyle = q;
+      x.fillRect(0, 0, w, w);
+    }) }), V(0.1, 1.45, -1.6));
+    ghost(halo);
+    const tg = new three_module_exports.Group(), tl = letters(tg, CREDITS_TITLE, 0.34, gold, amber);
+    tg.position.set(X0 - tl.w / 2, 3.1, 0);
+    s.add(tg);
+    const line = (() => {
+      const c = new three_module_exports.CurvePath(), x = W0 / 2, k = FH / 2, r = 0.09, P = (u, v) => V(u, v, 0), L2 = (a, b) => c.add(new three_module_exports.LineCurve3(a, b)), Q = (a, b, e) => c.add(new three_module_exports.QuadraticBezierCurve3(a, b, e));
+      L2(P(0, k), P(x - r, k));
+      Q(P(x - r, k), P(x, k), P(x, k - r));
+      L2(P(x, k - r), P(x, -k + r));
+      Q(P(x, -k + r), P(x, -k), P(x - r, -k));
+      L2(P(x - r, -k), P(0, -k));
+      return c;
+    })();
+    const rows = CR.map((name, i) => {
+      const g = new three_module_exports.Group(), out = [];
+      g.position.set(X0, top - (i + 0.5) * PH, 0);
+      s.add(g);
+      const ls = [1, -1].map((d) => {
+        const o = new three_module_exports.Mesh(new three_module_exports.TubeGeometry(line, 160, 75e-4, 8, false), wire);
+        o.scale.x = d;
+        g.add(o);
+        return o;
+      }), tips = [1, -1].map(() => {
+        const o = new three_module_exports.Mesh(dot, spark);
+        o.scale.setScalar(0.022);
+        g.add(o);
+        return o;
+      });
+      const put2 = (str, x, a, b) => letters(g, str, K, a, b).L.forEach((q) => {
         q.o.castShadow = false;
+        out.push({ o: q.o, x: x + q.x, r: [rnd() - 0.5, rnd() - 0.5, rnd() - 0.5] });
       });
-      t.position.set(x(r.w), -k * 0.02, z);
-      c.add(t);
-      (c.userData.w ??= []).push(...r.L.map((q) => ({ o: q.o, k })));
-    };
-    const rb = (w, h, d, r) => new RoundedBoxGeometry(w, h, d, 4, r), lite = mat(12090182), oak = m(7224602), honey = m(15910758), wood = [10115622, 8800540, 11036206].map((q) => m(q)), brown = m(3808522), tint2 = [14239535, 14706218, 14256666, 12076412, 9063616, 5918920, 3105484, 2390200, 1920922];
-    const cs = CR.map((q, i) => {
-      const c = new three_module_exports.Group(), num3 = String(i + 1), mid = (w) => -CW / 2 + 0.2 - w / 2, nx = () => -CW / 2 + 0.56;
-      if (STY === 1) {
-        add(c, plate(CW, CH, 9, 0.05), paper);
-        disc(c, CH * 0.55, 0.05, gold);
-        disc(c, CH * 0.46, 0.065, navy);
-        line(c, num3, sz * 0.88, mid, cream, 0.105);
-        line(c, q, sz, nx, navy);
-      }
-      if (STY === 2) {
-        add(c, plate(CW, CH, 9, 0.04), gold);
-        add(c, plate(CW - 0.035, CH - 0.035, 9, 0.06), navy);
-        disc(c, CH * 0.55, 0.05, gold);
-        line(c, num3, sz * 1.02, mid, navy, 0.09);
-        line(c, q, sz, nx, cream, 0.055);
-      }
-      if (STY === 3) {
-        add(c, plate(CW, CH, 9, 0.06), m(tint2[i % tint2.length]));
-        disc(c, CH * 0.54, 0.05, cream);
-        line(c, num3, sz * 1, mid, m(tint2[i % tint2.length]), 0.09);
-        line(c, q, sz, nx, cream, 0.055);
-      }
-      if (STY === 4) {
-        line(c, num3, sz * 1.1, mid, gold, 0.05);
-        line(c, q, sz * 1.02, nx, navy, 0.05);
-        if (i) add(c, new three_module_exports.BoxGeometry(CW - 0.3, 8e-3, 0.01), gold, V(0, RH / 2, 0.03));
-      }
-      if (STY === 7) {
-        line(c, num3, sz * 1.1, mid, gold, 0.09);
-        line(c, q, sz * 1.02, nx, cream, 0.09);
-      }
-      if (STY === 8) {
-        add(c, rb(CH * 1.02, CH * 1.02, 0.3, 0.035), i % 2 ? oak : WOOD, V(-CW / 2 + 0.2, 0, -0.05));
-        add(c, rb(CW - 0.46, CH * 1.02, 0.3, 0.035), i % 2 ? WOOD : oak, V(0.23, 0, -0.05));
-        line(c, num3, sz, mid, honey, 0.105);
-        line(c, q, sz, () => -CW / 2 + 0.6, cream, 0.105);
-      }
-      if (STY === 5) {
-        const k = Math.min(0.42, 3.75 / wide(q));
-        line(c, num3, 1.15, (w) => -w / 2, gold);
-        c.children[0].position.y = 0.55;
-        line(c, q, k, (w) => -w / 2, cream);
-        c.children[1].position.y = -0.42;
-      }
-      if (STY === 6) {
-        const w = new three_module_exports.Group();
-        add(w, plate(CW, CH * 1.04, 0.05, 0.09), wood[i % 3]);
-        disc(w, CH * 0.44, 0.06, gold);
-        line(w, num3, sz * 0.86, mid, brown, 0.1);
-        line(w, q, sz, nx, cream, 0.065);
-        for (const x of [-CW / 2 + 0.03, CW / 2 - 0.1]) for (const y of [-1, 1]) add(w, new three_module_exports.SphereGeometry(0.014, 12, 8), brown, V(x + 0.03, y * CH * 0.34, 0.062));
-        w.rotation.z = [0.012, -0.014, 6e-3, -8e-3][i % 4];
-        c.add(w);
-      }
-      g.add(c);
-      return { c, t: CT + 0.9 + i * CS, x: STY === 5 ? 2.72 : X0, y: STY === 5 ? 1.5 : top - (STY === 7 ? 0.5 : 0.46) - (i + 0.5) * RH };
+      const num3 = String(i + 1);
+      put2(num3, -W0 / 2 + 0.27 - em(num3) * K / 2, gold, amber);
+      put2(name, -W0 / 2 + 0.55, white, side);
+      return { g, out, ls, tips, t: CT + 0.9 + i * CS, cnt: ls[0].geometry.index.count };
     });
-    s.add(g);
-    if (STY === 4) {
-      const H3 = n * RH + 0.16, q = new three_module_exports.Group();
-      add(q, plate(CW + 0.16, H3, 0.16, 0.04), gold);
-      add(q, plate(CW + 0.1, H3 - 0.06, 0.13, 0.07), paper);
-      q.position.set(X0, top - 0.46 - n * RH / 2, -0.24);
-      s.add(q);
-    }
-    const deco = [];
-    if (STY === 7) {
-      const H3 = n * RH + 0.14, q = new three_module_exports.Group();
-      add(q, rb(CW + 0.34, H3 + 0.2, 0.16, 0.04), WOOD);
-      add(q, new three_module_exports.PlaneGeometry(CW + 0.12, H3), m(1915727), V(0, 0, 0.083));
-      add(q, rb(CW + 0.1, 0.05, 0.2, 0.02), lite, V(0, -H3 / 2 - 0.06, 0.12));
-      for (const [x, w, mt] of [[-0.9, 0.2, cream], [-0.62, 0.14, gold], [1.1, 0.34, m(14241839)]]) add(q, w > 0.3 ? rb(w, 0.09, 0.1, 0.02) : new three_module_exports.CylinderGeometry(0.022, 0.022, w, 16), mt, V(x, -H3 / 2 + (w > 0.3 ? 0.01 : -0.012), 0.17), w > 0.3 ? void 0 : V(0, 0, Math.PI / 2));
-      q.position.set(X0, top - 0.5 - n * RH / 2, -0.24);
-      s.add(q);
-      deco.push((a, u) => {
-        q.visible = a > 1e-3 && u > 1e-3;
-        q.position.x = X0 + (1 - a) * 4.5 + (1 - u) * 5;
-        q.rotation.y = (1 - a) * 0.5;
-      });
-    }
-    if (STY === 5) for (let i = 0; i < n; i++) add(s, new three_module_exports.SphereGeometry(0.06, 24, 16), i <= 4 ? gold : paper, V(2.72 + (i - (n - 1) / 2) * 0.24, 0.55, 0));
-    if (STY === 6) for (const x of [X0 - CW * 0.38, X0 + CW * 0.38]) add(s, new three_module_exports.CylinderGeometry(0.05, 0.05, 6, 24), wood[1], V(x, 0, -0.27));
-    const wall = new three_module_exports.Mesh(new three_module_exports.PlaneGeometry(16, 10), new three_module_exports.ShadowMaterial({ color: 409919, opacity: 0.3 }));
-    wall.receiveShadow = true;
-    wall.position.set(1.9, 1.6, -0.32);
-    s.add(wall);
     return (T, zo) => {
-      deco.forEach((d) => d(back(T, CT + 0.3, 0.75), 1 - sm(T, CE - 0.25, CE + 0.2)));
-      wall.visible = zo > 0.02;
-      wall.material.opacity = 0.3 * zo;
+      s0.background.copy(C0).lerp(C1, zo);
+      halo.material.opacity = 0.5 * zo;
+      halo.visible = zo > 0.01;
       tl.L.forEach((q, i) => {
-        const a = back(T, CT + 0.55 + i * 0.03, 0.55), u = 1 - sm(T, CE - 0.35 + i * 0.01, CE - 0.05 + i * 0.01);
+        const a = ease((T - CT - 0.45 - i * 0.03) / 0.6), u = 1 - sm(T, CE - 0.35 + i * 0.01, CE - 0.05 + i * 0.01), k = 1 - a, d = i % 2 ? 1 : -1;
         q.o.visible = a > 0 && u > 1e-3;
-        q.o.position.set(q.x, (1 - cl(a)) * 0.3, 0);
-        q.o.rotation.y = (1 - a) * -2.4 + (1 - u) * 2.4;
-        q.o.scale.setScalar(q.size * Math.max(1e-3, a * u));
+        q.o.position.set(q.x + (q.x - tl.w / 2) * k, k * d * 1.2, k * 2.6);
+        q.o.rotation.set(k * d * 3, k * 5 + (1 - u) * 2.4, 0);
+        q.o.scale.setScalar(q.size * Math.max(1e-3, u));
       });
-      cs.forEach(({ c, t, x, y }, i) => {
-        const a = back(T, t, 0.5), b = sm(T, t + 1.02, t + 1.42), u = 1 - sm(T, CE - 0.4 + i * 0.03, CE - 0.1 + i * 0.03), hop = Math.exp(-(((T - (CE - 1) - i * 0.06) / 0.11) ** 2)), arc = Math.sin(b * Math.PI);
-        c.visible = T >= t && u > 1e-3 && (STY !== 5 || i === n - 1 || T < t + CS);
-        if (!c.visible) return;
-        if (STY === 7) {
-          c.position.set(x, y, -0.2 + hop * 0.08);
-          c.rotation.set(0, 0, 0);
-          c.scale.setScalar(1);
-          c.userData.w.forEach(({ o, k }, j) => {
-            const z = cl((T - t - j * 0.032) / 0.22), r = j * 0.012 + i * 0.02, e = 1 - sm(T, CE - 0.75 + r, CE - 0.6 + r), v = back(T, t + j * 0.032, 0.3) * (1 + 0.7 * (1 - z)) * e;
-            o.visible = z > 0 && e > 0.01;
-            o.scale.set(k * v, k * v, k * 0.3 * v);
-            o.position.z = (1 - z) * 0.25;
-          });
-          return;
-        }
-        c.position.set(lerp2(lerp2(1.6, 2.63, a), x, b), lerp2(lerp2(0.6, 1.7 + (y - 1.7) * 0.8, a), y, b) + arc * 0.08, lerp2(lerp2(0.2, 0.9, cl(a)), -0.2, b) + hop * 0.2);
-        c.rotation.set(0.05 * (1 - b), (1 - a) * -1.2 + 0.06 * (1 - b) * Math.sin((T - t) * 3) - arc * 0.2 + hop * 0.12 + (1 - u) * 1.6, 0);
-        c.scale.setScalar(Math.max(1e-3, cl(a * 1.5) * u));
+      rows.forEach(({ g, out, ls, tips, t, cnt }, i) => {
+        const z = 1 - sm(T, CE - 0.5 + i * 0.03, CE - 0.1 + i * 0.03), u = sm(T, t - 0.1, t + 0.8) * z, hop = Math.exp(-(((T - (CE - 1.15) - i * 0.06) / 0.11) ** 2));
+        g.visible = u > 0;
+        if (!g.visible) return;
+        g.position.z = hop * 0.08;
+        ls.forEach((o) => o.geometry.setDrawRange(0, Math.floor(u * cnt / 48) * 48));
+        const P = line.getPointAt(Math.min(0.9999, u));
+        tips.forEach((o, d) => {
+          o.visible = u > 5e-3 && u < 0.995;
+          o.position.set(d ? -P.x : P.x, P.y, 0.01);
+        });
+        out.forEach((q, j) => {
+          const v = cl((T - t - j * 0.018) / 0.7), k = 1 - ease(v);
+          q.o.visible = v > 0 && z > 0.02;
+          q.o.position.set(q.x + q.r[0] * 4.5 * k, q.r[1] * 3 * k, 0.02 + (1.1 + q.r[2] * 1.6) * k);
+          q.o.rotation.set(q.r[0] * 11 * k, q.r[1] * 12 * k, q.r[2] * 7 * k);
+          q.o.scale.set(K * z, K * z, K * 0.6 * z);
+        });
       });
     };
   };
@@ -50840,7 +50762,7 @@ void main() {
     const arc = add(p.h, new three_module_exports.TorusGeometry(0.036, 0.0105, 8, 24, Math.PI), DARK, V(0.085, 8e-3, 0.232)), star = ico("FaStar", GOLD);
     star.traverse((o) => o.castShadow = false);
     s.add(star);
-    const names = (window.LIST ? credits3D : cards3D)(s);
+    const names = window.LIST ? credits3D(s) : frames3D(s, s0);
     return { s: s0, dof: 25e-5, up(T) {
       const { fing, open, wink, shut } = PK, zo = sm(T, CT, CT + 0.9) * (1 - sm(T, CE, CE + 0.8)), sh = sm(T, shut, shut + 0.3), o = Math.max(0, 0.04 * sm(T, fing, fing + 0.18) + 0.06 * sm(T, open - 0.12, open) + 0.4 * back(T, open, 0.5)) * (1 - sh), gap = (x) => o * (0.45 + 0.55 * Math.exp(-((x / 1.05) ** 2))) + 4.5 * zo, on = o > 4e-3;
       names(T, zo);
