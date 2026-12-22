@@ -7,7 +7,7 @@ def sil(db,d):
 D=float(subprocess.check_output(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',F])); big=sil(-38,.9); assert len(big)==9
 lo=[0]+[b for a,b in big]; hi=[a for a,b in big]+[D]; small=[b for a,b in sil(-34,.12)]
 txt=[l[2:].strip() for l in open(H+'/../deliverables/Script_Chapter_Summaries.md') if l.startswith('> ')]
-P=[("INFLUENCE",[("القيادة هي","Leadership is influence, not a title"),("والتأثير ده","5 levels: Position > Personhood"),("وكل ما","Higher level, easier leadership")]),
+P=[("INFLUENCE",[("القيادة هي","Leadership is influence, not a title"),("والتأثير ده","Position > Permission > Production > People > Personhood"),("وكل ما","Higher level, easier leadership")]),
 ("PRIORITIES",[("عشرين","20% of priorities = 80% of results"),("فاختار","Protect your top 3 tasks"),("وفوّض","Delegate the rest")]),
 ("INTEGRITY & CHANGE",[("الـ Integrity","Words = Actions"),("والثقة هي","Trust comes first"),("ووضّح","Show the benefit, share the ownership")]),
 ("PROBLEMS & ATTITUDE",[("القائد بيشوف","See it early"),("وبيعالج","Solve the cause, not the symptom"),("والـ Attitude","Attitude is a choice, and it spreads")]),
@@ -17,10 +17,17 @@ P=[("INFLUENCE",[("القيادة هي","Leadership is influence, not a title"),
 ("CHOOSE & NURTURE",[("فمتتسرعش","Don't hire in a hurry"),("ودوّر","Character and attitude first"),("وبعد","Trust, time, encouragement, security")]),
 ("EQUIP & DEVELOP",[("الناس بتتعلم","People learn by doing"),("والتدريب","Model > Mentor > Monitor > Motivate > Multiply"),("ارعى","Nurture all, equip many, develop a few")]),
 ("DREAM TEAM & LEGACY",[("فريق","Team before self"),("والقائد فيه","A coach who delegates"),("اسأل","Ask: what can I give?"),("وخلّي","Leave leaders behind you")])]
+IC="FaUserFriends FaLayerGroup FaFeatherAlt|FaChartLine FaClipboardCheck FaHandsHelping|FaBalanceScale FaHandshake FaGift|FaBinoculars FaSearch FaSmile|FaHeart FaUserPlus FaMountain|FaWalking FaCheckCircle FaUserCheck|FaUserTie FaThermometerHalf FaTrophy|FaClock FaGem FaSeedling|FaTools FaRoute FaUsers|FaUsers FaKey FaGift FaSitemap".split('|')
+WT={0:(1,['بالمنصب','العلاقات','النتايج','تطوير الناس','الاحترام']),8:(1,['أعمل قدامك','نعمل مع','تعمل وأنا','تعمل لوحدك','تدرّب غيرك'])}   # lists revealed word by word as they are spoken
 out=[]; LEAD,TAIL=.9,1.6
 for i,(ti,rows) in enumerate(P):
     a,b,s=lo[i],hi[i],txt[i]; t=[]
     for k,l in rows:
         j=s.index(k); x=a+(b-a)*j/len(s); n=min(small+[a],key=lambda q:abs(q-x)); x=n if abs(n-x)<1.1 and (not t or n-a+LEAD>t[-1]+.8) else x; t.append(round(x-a+LEAD,2))
-    out.append(dict(title=ti,rows=[r[1] for r in rows],t=t,a=round(max(0,a-.05),3),b=round(min(D,b+.12),3),lead=LEAD,dur=round(round((b-a+LEAD+TAIL)*25)/25,2)))
+    w=None
+    if i in WT:
+        r,ks=WT[i]; w=[r,[round((b-a)*s.index(k)/len(s)+LEAD,2) for k in ks]]
+        # each name lands on the nearest breath, when there is one
+        w[1]=[round(min([q-a+LEAD for q in small]+[x],key=lambda q:abs(q-x) if abs(q-x)<.7 else 9),2) for x in w[1]]; w[1]=[x if j==0 or x>w[1][j-1]+.4 else round(w[1][j-1]+.8,2) for j,x in enumerate(w[1])]; w[1][0]=max(w[1][0],t[r]+.2); t[r]=round(w[1][0]-.35,2)
+    out.append(dict(words=w,title=ti,rows=[r[1] for r in rows],t=t,icons=IC[i].split(),a=round(max(0,a-.05),3),b=round(min(D,b+.12),3),lead=LEAD,dur=round(round((b-a+LEAD+TAIL)*25)/25,2)))
 json.dump(out,open(H+'/../src/sums.json','w'),indent=1); [print(q['title'],q['t'],q['dur']) for q in out]; print(round(sum(q['dur'] for q in out),2))

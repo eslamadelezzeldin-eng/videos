@@ -1,15 +1,30 @@
 [
  {
+  "words": [
+   1,
+   [
+    9.17,
+    10.54,
+    11.74,
+    12.84,
+    14.68
+   ]
+  ],
   "title": "INFLUENCE",
   "rows": [
    "Leadership is influence, not a title",
-   "5 levels: Position > Personhood",
+   "Position > Permission > Production > People > Personhood",
    "Higher level, easier leadership"
   ],
   "t": [
    2.98,
-   5.01,
+   8.82,
    15.81
+  ],
+  "icons": [
+   "FaUserFriends",
+   "FaLayerGroup",
+   "FaFeatherAlt"
   ],
   "a": 0,
   "b": 19.039,
@@ -17,6 +32,7 @@
   "dur": 21.4
  },
  {
+  "words": null,
   "title": "PRIORITIES",
   "rows": [
    "20% of priorities = 80% of results",
@@ -28,12 +44,18 @@
    10.74,
    14.96
   ],
+  "icons": [
+   "FaChartLine",
+   "FaClipboardCheck",
+   "FaHandsHelping"
+  ],
   "a": 20.124,
   "b": 35.269,
   "lead": 0.9,
   "dur": 17.48
  },
  {
+  "words": null,
   "title": "INTEGRITY & CHANGE",
   "rows": [
    "Words = Actions",
@@ -45,12 +67,18 @@
    8.74,
    12.93
   ],
+  "icons": [
+   "FaBalanceScale",
+   "FaHandshake",
+   "FaGift"
+  ],
   "a": 36.573,
   "b": 52.438,
   "lead": 0.9,
   "dur": 18.2
  },
  {
+  "words": null,
   "title": "PROBLEMS & ATTITUDE",
   "rows": [
    "See it early",
@@ -62,12 +90,18 @@
    6.68,
    8.56
   ],
+  "icons": [
+   "FaBinoculars",
+   "FaSearch",
+   "FaSmile"
+  ],
   "a": 53.34,
   "b": 70.274,
   "lead": 0.9,
   "dur": 19.28
  },
  {
+  "words": null,
   "title": "PEOPLE & VISION",
   "rows": [
    "Everyone wants to feel worthwhile",
@@ -79,12 +113,18 @@
    8.34,
    9.61
   ],
+  "icons": [
+   "FaHeart",
+   "FaUserPlus",
+   "FaMountain"
+  ],
   "a": 71.504,
   "b": 86.805,
   "lead": 0.9,
   "dur": 17.64
  },
  {
+  "words": null,
   "title": "DISCIPLINE & TEAM",
   "rows": [
    "Start with yourself, start small, start now",
@@ -96,12 +136,18 @@
    8.53,
    14.01
   ],
+  "icons": [
+   "FaWalking",
+   "FaCheckCircle",
+   "FaUserCheck"
+  ],
   "a": 87.865,
   "b": 106.377,
   "lead": 0.9,
   "dur": 20.84
  },
  {
+  "words": null,
   "title": "RAISING LEADERS",
   "rows": [
    "No success without a successor",
@@ -113,12 +159,18 @@
    6.08,
    10.53
   ],
+  "icons": [
+   "FaUserTie",
+   "FaThermometerHalf",
+   "FaTrophy"
+  ],
   "a": 107.508,
   "b": 126.25,
   "lead": 0.9,
   "dur": 21.08
  },
  {
+  "words": null,
   "title": "CHOOSE & NURTURE",
   "rows": [
    "Don't hire in a hurry",
@@ -130,12 +182,27 @@
    7.97,
    11.64
   ],
+  "icons": [
+   "FaClock",
+   "FaGem",
+   "FaSeedling"
+  ],
   "a": 127.495,
   "b": 143.034,
   "lead": 0.9,
   "dur": 17.88
  },
  {
+  "words": [
+   1,
+   [
+    8.55,
+    9.71,
+    10.97,
+    12.62,
+    14.46
+   ]
+  ],
   "title": "EQUIP & DEVELOP",
   "rows": [
    "People learn by doing",
@@ -144,8 +211,13 @@
   ],
   "t": [
    2.94,
-   6.5,
+   8.2,
    15.58
+  ],
+  "icons": [
+   "FaTools",
+   "FaRoute",
+   "FaUsers"
   ],
   "a": 144.268,
   "b": 163.518,
@@ -153,6 +225,7 @@
   "dur": 21.56
  },
  {
+  "words": null,
   "title": "DREAM TEAM & LEGACY",
   "rows": [
    "Team before self",
@@ -165,6 +238,12 @@
    6.48,
    10.56,
    13.3
+  ],
+  "icons": [
+   "FaUsers",
+   "FaKey",
+   "FaGift",
+   "FaSitemap"
   ],
   "a": 164.663,
   "b": 180.168,

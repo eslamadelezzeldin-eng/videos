@@ -49877,16 +49877,31 @@ void main() {
   // src/sums.json
   var sums_default = [
     {
+      words: [
+        1,
+        [
+          9.17,
+          10.54,
+          11.74,
+          12.84,
+          14.68
+        ]
+      ],
       title: "INFLUENCE",
       rows: [
         "Leadership is influence, not a title",
-        "5 levels: Position > Personhood",
+        "Position > Permission > Production > People > Personhood",
         "Higher level, easier leadership"
       ],
       t: [
         2.98,
-        5.01,
+        8.82,
         15.81
+      ],
+      icons: [
+        "FaUserFriends",
+        "FaLayerGroup",
+        "FaFeatherAlt"
       ],
       a: 0,
       b: 19.039,
@@ -49894,6 +49909,7 @@ void main() {
       dur: 21.4
     },
     {
+      words: null,
       title: "PRIORITIES",
       rows: [
         "20% of priorities = 80% of results",
@@ -49905,12 +49921,18 @@ void main() {
         10.74,
         14.96
       ],
+      icons: [
+        "FaChartLine",
+        "FaClipboardCheck",
+        "FaHandsHelping"
+      ],
       a: 20.124,
       b: 35.269,
       lead: 0.9,
       dur: 17.48
     },
     {
+      words: null,
       title: "INTEGRITY & CHANGE",
       rows: [
         "Words = Actions",
@@ -49922,12 +49944,18 @@ void main() {
         8.74,
         12.93
       ],
+      icons: [
+        "FaBalanceScale",
+        "FaHandshake",
+        "FaGift"
+      ],
       a: 36.573,
       b: 52.438,
       lead: 0.9,
       dur: 18.2
     },
     {
+      words: null,
       title: "PROBLEMS & ATTITUDE",
       rows: [
         "See it early",
@@ -49939,12 +49967,18 @@ void main() {
         6.68,
         8.56
       ],
+      icons: [
+        "FaBinoculars",
+        "FaSearch",
+        "FaSmile"
+      ],
       a: 53.34,
       b: 70.274,
       lead: 0.9,
       dur: 19.28
     },
     {
+      words: null,
       title: "PEOPLE & VISION",
       rows: [
         "Everyone wants to feel worthwhile",
@@ -49956,12 +49990,18 @@ void main() {
         8.34,
         9.61
       ],
+      icons: [
+        "FaHeart",
+        "FaUserPlus",
+        "FaMountain"
+      ],
       a: 71.504,
       b: 86.805,
       lead: 0.9,
       dur: 17.64
     },
     {
+      words: null,
       title: "DISCIPLINE & TEAM",
       rows: [
         "Start with yourself, start small, start now",
@@ -49973,12 +50013,18 @@ void main() {
         8.53,
         14.01
       ],
+      icons: [
+        "FaWalking",
+        "FaCheckCircle",
+        "FaUserCheck"
+      ],
       a: 87.865,
       b: 106.377,
       lead: 0.9,
       dur: 20.84
     },
     {
+      words: null,
       title: "RAISING LEADERS",
       rows: [
         "No success without a successor",
@@ -49990,12 +50036,18 @@ void main() {
         6.08,
         10.53
       ],
+      icons: [
+        "FaUserTie",
+        "FaThermometerHalf",
+        "FaTrophy"
+      ],
       a: 107.508,
       b: 126.25,
       lead: 0.9,
       dur: 21.08
     },
     {
+      words: null,
       title: "CHOOSE & NURTURE",
       rows: [
         "Don't hire in a hurry",
@@ -50007,12 +50059,27 @@ void main() {
         7.97,
         11.64
       ],
+      icons: [
+        "FaClock",
+        "FaGem",
+        "FaSeedling"
+      ],
       a: 127.495,
       b: 143.034,
       lead: 0.9,
       dur: 17.88
     },
     {
+      words: [
+        1,
+        [
+          8.55,
+          9.71,
+          10.97,
+          12.62,
+          14.46
+        ]
+      ],
       title: "EQUIP & DEVELOP",
       rows: [
         "People learn by doing",
@@ -50021,8 +50088,13 @@ void main() {
       ],
       t: [
         2.94,
-        6.5,
+        8.2,
         15.58
+      ],
+      icons: [
+        "FaTools",
+        "FaRoute",
+        "FaUsers"
       ],
       a: 144.268,
       b: 163.518,
@@ -50030,6 +50102,7 @@ void main() {
       dur: 21.56
     },
     {
+      words: null,
       title: "DREAM TEAM & LEGACY",
       rows: [
         "Team before self",
@@ -50042,6 +50115,12 @@ void main() {
         6.48,
         10.56,
         13.3
+      ],
+      icons: [
+        "FaUsers",
+        "FaKey",
+        "FaGift",
+        "FaSitemap"
       ],
       a: 164.663,
       b: 180.168,
@@ -50807,79 +50886,155 @@ void main() {
   };
   var SUM0 = 1e4;
   var INS = [12, 19, 30, 37, 44, 51, 59, 66, 73, 86];
+  var SPH3 = new three_module_exports.SphereGeometry(1, 24, 18);
+  var SCOL = [[2068378, 15906650], [3500484, 15764061], [7167160, 15906650], [12146764, 16043914], [3116906, 15906650], [3894192, 15303274], [8018600, 7326141], [2068378, 15764061], [11559996, 16044172], [3500484, 15910758]];
+  var TINT = [CORAL, TEAL, PURPLE, BLUE];
   SC.sum = (n) => {
-    const E = base(0.42, 0.9, 2.1, 16773850, V(-5, 10, 14)), s = E.s, D2 = sums_default[n], t0 = SUM0 + n * 100, m = (c) => mat(c, { roughness: 0.95, metalness: 0 }), gold = m(14721830), amber = m(9061640), cream = m(15985369), K = 0.47, LH = 0.7, BW = 9, X = -BW / 2 + 0.95, wide = (q) => [...q].reduce((a, c) => a + caladea_bold_default.glyphs[c].ha / caladea_bold_default.resolution + 0.012, 0) * K;
-    s.background = new three_module_exports.Color(2072211);
-    const rb = (w, h, d, r) => new RoundedBoxGeometry(w, h, d, 4, r), wall = add(s, new three_module_exports.PlaneGeometry(30, 20), new three_module_exports.ShadowMaterial({ color: 409919, opacity: 0.3 }), V(0, 0, -0.4));
-    wall.castShadow = false;
-    const rows = D2.rows.map((r) => {
-      const L2 = [""];
-      for (const w of r.split(" ")) {
-        const q = (L2[L2.length - 1] + " " + w).trim();
-        if (wide(q) > BW - 1.35) L2.push(w);
-        else L2[L2.length - 1] = q;
-      }
-      if (L2.length === 2) {
-        const w = r.split(" ");
-        let best = L2, d = 1e9;
-        for (let i = 1; i < w.length; i++) {
-          const p = [w.slice(0, i).join(" "), w.slice(i).join(" ")], e = Math.abs(wide(p[0]) - wide(p[1])) + (/[,>]$/.test(p[0]) ? 0 : 4);
-          if (e < d && wide(p[0]) < BW - 1.3 && wide(p[1]) < BW - 1.3) {
-            d = e;
-            best = p;
-          }
-        }
-        return best;
-      }
-      return L2;
-    }), nl = rows.reduce((a, r) => a + r.length, 0), gap = Math.min(0.42, (3.75 - nl * LH) / rows.length), CY = -0.42, BH = 4;
-    add(s, rb(BW + 0.36, BH + 0.36, 0.2, 0.06), WOOD, V(0, CY, -0.2));
-    add(s, new three_module_exports.PlaneGeometry(BW, BH), m(1915727), V(0, CY, -0.095)).castShadow = false;
-    add(s, rb(BW - 0.2, 0.07, 0.26, 0.03), mat(12090182), V(0, CY - BH / 2 - 0.08, 0.02));
-    for (const [x, w, c] of [[-2.6, 0.34, cream], [-2.15, 0.24, gold]]) add(s, new three_module_exports.CylinderGeometry(0.035, 0.035, w, 16), c, V(x, CY - BH / 2 - 0.01, 0.08), V(0, 0, Math.PI / 2));
-    add(s, rb(0.6, 0.13, 0.16, 0.03), m(14241839), V(2.7, CY - BH / 2 + 0.01, 0.08));
-    const line = (str, k, x, y2, a, b, z = 0) => {
-      const g = new three_module_exports.Group(), r = letters(g, str, k, a, b);
-      r.L.forEach((q) => {
-        q.o.position.x = q.x;
-        q.o.castShadow = !!z;
-      });
-      g.position.set(x === null ? -r.w / 2 : x, y2, z);
+    const E = base(0.5, 0.85, 1.9, 16773850, V(-5, 9, 14)), s = E.s, D2 = sums_default[n], t0 = SUM0 + n * 100, m = (c, o) => mat(c, { roughness: 0.9, metalness: 0, ...o }), gold = m(15248172), amber = m(9061640), cream = m(16183266), navy = m(1583710, { roughness: 0.55 }), rim = mat(14460474, { metalness: 0.55, roughness: 0.42 }), K = 0.43, LH = 0.56, BW = 9, N = D2.rows.length, wide = (q) => [...q].reduce((a, c) => a + caladea_bold_default.glyphs[c].ha / caladea_bold_default.resolution + 0.012, 0) * K, MW = BW - 1.95;
+    s.background = new three_module_exports.Color(SCOL[n][0]);
+    const tone = (k) => new three_module_exports.MeshBasicMaterial({ color: new three_module_exports.Color(SCOL[n][0]).multiplyScalar(k) }), flat2 = (o) => {
+      o.castShadow = o.receiveShadow = false;
+      return o;
+    }, C0 = new three_module_exports.Group();
+    s.add(C0);
+    C0.position.set(2.6, 0.4, -9);
+    flat2(add(C0, new three_module_exports.CircleGeometry(8.4, 96), tone(0.86), V(0, 0, -1)));
+    flat2(add(C0, new three_module_exports.CircleGeometry(4.7, 96), new three_module_exports.MeshBasicMaterial({ color: new three_module_exports.Color(SCOL[n][1]).multiplyScalar(0.92) })));
+    const rings = [[5.6, 0.05], [6.6, 0.09], [7.7, 0.05]].map(([r, w], i) => {
+      const g = new three_module_exports.Group(), q = flat2(add(g, new three_module_exports.TorusGeometry(r, w, 12, 160, i === 1 ? 4.4 : 6.2832), rim));
+      const b = flat2(add(g, new three_module_exports.SphereGeometry(0.24 + i * 0.06, 32, 20), [cream, TINT[n % 4], rim][i]));
+      b.position.set(r, 0, 0);
+      g.position.copy(C0.position);
       s.add(g);
-      return r.L;
-    }, ttl = line(`${n + 1}. ${D2.title}`, 0.62, null, 2.14, gold, amber, 0.02), W3 = [];
-    let y = CY + (nl * LH + (rows.length - 1) * gap) / 2 - LH / 2;
-    rows.forEach((L2, i) => {
-      const dot = add(s, SPH3, gold, V(X - 0.42, y, -0.02));
-      dot.castShadow = false;
-      W3.push({ o: dot, k: 0.085, t: D2.t[i] });
-      let j = 0;
-      for (const q of L2) {
-        line(q, K, X, y, cream, cream, -0.06).forEach(({ o }) => W3.push({ o, k: K, t: D2.t[i] + 0.03 * j++, f: 1 }));
-        y -= LH;
-      }
-      y -= gap;
+      return g;
     });
-    return { s, dof: 1e-5, up(TT) {
+    const orbs = Array.from({ length: 16 }, (_, i) => {
+      const a = i * 2.399, r = 4.4 + i % 5 * 0.9, o = flat2(add(s, SPH3, [rim, cream, TINT[(n + i) % 4], TINT[(n + i + 2) % 4]][i % 4], V(Math.cos(a) * r * 1.5, Math.sin(a) * r * 0.75, -3.4 - i % 4 * 1.1)));
+      o.scale.setScalar(0.09 + i % 3 * 0.07);
+      return { o, p: o.position.clone(), a };
+    }), dd = dust(s, 90, V(16, 9, 5), 16769704, 0.045);
+    const plate = (w, h, r, d, bv) => {
+      const q = new three_module_exports.Shape(), x = w / 2 - bv, y2 = h / 2 - bv;
+      q.moveTo(-x + r, -y2);
+      q.lineTo(x - r, -y2);
+      q.absarc(x - r, -y2 + r, r, -Math.PI / 2, 0);
+      q.lineTo(x, y2 - r);
+      q.absarc(x - r, y2 - r, r, 0, Math.PI / 2);
+      q.lineTo(-x + r, y2);
+      q.absarc(-x + r, y2 - r, r, Math.PI / 2, Math.PI);
+      q.lineTo(-x, -y2 + r);
+      q.absarc(-x + r, -y2 + r, r, Math.PI, Math.PI * 1.5);
+      const e = new three_module_exports.ExtrudeGeometry(q, { depth: d, curveSegments: 20, bevelEnabled: true, bevelThickness: bv, bevelSize: bv, bevelSegments: 5 });
+      e.translate(0, 0, -d - bv);
+      return e;
+    };
+    const rows = D2.rows.map((r) => {
+      if (wide(r) <= MW) return [r];
+      const w = r.split(" ");
+      let best, d = 1e9;
+      for (let i = 1; i < w.length; i++) {
+        const p = [w.slice(0, i).join(" "), w.slice(i).join(" ")], e = Math.abs(wide(p[0]) - wide(p[1])) + (/[,>]$/.test(p[0]) ? 0 : 4);
+        if (e < d && Math.max(wide(p[0]), wide(p[1])) < MW) {
+          d = e;
+          best = p;
+        }
+      }
+      return best;
+    });
+    const nl = rows.reduce((a, r) => a + r.length, 0), room = 4.3, pad = Math.min(0.56, (room - nl * LH) / N - 0.16), gap = Math.min(0.26, (room - nl * LH - N * pad) / Math.max(1, N - 1)), tot = nl * LH + N * pad + (N - 1) * gap;
+    let y = -0.46 + tot / 2;
+    const R3 = rows.map((L2, i) => {
+      const h = L2.length * LH + pad, g = new three_module_exports.Group(), W3 = [];
+      s.add(g);
+      add(g, plate(BW, h, Math.min(0.34, h * 0.32), 0.16, 0.05), rim, V(0, 0, -0.06));
+      add(g, plate(BW - 0.16, h - 0.16, Math.min(0.28, h * 0.28), 0.12, 0.03), navy, V(0, 0, 0));
+      const c = new three_module_exports.Group(), cr = Math.min(0.5, h * 0.43);
+      c.position.set(-BW / 2 + 0.86, 0, 0.12);
+      g.add(c);
+      add(c, new three_module_exports.CylinderGeometry(cr, cr, 0.14, 56), rim, null, V(Math.PI / 2, 0, 0));
+      for (const z of [0.075, -0.075]) {
+        add(c, new three_module_exports.CylinderGeometry(cr * 0.86, cr * 0.86, 0.02, 56), TINT[(n + i) % 4], V(0, 0, z), V(Math.PI / 2, 0, 0));
+      }
+      const ic = ico(D2.icons[i], cream);
+      ic.scale.set(cr * 1.05, cr * 1.05, cr * 0.9);
+      ic.position.z = 0.13;
+      c.add(ic);
+      let j = 0, wd = 0;
+      const WT = D2.words && D2.words[0] === i ? D2.words[1] : null;
+      L2.forEach((q, k) => {
+        const t = new three_module_exports.Group(), r = letters(t, q, K, cream, cream);
+        t.position.set(-BW / 2 + 1.62, ((L2.length - 1) / 2 - k) * LH - 0.01, 0.07);
+        g.add(t);
+        let z = 0;
+        if (k) wd++;
+        r.L.forEach(({ o, x }) => {
+          while (q[z] === " ") {
+            if (q[z + 1] !== ">") wd++;
+            z++;
+          }
+          z++;
+          o.position.x = x;
+          o.castShadow = false;
+          if (WT) {
+            const v = Math.min(wd, 4);
+            if (W3.w !== v) {
+              W3.w = v;
+              j = 0;
+            }
+            W3.push({ o, j: j++, at: WT[v] });
+          } else W3.push({ o, j: j++ });
+        });
+      });
+      const Y = y - h / 2;
+      y -= h + gap;
+      return { g, c, W3, t: D2.t[i] - 0.15, Y, d: i % 2 ? 1 : -1 };
+    });
+    const tg = new three_module_exports.Group(), tl = letters(tg, `${n + 1}. ${D2.title}`, 0.62, gold, amber);
+    tg.position.set(-tl.w / 2, 2.2, 0.1);
+    s.add(tg);
+    const last = D2.t[N - 1], wv = Math.min(last + 2.1, D2.dur - 1.9);
+    const view = (w) => w / 2 / Math.tan(cam.fov * Math.PI / 360), cams = [[0, -3.4, 1.5, view(3.6), -0.7, 1.7, 0], [1.3, -1.6, 1, view(4.5), 0, 0.75, 0]];
+    R3.forEach((r, i) => {
+      const p = cams[cams.length - 1][0], a = Math.max(p + 0.05, r.t - 0.5), z = r.t + 0.5;
+      if (z < p + 0.3) return;
+      cams.push([a, ...cams[cams.length - 1].slice(1)].map((v, k) => k === 1 ? v * 0.8 : v), [z, r.d * -1.25, r.Y * 0.4 + 0.45, view(5.45), 0, r.Y * 0.06 + 0.06, 0]);
+    });
+    cams.push([Math.max(last + 1.3, cams[cams.length - 1][0] + 0.1), ...cams[cams.length - 1].slice(1)], [Math.min(last + 2.7, D2.dur - 0.9), 0.15, 0.05, view(5.5), 0, 0, 0], [D2.dur, -0.15, 0, view(5.42), 0, 0, 0]);
+    return { s, dof: 6e-5, up(TT) {
       const T = TT - t0;
-      ttl.forEach((q, i) => {
-        const a = back(T, 0.25 + i * 0.02, 0.5);
-        q.o.visible = a > 0;
-        q.o.rotation.y = (1 - a) * -1.6;
-        q.o.scale.setScalar(q.size * Math.max(1e-3, a));
+      dd(T);
+      rings.forEach((g, i) => g.rotation.set(0.25 * Math.sin(T * 0.3 + i), 0.35 * Math.sin(T * 0.23 + i * 2), T * [0.35, -0.22, 0.16][i] + i * 2));
+      C0.scale.setScalar(0.6 + 0.4 * back(T, 0, 1.1));
+      orbs.forEach(({ o, p, a }) => o.position.set(p.x + Math.sin(T * 0.5 + a) * 0.3, p.y + Math.sin(T * 0.7 + a * 2) * 0.35, p.z));
+      tl.L.forEach((q, i) => {
+        const u = cl((T - 0.2 - i * 0.035) / 0.5), a = back(T, 0.2 + i * 0.035, 0.6), w = Math.exp(-(((T - wv - i * 0.03) / 0.14) ** 2));
+        q.o.visible = u > 0;
+        q.o.position.set(q.x, (1 - a) * 1.4 + w * 0.09, (1 - a) * 3.2);
+        q.o.rotation.set((1 - a) * 2.2, (1 - a) * -1.4, 0);
+        q.o.scale.setScalar(q.size * (1 + w * 0.08));
       });
-      W3.forEach(({ o, k, t, f }) => {
-        const a = back(T, t, 0.3);
-        o.visible = a > 0;
-        const q = Math.max(1e-3, k * a);
-        o.scale.set(q, q, f ? q * 0.3 : q);
+      R3.forEach(({ g, c, W3, t, Y, d }, i) => {
+        const a = back(T, t, 0.7), e = sm(T, t + 0.75, t + 1.45), w = Math.exp(-(((T - wv - 0.45 - i * 0.14) / 0.2) ** 2));
+        g.visible = T > t;
+        if (!g.visible) return;
+        g.position.set((1 - a) * d * 7, Y + (1 - a) * -1.2, lerp2(0.3, 0, e) + (1 - a) * 2.5 + w * 0.16 + Math.sin(T * 1.1 + i) * 0.015);
+        g.rotation.set((1 - a) * -0.9, (1 - a) * d * -1.7 + (1 - e) * d * 0.1 + w * 0.05 * d, (1 - a) * d * 0.25);
+        const sp2 = sm(T, t + 0.1, t + 1.1), s2 = sm(T, wv + 0.35 + i * 0.14, wv + 1.15 + i * 0.14);
+        c.rotation.y = (1 - sp2) * -9.42 + s2 * 6.2832;
+        c.position.z = 0.12 + Math.abs(Math.sin(c.rotation.y)) * 0.5;
+        W3.forEach(({ o, j, at: at2 }) => {
+          const q = back(T, (at2 || t + 0.32) + j * 0.018, 0.34), b = Math.max(1e-3, q);
+          o.visible = q > 0;
+          o.scale.set(K * b, K * b, K * 0.4 * b);
+          o.position.y = (1 - q) * -0.3;
+          o.position.z = (1 - cl(q)) * 0.5;
+          o.rotation.x = (1 - q) * 1.3;
+        });
       });
-      const z = lerp2(1, 0.97, sm(T, 0, D2.dur)), d = 5.5 * z / 2 / Math.tan(cam.fov * Math.PI / 360);
-      camera(cam, T, [[0, 0, 0, d, 0, 0, 0]], 0);
+      camera(cam, T, cams, 0.15);
       return V(0, 0, 0);
     } };
   };
-  var SPH3 = new three_module_exports.SphereGeometry(1, 24, 18);
   var composer = new EffectComposer(R, new three_module_exports.WebGLRenderTarget(W, H, { samples: 4, type: three_module_exports.HalfFloatType }));
   var PR = window.PR || 1;
   R.setPixelRatio(PR);
