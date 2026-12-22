@@ -50334,27 +50334,64 @@ void main() {
     };
   };
   var cards3D = (s) => {
-    const g = new three_module_exports.Group(), n = CR.length, RH = Math.min(0.42, 2.86 / n), CW = 3.8, CH = RH * 0.86, X0 = 2.78, NW = 0.42, wide = (q) => [...q].reduce((a, c) => a + caladea_bold_default.glyphs[c].ha / caladea_bold_default.resolution + 0.012, 0), sz = Math.min(CH * 0.8, (CW - NW - 0.36) / Math.max(...CR.map(wide)));
-    const m = (c) => mat(c, { roughness: 0.95, metalness: 0 }), paper = m(15327439), navy = m(1321052), gold = m(14260764), amber = m(9061640), rb = (w, h, d, r) => new RoundedBoxGeometry(w, h, d, 4, r), top = (0.46 + n * RH) / 2 + 1.66;
+    const g = new three_module_exports.Group(), n = CR.length, RH = Math.min(0.42, 2.86 / n), CW = 3.8, CH = RH * 0.86, X0 = 2.78, NW = 0.42, wide = (q) => [...q].reduce((a, c) => a + caladea_bold_default.glyphs[c].ha / caladea_bold_default.resolution + 0.012, 0), sz = Math.min(CH * 0.76, (CW - NW - 0.42) / Math.max(...CR.map(wide)));
+    const m = (c, o) => mat(c, { roughness: 0.95, metalness: 0, ...o }), paper = m(15722198), navy = m(1321052), gold = m(14260764), amber = m(9061640), cream = m(15985369), top = (0.46 + n * RH) / 2 + 1.66, STY = window.CSTY || 2;
+    const plate = (w, h, r, d) => {
+      const q = new three_module_exports.Shape(), x = w / 2 - 0.012, y = h / 2 - 0.012;
+      r = Math.min(r, y);
+      q.moveTo(-x + r, -y);
+      q.lineTo(x - r, -y);
+      q.absarc(x - r, -y + r, r, -Math.PI / 2, 0);
+      q.lineTo(x, y - r);
+      q.absarc(x - r, y - r, r, 0, Math.PI / 2);
+      q.lineTo(-x + r, y);
+      q.absarc(-x + r, y - r, r, Math.PI / 2, Math.PI);
+      q.lineTo(-x, -y + r);
+      q.absarc(-x + r, -y + r, r, Math.PI, Math.PI * 1.5);
+      const e = new three_module_exports.ExtrudeGeometry(q, { depth: d, curveSegments: 20, bevelEnabled: true, bevelThickness: 0.012, bevelSize: 0.012, bevelSegments: 4 });
+      e.translate(0, 0, -d / 2);
+      return e;
+    };
+    const disc = (c, r, z, mt) => {
+      const o = add(c, new three_module_exports.CylinderGeometry(r, r, 0.06, 48), mt, V(-CW / 2 + 0.2, 0, z), V(Math.PI / 2, 0, 0));
+      return o;
+    };
     const ttl = new three_module_exports.Group(), tl = letters(ttl, CREDITS_TITLE, 0.36, gold, amber);
     ttl.position.set(X0 - tl.w / 2, top - 0.17, -0.1);
     s.add(ttl);
-    const line = (c, str, k, x, a, b) => {
-      const t = new three_module_exports.Group(), r = letters(t, str, k, a, b);
-      r.L.forEach((z) => {
-        z.o.position.x = z.x;
-        z.o.scale.set(k, k, k * 0.3);
-        z.o.castShadow = false;
+    const line = (c, str, k, x, mt, z = 0.05) => {
+      const t = new three_module_exports.Group(), r = letters(t, str, k, mt, mt);
+      r.L.forEach((q) => {
+        q.o.position.x = q.x;
+        q.o.scale.set(k, k, k * 0.3);
+        q.o.castShadow = false;
       });
-      t.position.set(x(r.w), -k * 0.02, 0.042);
+      t.position.set(x(r.w), -k * 0.02, z);
       c.add(t);
     };
+    const tint2 = [14239535, 14706218, 14256666, 12076412, 9063616, 5918920, 3105484, 2390200, 1920922];
     const cs = CR.map((q, i) => {
-      const c = new three_module_exports.Group();
-      add(c, rb(CW, CH, 0.07, 0.03), paper);
-      add(c, rb(NW, CH, 0.082, 0.03), navy, V(-CW / 2 + NW / 2));
-      line(c, String(i + 1), sz * 1.08, (w) => -CW / 2 + NW / 2 - w / 2, gold, gold);
-      line(c, q, sz, () => -CW / 2 + NW + 0.18, navy, navy);
+      const c = new three_module_exports.Group(), num3 = String(i + 1), mid = (w) => -CW / 2 + 0.2 - w / 2, nx = () => -CW / 2 + 0.56;
+      if (STY === 1) {
+        add(c, plate(CW, CH, 9, 0.05), paper);
+        disc(c, CH * 0.55, 0.05, gold);
+        disc(c, CH * 0.46, 0.065, navy);
+        line(c, num3, sz * 0.88, mid, cream, 0.105);
+        line(c, q, sz, nx, navy);
+      }
+      if (STY === 2) {
+        add(c, plate(CW, CH, 9, 0.04), gold);
+        add(c, plate(CW - 0.035, CH - 0.035, 9, 0.06), navy);
+        disc(c, CH * 0.55, 0.05, gold);
+        line(c, num3, sz * 1.02, mid, navy, 0.09);
+        line(c, q, sz, nx, cream, 0.055);
+      }
+      if (STY === 3) {
+        add(c, plate(CW, CH, 9, 0.06), m(tint2[i % tint2.length]));
+        disc(c, CH * 0.54, 0.05, cream);
+        line(c, num3, sz * 1, mid, m(tint2[i % tint2.length]), 0.09);
+        line(c, q, sz, nx, cream, 0.055);
+      }
       g.add(c);
       return { c, t: CT + 0.9 + i * CS, x: X0, y: top - 0.46 - (i + 0.5) * RH };
     });
