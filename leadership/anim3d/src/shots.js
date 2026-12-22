@@ -114,3 +114,6 @@ const smp = [["office", 18, 303.07, "whip", [[304.35, 306.95, "|PRIORITIES|", "t
 const TR = ["whip", "slide", "push", "whip", "dip", "slide"];
 const mapEnd = { 6: 67.5, 31: 511.27, 38: 660.69, 45: 805.19, 61: 1061.63, 68: 1192.67, 75: 1315.29 };
 export const SHOTS = [...Object.entries(S).map(([k, s], i) => ({ id: +k, tr: +k === 6 || mapEnd[k] || [13, 54].includes(+k) ? "iris" : TR[i % 6], at: mapEnd[k] ?? at(+k), ...s })), ...raw, ...smp, { id: 90, sc: "peek", at: 1620, tr: "none", tx: [] }].sort((a, b) => a.at - b.at);
+
+// closing credits, in order: [name, role]
+export const CREDITS = [["Name One", "Prepared by"], ["Name Two", "Voice Over"], ["Name Three", "Supervised by"]];
