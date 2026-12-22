@@ -49,6 +49,8 @@ for k in (0,.09): thud(1621.03+k,.12,240)
 whoosh(1621.65,.16,.55,300,3200); tone(1621.5,170,.07,.5,4,slide=700); tone(1621.75,420,.06,.4,7,slide=900)
 tone(1622.3,620,.03,.18,10,slide=500); tone(1622.9,760,.03,.18,10,slide=-500)
 bell(1624.42,.075,(1318.5,1975.5,2637)); tone(1624.4,1500,.03,.15,18,slide=3000)
+for k,t in enumerate((1621.9,1622.45,1623.05,1623.6,1624.15,1625.0)):   # distant fireworks behind the hero
+    thud(t,.1,70); x=T(.7); put(norm(bp(rng.standard_normal(len(x)),1800,7000)*(rng.random(len(x))>.9))*np.exp(-x*5),t+.12,.035,[-.6,.5,-.2,.7,-.5,.3][k])
 whoosh(1625.65,.16,.45,300,2600); tone(1625.5,600,.05,.3,6,slide=-1300); thud(1625.82,.32,90)
 out*=.9/max(.9,np.abs(out).max())
 with wave.open(H+'/sfx.wav','wb') as f: f.setnchannels(2); f.setsampwidth(2); f.setframerate(SR); f.writeframes((out*32767).astype('<i2').tobytes())
