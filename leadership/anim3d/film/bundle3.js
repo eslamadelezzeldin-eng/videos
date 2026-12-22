@@ -50450,19 +50450,6 @@ void main() {
         q.position.x = X0 + (1 - a) * 4.5 + (1 - u) * 5;
         q.rotation.y = (1 - a) * 0.5;
       });
-      const h = new three_module_exports.Group(), bk2 = [12076335, 2062960, 11050892, 3104688, 11566110].map((x) => m(x));
-      add(h, new three_module_exports.BoxGeometry(1.9, 3.7, 0.06), m(5911062), V(0, 0, -0.25));
-      for (const x of [-0.95, 0.95]) add(h, rb(0.1, 3.75, 0.5, 0.02), WOOD, V(x, 0, 0));
-      for (let r = 0; r < 5; r++) {
-        add(h, rb(1.9, 0.08, 0.5, 0.02), WOOD, V(0, -1.85 + r * 0.92, 0));
-        if (r < 4) for (let k = 0; k < 9; k++) add(h, new three_module_exports.BoxGeometry(0.17, 0.62 + (k * 3 + r) % 4 * 0.05, 0.36), bk2[(k + r * 2) % 5], V(-0.8 + k * 0.2, -1.5 + r * 0.92 + (k * 3 + r) % 4 * 0.025, 0.02));
-      }
-      h.position.set(-0.2, 1.78, -0.75);
-      s.add(h);
-      deco.push((a, u) => {
-        h.visible = a > 1e-3 && u > 1e-3;
-        h.position.x = -0.2 - (1 - a) * 3 - (1 - u) * 3;
-      });
     }
     if (STY === 5) for (let i = 0; i < n; i++) add(s, new three_module_exports.SphereGeometry(0.06, 24, 16), i <= 4 ? gold : paper, V(2.72 + (i - (n - 1) / 2) * 0.24, 0.55, 0));
     if (STY === 6) for (const x of [X0 - CW * 0.38, X0 + CW * 0.38]) add(s, new three_module_exports.CylinderGeometry(0.05, 0.05, 6, 24), wood[1], V(x, 0, -0.27));
