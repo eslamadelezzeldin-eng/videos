@@ -1,6 +1,7 @@
 // story kit: materials, posable people, props, camera keys (all driven by absolute narration time)
 import * as THREE from "three";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
+import { SVGLoader } from "three/examples/jsm/loaders/SVGLoader.js";
 export { THREE, RoundedBoxGeometry };
 export const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), lerp = (a, b, t) => a + (b - a) * t;
 export const sm = (T, a, b) => { const x = cl((T - a) / (b - a)); return x * x * (3 - 2 * x); };
@@ -57,3 +58,6 @@ export function dust(g, n, box, color = 0xffe2a8, size = 0.05) { const b = Array
 // camera keys: [t, px,py,pz, lx,ly,lz, focusDistanceOffset?, roll?]; eased between keys, with a light handheld drift
 export function camera(cam, T, keys, shake = 0.5) { let a = keys[0], b = keys[0]; for (const k of keys) { if (T >= k[0]) { a = b = k; } else { b = k; break; } } const e = a === b ? 0 : sm(T, a[0], b[0]), q = a.map((v, i) => lerp(v, b[i], e));
   cam.position.set(q[1] + Math.sin(T * 0.9) * 0.05 * shake, q[2] + Math.sin(T * 1.3 + 1) * 0.035 * shake, q[3]); cam.lookAt(q[4], q[5], q[6]); cam.rotateZ((q[7] || 0) + Math.sin(T * 0.7) * 0.003 * shake); }
+const IG = {}; export function ico(name, m = GOLD) { // extruded 3D icon, 1 unit tall, centred
+  if (!IG[name]) { if (!window.ICONS[name]) throw new Error("no icon " + name); const g = new THREE.ExtrudeGeometry(new SVGLoader().parse(window.ICONS[name]).paths.flatMap((p) => SVGLoader.createShapes(p)), { depth: 80, bevelEnabled: true, bevelThickness: 12, bevelSize: 6, bevelSegments: 2, curveSegments: 6 }); g.computeBoundingBox(); const b = g.boundingBox, c = b.getCenter(V()), z = b.getSize(V()), k = 1 / Math.max(z.x, z.y); g.translate(-c.x, -c.y, -c.z); g.scale(k, -k, k); const ix = g.index; if (!ix) { const p = g.attributes.position.array, n = p.length / 9; for (let i = 0; i < n; i++) for (let j = 0; j < 3; j++) { const u = i * 9 + 3 + j, v = i * 9 + 6 + j, t = p[u]; p[u] = p[v]; p[v] = t; } } g.computeVertexNormals(); IG[name] = g; }
+  const o = new THREE.Group(); add(o, IG[name], m); return o; }
