@@ -101,7 +101,7 @@ const SC = {
     person(s, { at: V(X(2) - 0.35, top(2) + 0.02, 0.6), ry: 1.05, s: 1.28, body: TEAL, bun: true, j: { eR: V(0.2, 1.38, 0.36), hR: V(0.02, 1.5, 0.8), kR: V(0.14, 0.58, 0.34), fR: V(0.14, 0.3, 0.3), hL: V(-0.4, 0.86, -0.18), eL: V(-0.36, 1.1, -0.12) } });
     person(s, { at: V(X(1) - 0.2, top(1) + 0.02, 0.4), ry: 0.9, s: 1.2, body: M(0x8a6fd0), j: { kR: V(0.13, 0.5, 0.24), fR: V(0.13, 0.12, 0.26), hR: V(0.34, 0.95, 0.26), hL: V(-0.36, 0.9, -0.2) } });
     person(s, { at: V(X(0), top(0) + 0.02, 0.4), ry: 0.8, s: 1.15, body: IVORY, j: { eR: V(0.42, 1.5), hR: V(0.4, 1.88) } });
-    flag(s, V(X(4) + 0.2, top(4), 0.2), 1.05, CORAL); cloud(s, V(-5.4, 3.7, -5), 1); cloud(s, V(1.4, 4.5, -6), 0.95);
+    flag(s, V(X(4) + 0.2, top(4), 0.2), 1.05, CORAL);
   },
 };
 window.draw = (k) => { const s = new THREE.Scene(), cam = new THREE.PerspectiveCamera(36, W / H, 0.1, 200); s.environment = env; s.environmentIntensity = 0.45; seed = 7;
