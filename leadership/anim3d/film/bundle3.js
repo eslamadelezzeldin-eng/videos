@@ -49889,9 +49889,9 @@ void main() {
       ],
       title: "INFLUENCE",
       rows: [
-        "Leadership is influence, not a title",
-        "Position > Permission > Production > People > Personhood",
-        "Higher level, easier leadership"
+        "Leadership is |influence,| not a title",
+        "Position > Permission > Production > People > |Personhood|",
+        "Higher level, |easier| leadership"
       ],
       t: [
         2.98,
@@ -49912,9 +49912,9 @@ void main() {
       words: null,
       title: "PRIORITIES",
       rows: [
-        "20% of priorities = 80% of results",
-        "Protect your top 3 tasks",
-        "Delegate the rest"
+        "20% of priorities = |80%| of results",
+        "Protect your |top 3| tasks",
+        "|Delegate| the rest"
       ],
       t: [
         5.55,
@@ -49935,9 +49935,9 @@ void main() {
       words: null,
       title: "INTEGRITY & CHANGE",
       rows: [
-        "Words = Actions",
-        "Trust comes first",
-        "Show the benefit, share the ownership"
+        "Words = |Actions|",
+        "|Trust| comes first",
+        "Show the |benefit,| share the |ownership|"
       ],
       t: [
         2.94,
@@ -49958,9 +49958,9 @@ void main() {
       words: null,
       title: "PROBLEMS & ATTITUDE",
       rows: [
-        "See it early",
-        "Solve the cause, not the symptom",
-        "Attitude is a choice, and it spreads"
+        "See it |early|",
+        "Solve the |cause,| not the symptom",
+        "Attitude is a |choice,| and it |spreads|"
       ],
       t: [
         3.41,
@@ -49981,9 +49981,9 @@ void main() {
       words: null,
       title: "PEOPLE & VISION",
       rows: [
-        "Everyone wants to feel worthwhile",
-        "Build people, don't use them",
-        "See it, pursue it, share it"
+        "Everyone wants to feel |worthwhile|",
+        "|Build| people, don't use them",
+        "See it, pursue it, |share it|"
       ],
       t: [
         5.76,
@@ -50004,9 +50004,9 @@ void main() {
       words: null,
       title: "DISCIPLINE & TEAM",
       rows: [
-        "Start with yourself, start small, start now",
-        "Do right, then feel good",
-        "Choose your team with care"
+        "Start with yourself, start small, |start now|",
+        "|Do right,| then feel good",
+        "Choose your team |with care|"
       ],
       t: [
         6.34,
@@ -50027,9 +50027,9 @@ void main() {
       words: null,
       title: "RAISING LEADERS",
       rows: [
-        "No success without a successor",
-        "Be a thermostat, not a thermometer",
-        "Reward results over titles"
+        "No success without a |successor|",
+        "Be a |thermostat,| not a thermometer",
+        "Reward |results| over titles"
       ],
       t: [
         3.2,
@@ -50050,9 +50050,9 @@ void main() {
       words: null,
       title: "CHOOSE & NURTURE",
       rows: [
-        "Don't hire in a hurry",
-        "Character and attitude first",
-        "Trust, time, encouragement, security"
+        "Don't hire in a |hurry|",
+        "|Character| and |attitude| first",
+        "|Trust,| time, security"
       ],
       t: [
         7.42,
@@ -50082,9 +50082,9 @@ void main() {
       ],
       title: "EQUIP & DEVELOP",
       rows: [
-        "People learn by doing",
-        "Model > Mentor > Monitor > Motivate > Multiply",
-        "Nurture all, equip many, develop a few"
+        "People learn by |doing|",
+        "Model > Mentor > Monitor > Motivate > |Multiply|",
+        "Nurture all, equip many, |develop a few|"
       ],
       t: [
         2.94,
@@ -50105,10 +50105,10 @@ void main() {
       words: null,
       title: "DREAM TEAM & LEGACY",
       rows: [
-        "Team before self",
-        "A coach who delegates",
-        "Ask: what can I give?",
-        "Leave leaders behind you"
+        "|Team| before self",
+        "A coach who |delegates|",
+        "Ask: what can I |give?|",
+        "Leave |leaders| behind you"
       ],
       t: [
         2.75,
@@ -50887,151 +50887,119 @@ void main() {
   var SUM0 = 1e4;
   var INS = [12, 19, 30, 37, 44, 51, 59, 66, 73, 86];
   var SPH3 = new three_module_exports.SphereGeometry(1, 24, 18);
-  var SCOL = [[2068378, 15906650], [3500484, 15764061], [7167160, 15906650], [12146764, 16043914], [3116906, 15906650], [3894192, 15303274], [8018600, 7326141], [2068378, 15764061], [11559996, 16044172], [3500484, 15910758]];
-  var TINT = [CORAL, TEAL, PURPLE, BLUE];
   SC.sum = (n) => {
-    const E = base(0.5, 0.85, 1.9, 16773850, V(-5, 9, 14)), s = E.s, D2 = sums_default[n], t0 = SUM0 + n * 100, m = (c, o) => mat(c, { roughness: 0.9, metalness: 0, ...o }), gold = m(15248172), amber = m(9061640), cream = m(16183266), navy = m(1583710, { roughness: 0.55 }), rim = mat(14460474, { metalness: 0.55, roughness: 0.42 }), K = 0.43, LH = 0.56, BW = 9, N = D2.rows.length, wide = (q) => [...q].reduce((a, c) => a + caladea_bold_default.glyphs[c].ha / caladea_bold_default.resolution + 0.012, 0) * K, MW = BW - 1.95;
-    s.background = new three_module_exports.Color(SCOL[n][0]);
-    const tone = (k) => new three_module_exports.MeshBasicMaterial({ color: new three_module_exports.Color(SCOL[n][0]).multiplyScalar(k) }), flat2 = (o) => {
-      o.castShadow = o.receiveShadow = false;
-      return o;
-    }, C0 = new three_module_exports.Group();
-    s.add(C0);
-    C0.position.set(2.6, 0.4, -9);
-    flat2(add(C0, new three_module_exports.CircleGeometry(8.4, 96), tone(0.86), V(0, 0, -1)));
-    flat2(add(C0, new three_module_exports.CircleGeometry(4.7, 96), new three_module_exports.MeshBasicMaterial({ color: new three_module_exports.Color(SCOL[n][1]).multiplyScalar(0.92) })));
-    const rings = [[5.6, 0.05], [6.6, 0.09], [7.7, 0.05]].map(([r, w], i) => {
-      const g = new three_module_exports.Group(), q = flat2(add(g, new three_module_exports.TorusGeometry(r, w, 12, 160, i === 1 ? 4.4 : 6.2832), rim));
-      const b = flat2(add(g, new three_module_exports.SphereGeometry(0.24 + i * 0.06, 32, 20), [cream, TINT[n % 4], rim][i]));
-      b.position.set(r, 0, 0);
-      g.position.copy(C0.position);
-      s.add(g);
-      return g;
-    });
-    const orbs = Array.from({ length: 16 }, (_, i) => {
-      const a = i * 2.399, r = 4.4 + i % 5 * 0.9, o = flat2(add(s, SPH3, [rim, cream, TINT[(n + i) % 4], TINT[(n + i + 2) % 4]][i % 4], V(Math.cos(a) * r * 1.5, Math.sin(a) * r * 0.75, -3.4 - i % 4 * 1.1)));
-      o.scale.setScalar(0.09 + i % 3 * 0.07);
-      return { o, p: o.position.clone(), a };
-    }), dd = dust(s, 90, V(16, 9, 5), 16769704, 0.045);
-    const plate = (w, h, r, d, bv) => {
-      const q = new three_module_exports.Shape(), x = w / 2 - bv, y2 = h / 2 - bv;
-      q.moveTo(-x + r, -y2);
-      q.lineTo(x - r, -y2);
-      q.absarc(x - r, -y2 + r, r, -Math.PI / 2, 0);
-      q.lineTo(x, y2 - r);
-      q.absarc(x - r, y2 - r, r, 0, Math.PI / 2);
-      q.lineTo(-x + r, y2);
-      q.absarc(-x + r, y2 - r, r, Math.PI / 2, Math.PI);
-      q.lineTo(-x, -y2 + r);
-      q.absarc(-x + r, -y2 + r, r, Math.PI, Math.PI * 1.5);
-      const e = new three_module_exports.ExtrudeGeometry(q, { depth: d, curveSegments: 20, bevelEnabled: true, bevelThickness: bv, bevelSize: bv, bevelSegments: 5 });
-      e.translate(0, 0, -d - bv);
-      return e;
+    const E = base(0.42, 0.75, 1.6, 16773850, V(-3, 5, 14)), s = E.s, D2 = sums_default[n], t0 = SUM0 + n * 100, m = (c, o) => mat(c, { roughness: 0.8, metalness: 0, ...o }), white = m(15788766), side = m(990272), gold = m(16037939), amber = m(9391118), hi = m(16764751), N = D2.rows.length, VW = 5.5 * 16 / 9, view = (w) => w / 2 / Math.tan(36 * Math.PI / 360), DZ = view(5.5);
+    s.background = new three_module_exports.Color(1055550);
+    const em = (q) => [...q.replace(/\|/g, "")].reduce((a, c) => a + caladea_bold_default.glyphs[c].ha / caladea_bold_default.resolution + 0.012, 0), ease = (x) => 1 - (1 - cl(x)) ** 3, R2 = rnd;
+    const gapX = 0.2, SW = (VW - 0.5 - gapX * (N - 1)) / N, SHt = Math.min(3.95, SW * 1.32), COLS = [[1011560, 7329480], [11023140, 16752514], [5192358, 12035839], [1854886, 9091327]], KIND = n % 4;
+    const outline = (w, h) => {
+      const q = new three_module_exports.Shape(), x = w / 2, y = h / 2, poly = (P, r) => {
+        P.forEach((p, i) => {
+          const a = P[(i + P.length - 1) % P.length], b = P[(i + 1) % P.length], u = new three_module_exports.Vector2(a[0] - p[0], a[1] - p[1]).normalize(), v = new three_module_exports.Vector2(b[0] - p[0], b[1] - p[1]).normalize();
+          q[i ? "lineTo" : "moveTo"](p[0] + u.x * r, p[1] + u.y * r);
+          q.quadraticCurveTo(p[0], p[1], p[0] + v.x * r, p[1] + v.y * r);
+        });
+        q.closePath();
+      };
+      if (KIND === 0) poly([[-x, -y * 0.62], [0, -y], [x, -y * 0.62], [x, y * 0.62], [0, y], [-x, y * 0.62]], 0.2);
+      else if (KIND === 1) poly([[-x, -y * 0.68], [-x * 0.62, -y], [x * 0.62, -y], [x, -y * 0.68], [x, y * 0.68], [x * 0.62, y], [-x * 0.62, y], [-x, y * 0.68]], 0.16);
+      else if (KIND === 2) poly([[-x, -y * 0.58], [0, -y], [x, -y * 0.58], [x, y], [-x, y]], 0.24);
+      else poly([[-x, -y], [x, -y], [x, y], [-x, y]], 0.5);
+      return q;
     };
-    const rows = D2.rows.map((r) => {
-      if (wide(r) <= MW) return [r];
-      const w = r.split(" ");
-      let best, d = 1e9;
-      for (let i = 1; i < w.length; i++) {
-        const p = [w.slice(0, i).join(" "), w.slice(i).join(" ")], e = Math.abs(wide(p[0]) - wide(p[1])) + (/[,>]$/.test(p[0]) ? 0 : 4);
-        if (e < d && Math.max(wide(p[0]), wide(p[1])) < MW) {
-          d = e;
-          best = p;
-        }
+    const slab = (w, h, d, bv, mt) => {
+      const e = new three_module_exports.ExtrudeGeometry(outline(w, h), { depth: d, curveSegments: 14, bevelEnabled: true, bevelThickness: bv, bevelSize: bv, bevelOffset: -bv, bevelSegments: 5 });
+      e.translate(0, 0, -d - bv);
+      return new three_module_exports.Mesh(e, mt);
+    };
+    const split = (r, k) => {
+      if (r.includes(" > ")) return r.split(" > ");
+      const L2 = [""];
+      for (const w of r.split(" ")) {
+        const q = (L2[L2.length - 1] + " " + w).trim();
+        if (L2[L2.length - 1] && em(q) * k > SW * 0.84) L2.push(w);
+        else L2[L2.length - 1] = q;
       }
-      return best;
-    });
-    const nl = rows.reduce((a, r) => a + r.length, 0), room = 4.3, pad = Math.min(0.56, (room - nl * LH) / N - 0.16), gap = Math.min(0.26, (room - nl * LH - N * pad) / Math.max(1, N - 1)), tot = nl * LH + N * pad + (N - 1) * gap;
-    let y = -0.46 + tot / 2;
-    const R3 = rows.map((L2, i) => {
-      const h = L2.length * LH + pad, g = new three_module_exports.Group(), W3 = [];
+      return L2;
+    };
+    const inH = SHt * [0.66, 0.74, 0.68, 0.84][KIND];
+    const fit = (r) => {
+      let K = 0.52, L2;
+      for (; K > 0.3; K -= 0.01) {
+        L2 = split(r, K);
+        if (L2.length * K * 1.16 <= inH && L2.every((q) => em(q) * K <= SW * 0.86)) break;
+      }
+      return { L: L2, K };
+    }, rows = D2.rows.map(fit), slot = (i) => (i - (N - 1) / 2) * (SW + gapX);
+    const R3 = rows.map(({ L: L2, K }, i) => {
+      const LH = K * 1.16, g = new three_module_exports.Group(), body = new three_module_exports.Group(), [c0, c1] = COLS[(i + n) % 4], out = [];
       s.add(g);
-      add(g, plate(BW, h, Math.min(0.34, h * 0.32), 0.16, 0.05), rim, V(0, 0, -0.06));
-      add(g, plate(BW - 0.16, h - 0.16, Math.min(0.28, h * 0.28), 0.12, 0.03), navy, V(0, 0, 0));
-      const c = new three_module_exports.Group(), cr = Math.min(0.5, h * 0.43);
-      c.position.set(-BW / 2 + 0.86, 0, 0.12);
-      g.add(c);
-      add(c, new three_module_exports.CylinderGeometry(cr, cr, 0.14, 56), rim, null, V(Math.PI / 2, 0, 0));
-      for (const z of [0.075, -0.075]) {
-        add(c, new three_module_exports.CylinderGeometry(cr * 0.86, cr * 0.86, 0.02, 56), TINT[(n + i) % 4], V(0, 0, z), V(Math.PI / 2, 0, 0));
-      }
-      const ic = ico(D2.icons[i], cream);
-      ic.scale.set(cr * 1.05, cr * 1.05, cr * 0.9);
-      ic.position.z = 0.13;
-      c.add(ic);
-      let j = 0, wd = 0;
-      const WT = D2.words && D2.words[0] === i ? D2.words[1] : null;
+      g.add(body);
+      const rimM = m(c1, { roughness: 0.5 }), rim = slab(SW, SHt, 0.2, 0.05, rimM), face = slab(SW - 0.13, SHt - 0.13, 0.14, 0.03, m(c0, { roughness: 0.55 }));
+      face.position.z = 0.05;
+      body.add(rim, face);
+      [rim, face].forEach((o) => o.castShadow = o.receiveShadow = true);
+      const shine = new three_module_exports.Mesh(new three_module_exports.ShapeGeometry(outline(SW - 0.2, SHt - 0.2), 14), new three_module_exports.ShaderMaterial({ transparent: true, depthWrite: false, uniforms: { u: { value: -9 } }, vertexShader: "varying vec2 p;void main(){p=position.xy;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}", fragmentShader: "varying vec2 p;uniform float u;void main(){float d=p.x+p.y*.45-u;gl_FragColor=vec4(1.,.97,.88,.2*exp(-d*d*9.));}" }));
+      shine.position.z = 0.056;
+      shine.userData.noDepth = true;
+      body.add(shine);
+      let gd = false;
+      const oy = KIND === 2 ? SHt * 0.07 : 0;
       L2.forEach((q, k) => {
-        const t = new three_module_exports.Group(), r = letters(t, q, K, cream, cream);
-        t.position.set(-BW / 2 + 1.62, ((L2.length - 1) / 2 - k) * LH - 0.01, 0.07);
-        g.add(t);
-        let z = 0;
-        if (k) wd++;
-        r.L.forEach(({ o, x }) => {
-          while (q[z] === " ") {
-            if (q[z + 1] !== ">") wd++;
-            z++;
+        let x = -em(q) * K / 2;
+        for (const c of q) {
+          if (c === "|") {
+            gd = !gd;
+            continue;
           }
-          z++;
-          o.position.x = x;
-          o.castShadow = false;
-          if (WT) {
-            const v = Math.min(wd, 4);
-            if (W3.w !== v) {
-              W3.w = v;
-              j = 0;
-            }
-            W3.push({ o, j: j++, at: WT[v] });
-          } else W3.push({ o, j: j++ });
-        });
+          const ha = caladea_bold_default.glyphs[c].ha / caladea_bold_default.resolution;
+          if (c !== " ") {
+            const r = letters(g, c, K, gd ? hi : white, side).L[0];
+            r.o.scale.setScalar(K);
+            out.push({ o: r.o, x: x + ha * K / 2, y: oy + ((L2.length - 1) / 2 - k) * LH, k, r: [R2() - 0.5, R2() - 0.5, R2() - 0.5] });
+          }
+          x += (ha + 0.012) * K;
+        }
       });
-      const Y = y - h / 2;
-      y -= h + gap;
-      return { g, c, W3, t: D2.t[i] - 0.15, Y, d: i % 2 ? 1 : -1 };
+      const wt = D2.words && D2.words[0] === i ? D2.words[1] : null, t = D2.t[i] - 0.35, next = i < N - 1 ? D2.t[i + 1] - 0.55 : 1e9;
+      out.forEach((q, j) => {
+        q.t = wt ? wt[q.k] - 0.2 + out.filter((p) => p.k === q.k).indexOf(q) * 0.018 : t + 0.42 + j * 0.02;
+      });
+      let fx = 0;
+      for (let j = i; j < N; j++) fx += slot(j) / (N - i);
+      return { K, g, body, shine, out, t, fx, X: slot(i), go: i === N - 1 ? t + 1.7 : Math.max(t + 0.9, next), d: i % 2 ? 1 : -1 };
     });
-    const tg = new three_module_exports.Group(), tl = letters(tg, `${n + 1}. ${D2.title}`, 0.62, gold, amber);
-    tg.position.set(-tl.w / 2, 2.2, 0.1);
+    const tg = new three_module_exports.Group(), tl = letters(tg, `${n + 1}. ${D2.title}`, 0.66, gold, amber);
+    tg.position.set(-tl.w / 2, 2.14, 0.1);
     s.add(tg);
-    const last = D2.t[N - 1], wv = Math.min(last + 2.1, D2.dur - 1.9);
-    const view = (w) => w / 2 / Math.tan(cam.fov * Math.PI / 360), cams = [[0, -3.4, 1.5, view(3.6), -0.7, 1.7, 0], [1.3, -1.6, 1, view(4.5), 0, 0.75, 0]];
-    R3.forEach((r, i) => {
-      const p = cams[cams.length - 1][0], a = Math.max(p + 0.05, r.t - 0.5), z = r.t + 0.5;
-      if (z < p + 0.3) return;
-      cams.push([a, ...cams[cams.length - 1].slice(1)].map((v, k) => k === 1 ? v * 0.8 : v), [z, r.d * -1.25, r.Y * 0.4 + 0.45, view(5.45), 0, r.Y * 0.06 + 0.06, 0]);
-    });
-    cams.push([Math.max(last + 1.3, cams[cams.length - 1][0] + 0.1), ...cams[cams.length - 1].slice(1)], [Math.min(last + 2.7, D2.dur - 0.9), 0.15, 0.05, view(5.5), 0, 0, 0], [D2.dur, -0.15, 0, view(5.42), 0, 0, 0]);
-    return { s, dof: 6e-5, up(TT) {
+    const wv = Math.min(D2.t[N - 1] + 2.4, D2.dur - 1.6), Y0 = -0.42;
+    return { s, dof: 5e-5, up(TT) {
       const T = TT - t0;
-      dd(T);
-      rings.forEach((g, i) => g.rotation.set(0.25 * Math.sin(T * 0.3 + i), 0.35 * Math.sin(T * 0.23 + i * 2), T * [0.35, -0.22, 0.16][i] + i * 2));
-      C0.scale.setScalar(0.6 + 0.4 * back(T, 0, 1.1));
-      orbs.forEach(({ o, p, a }) => o.position.set(p.x + Math.sin(T * 0.5 + a) * 0.3, p.y + Math.sin(T * 0.7 + a * 2) * 0.35, p.z));
       tl.L.forEach((q, i) => {
-        const u = cl((T - 0.2 - i * 0.035) / 0.5), a = back(T, 0.2 + i * 0.035, 0.6), w = Math.exp(-(((T - wv - i * 0.03) / 0.14) ** 2));
+        const u = ease((T - 0.12 - i * 0.035) / 0.6), w = Math.exp(-(((T - wv - i * 0.025) / 0.13) ** 2)), sg = i % 2 ? 1 : -1;
         q.o.visible = u > 0;
-        q.o.position.set(q.x, (1 - a) * 1.4 + w * 0.09, (1 - a) * 3.2);
-        q.o.rotation.set((1 - a) * 2.2, (1 - a) * -1.4, 0);
-        q.o.scale.setScalar(q.size * (1 + w * 0.08));
+        q.o.position.set(lerp2(tl.w / 2 + (q.x - tl.w / 2) * 2.4, q.x, u), (1 - u) * sg * 2.4 + w * 0.08, (1 - u) * 6.5);
+        q.o.rotation.set((1 - u) * sg * 3.2, (1 - u) * 5, 0);
+        q.o.scale.setScalar(q.size * (1 + 0.08 * w));
       });
-      R3.forEach(({ g, c, W3, t, Y, d }, i) => {
-        const a = back(T, t, 0.7), e = sm(T, t + 0.75, t + 1.45), w = Math.exp(-(((T - wv - 0.45 - i * 0.14) / 0.2) ** 2));
-        g.visible = T > t;
+      R3.forEach(({ K, g, body, shine, out, t, fx, X, go, d }, i) => {
+        const a = back(T, t, 0.75), u = cl((T - t) / 0.75), mv = sm(T, go, go + 0.8), pw = Math.exp(-(((T - wv - 0.3 - i * 0.2) / 0.2) ** 2));
+        g.visible = u > 0;
         if (!g.visible) return;
-        g.position.set((1 - a) * d * 7, Y + (1 - a) * -1.2, lerp2(0.3, 0, e) + (1 - a) * 2.5 + w * 0.16 + Math.sin(T * 1.1 + i) * 0.015);
-        g.rotation.set((1 - a) * -0.9, (1 - a) * d * -1.7 + (1 - e) * d * 0.1 + w * 0.05 * d, (1 - a) * d * 0.25);
-        const sp2 = sm(T, t + 0.1, t + 1.1), s2 = sm(T, wv + 0.35 + i * 0.14, wv + 1.15 + i * 0.14);
-        c.rotation.y = (1 - sp2) * -9.42 + s2 * 6.2832;
-        c.position.z = 0.12 + Math.abs(Math.sin(c.rotation.y)) * 0.5;
-        W3.forEach(({ o, j, at: at2 }) => {
-          const q = back(T, (at2 || t + 0.32) + j * 0.018, 0.34), b = Math.max(1e-3, q);
-          o.visible = q > 0;
-          o.scale.set(K * b, K * b, K * 0.4 * b);
-          o.position.y = (1 - q) * -0.3;
-          o.position.z = (1 - cl(q)) * 0.5;
-          o.rotation.x = (1 - q) * 1.3;
+        const big = 1 - mv;
+        g.position.set(lerp2(fx, X, mv) + (1 - a) * d * 1.5, Y0 + Math.sin(T * 1.2 + i * 1.7) * 0.03, big * 0.7 + (1 - a) * -14 + Math.sin(mv * Math.PI) * 0.5 + pw * 0.3);
+        g.rotation.set((1 - a) * 1.2, (1 - a) * d * 6.2832 + Math.sin(mv * Math.PI) * -d * 0.45 + Math.sin(T * 0.8 + i) * 0.045 + pw * 0.12 * d, (1 - a) * d * 0.8);
+        shine.material.uniforms.u.value = lerp2(-3.6, 3.6, T < wv ? cl((T - t - 0.7) / 0.9) : cl((T - wv - 0.2 - i * 0.2) / 0.9));
+        out.forEach((q) => {
+          const e = ease((T - q.t) / 0.6), k = 1 - e;
+          q.o.visible = T > q.t;
+          q.o.position.set(q.x + q.r[0] * 6 * k, q.y + q.r[1] * 5 * k, 0.13 + (2.2 + q.r[2] * 2) * k);
+          q.o.rotation.set(q.r[0] * 9 * k, q.r[1] * 11 * k, q.r[2] * 6 * k);
+          q.o.scale.set(K, K, K * 0.45);
         });
       });
-      camera(cam, T, cams, 0.15);
+      const sw = 1 - sm(T, wv - 0.8, wv + 0.4);
+      camera(cam, T, [[0, Math.sin(T * 0.45) * 0.8 * sw, Math.sin(T * 0.6) * 0.25 * sw, DZ, 0, 0, 0]], 0);
       return V(0, 0, 0);
     } };
   };

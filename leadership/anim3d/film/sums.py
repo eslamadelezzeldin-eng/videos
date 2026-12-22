@@ -7,16 +7,16 @@ def sil(db,d):
 D=float(subprocess.check_output(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',F])); big=sil(-38,.9); assert len(big)==9
 lo=[0]+[b for a,b in big]; hi=[a for a,b in big]+[D]; small=[b for a,b in sil(-34,.12)]
 txt=[l[2:].strip() for l in open(H+'/../deliverables/Script_Chapter_Summaries.md') if l.startswith('> ')]
-P=[("INFLUENCE",[("القيادة هي","Leadership is influence, not a title"),("والتأثير ده","Position > Permission > Production > People > Personhood"),("وكل ما","Higher level, easier leadership")]),
-("PRIORITIES",[("عشرين","20% of priorities = 80% of results"),("فاختار","Protect your top 3 tasks"),("وفوّض","Delegate the rest")]),
-("INTEGRITY & CHANGE",[("الـ Integrity","Words = Actions"),("والثقة هي","Trust comes first"),("ووضّح","Show the benefit, share the ownership")]),
-("PROBLEMS & ATTITUDE",[("القائد بيشوف","See it early"),("وبيعالج","Solve the cause, not the symptom"),("والـ Attitude","Attitude is a choice, and it spreads")]),
-("PEOPLE & VISION",[("وكل إنسان","Everyone wants to feel worthwhile"),("فابني","Build people, don't use them"),("والقائد الحقيقي","See it, pursue it, share it")]),
-("DISCIPLINE & TEAM",[("ابدأ بنفسك","Start with yourself, start small, start now"),("اعمل الصح","Do right, then feel good"),("واختار","Choose your team with care")]),
-("RAISING LEADERS",[("مفيش","No success without a successor"),("فخليك","Be a thermostat, not a thermometer"),("واعمل","Reward results over titles")]),
-("CHOOSE & NURTURE",[("فمتتسرعش","Don't hire in a hurry"),("ودوّر","Character and attitude first"),("وبعد","Trust, time, encouragement, security")]),
-("EQUIP & DEVELOP",[("الناس بتتعلم","People learn by doing"),("والتدريب","Model > Mentor > Monitor > Motivate > Multiply"),("ارعى","Nurture all, equip many, develop a few")]),
-("DREAM TEAM & LEGACY",[("فريق","Team before self"),("والقائد فيه","A coach who delegates"),("اسأل","Ask: what can I give?"),("وخلّي","Leave leaders behind you")])]
+P=[("INFLUENCE",[("القيادة هي","Leadership is |influence,| not a title"),("والتأثير ده","Position > Permission > Production > People > |Personhood|"),("وكل ما","Higher level, |easier| leadership")]),
+("PRIORITIES",[("عشرين","20% of priorities = |80%| of results"),("فاختار","Protect your |top 3| tasks"),("وفوّض","|Delegate| the rest")]),
+("INTEGRITY & CHANGE",[("الـ Integrity","Words = |Actions|"),("والثقة هي","|Trust| comes first"),("ووضّح","Show the |benefit,| share the |ownership|")]),
+("PROBLEMS & ATTITUDE",[("القائد بيشوف","See it |early|"),("وبيعالج","Solve the |cause,| not the symptom"),("والـ Attitude","Attitude is a |choice,| and it |spreads|")]),
+("PEOPLE & VISION",[("وكل إنسان","Everyone wants to feel |worthwhile|"),("فابني","|Build| people, don't use them"),("والقائد الحقيقي","See it, pursue it, |share it|")]),
+("DISCIPLINE & TEAM",[("ابدأ بنفسك","Start with yourself, start small, |start now|"),("اعمل الصح","|Do right,| then feel good"),("واختار","Choose your team |with care|")]),
+("RAISING LEADERS",[("مفيش","No success without a |successor|"),("فخليك","Be a |thermostat,| not a thermometer"),("واعمل","Reward |results| over titles")]),
+("CHOOSE & NURTURE",[("فمتتسرعش","Don't hire in a |hurry|"),("ودوّر","|Character| and |attitude| first"),("وبعد","|Trust,| time, security")]),
+("EQUIP & DEVELOP",[("الناس بتتعلم","People learn by |doing|"),("والتدريب","Model > Mentor > Monitor > Motivate > |Multiply|"),("ارعى","Nurture all, equip many, |develop a few|")]),
+("DREAM TEAM & LEGACY",[("فريق","|Team| before self"),("والقائد فيه","A coach who |delegates|"),("اسأل","Ask: what can I |give?|"),("وخلّي","Leave |leaders| behind you")])]
 IC="FaUserFriends FaLayerGroup FaFeatherAlt|FaChartLine FaClipboardCheck FaHandsHelping|FaBalanceScale FaHandshake FaGift|FaBinoculars FaSearch FaSmile|FaHeart FaUserPlus FaMountain|FaWalking FaCheckCircle FaUserCheck|FaUserTie FaThermometerHalf FaTrophy|FaClock FaGem FaSeedling|FaTools FaRoute FaUsers|FaUsers FaKey FaGift FaSitemap".split('|')
 WT={0:(1,['بالمنصب','العلاقات','النتايج','تطوير الناس','الاحترام']),8:(1,['أعمل قدامك','نعمل مع','تعمل وأنا','تعمل لوحدك','تدرّب غيرك'])}   # lists revealed word by word as they are spoken
 out=[]; LEAD,TAIL=.9,1.6
