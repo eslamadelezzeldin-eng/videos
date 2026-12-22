@@ -4,7 +4,7 @@ from scipy.signal import resample_poly
 H=os.path.dirname(os.path.abspath(__file__)); E=json.load(open(H+'/events.json')); src=open(H+'/../story/sfx.py').read()
 a,b=src.split('# office\n'); END=json.load(open(H+'/log_meta.json'))[-1][1]; a=a.replace('A,B=303.07,363.9',f'A,B=0.0,{END}'); exec(a)
 exec(b.split('out*=')[0])                      # cues of the approved sample, at their own times
-S0,S1=303.0,363.9
+S0,S1=303.0,363.9; MU=1.0   # level of the closing music
 def cheer(t,g=.09,d=2.2):
     x=T(d); e=np.minimum(1,x*5)*np.exp(-x*1.3); put(norm(bp(rng.standard_normal(len(x)),500,2600))*e,t,g)
     for _ in range(26): put(norm(bp(rng.standard_normal(int(.03*SR)),900,3500))*np.exp(-T(.03)*120),t+rng.random()*1.5,g*.5,float(rng.random()*1.2-.6))
@@ -41,19 +41,19 @@ for q in E[key]:
     if k not in BED or S0<=t0<S1-.5: continue
     lo,hi,g=BED[k]; bed(t0,t1+.3,lo,hi,g,.22,.5); n_b+=1
     if k=='birds': birds(t0,t1)
-# the ending: a small closing tune, the circle closes, then the hero opens the black screen, winks and shuts it
-for t,nn in ((1614.7,(0,4,7)),(1615.7,(5,9,12)),(1616.7,(7,11,14)),(1617.7,(12,16,19))):
-    for k,m in enumerate(nn): tone(t+k*.16,392*2**(m/12),.05,1.5,3)
+# the ending: the circle closes, then the hero opens the black screen, winks and shuts it
 tone(1617.95,900,.045,.75,2,slide=-900); whoosh(1618.4,.09,.8); tone(1619.45,520,.05,.25,9,slide=-1300); thud(1619.72,.16,110)
 for k in (0,.09): thud(1621.03+k,.12,240)
 whoosh(1621.65,.16,.55,300,3200); tone(1621.5,170,.07,.5,4,slide=700); tone(1621.75,420,.06,.4,7,slide=900)
 tone(1622.3,620,.03,.18,10,slide=500); tone(1622.9,760,.03,.18,10,slide=-500)
-CE=END-4; WK=CE+1.15; SH=CE+2.3   # credits: pull back, one soft chime per name, return, wink, shut
+CE=END-4; WK=CE+1.15; SH=CE+2.3   # credits: pull back, one card per bar, return, wink, shut
 whoosh(1623.8,.12,.9,200,1800)
-for k in range(round((CE-1623.3-2.5)/1.5)): t=1624.2+k*1.5; whoosh(t+.05,.05,.35); tone(t+.08,523.25*2**([0,4,7,12,16,19,24][k%7]/12),.055,1.1,4)
+for k in range(round((CE-1623.3-2.5)/1.5)): t=1624.2+k*1.5; whoosh(t+.05,.05,.35)
 whoosh(CE+.45,.12,.8,200,1800)
 bell(WK+.07,.075,(1318.5,1975.5,2637)); tone(WK+.05,1500,.03,.15,18,slide=3000)
 whoosh(SH+.15,.16,.45,300,2600); tone(SH,600,.05,.3,6,slide=-1300); thud(SH+.32,.32,90)
+import sys; sys.path.insert(0,H); import music
+T0,mu=music.track(END,round((CE-1623.3-2.5)/1.5),SR); i=int(T0*SR); mu=mu[:len(out)-i]; print('music peak',round(float(np.abs(mu).max()),2),'rms',round(float(np.sqrt((mu[int(8*SR):int(18*SR)]**2).mean())),3)); out[i:i+len(mu)]+=mu*MU
 out*=.9/max(.9,np.abs(out).max())
 with wave.open(H+'/sfx.wav','wb') as f: f.setnchannels(2); f.setsampwidth(2); f.setframerate(SR); f.writeframes((out*32767).astype('<i2').tobytes())
 r=np.sqrt((out[:len(out)//SR*SR].reshape(-1,SR,2)**2).mean((1,2)))
