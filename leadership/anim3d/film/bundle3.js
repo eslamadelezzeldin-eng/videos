@@ -50357,7 +50357,7 @@ void main() {
       return o;
     };
     const ttl = new three_module_exports.Group(), tl = letters(ttl, CREDITS_TITLE, 0.36, gold, amber);
-    ttl.position.set(X0 - tl.w / 2, top - 0.17, -0.1);
+    ttl.position.set((STY === 5 ? 2.72 : X0) - tl.w / 2, top - 0.17, -0.1);
     s.add(ttl);
     const line = (c, str, k, x, mt, z = 0.05) => {
       const t = new three_module_exports.Group(), r = letters(t, str, k, mt, mt);
@@ -50369,7 +50369,7 @@ void main() {
       t.position.set(x(r.w), -k * 0.02, z);
       c.add(t);
     };
-    const tint2 = [14239535, 14706218, 14256666, 12076412, 9063616, 5918920, 3105484, 2390200, 1920922];
+    const wood = [10115622, 8800540, 11036206].map((q) => m(q)), brown = m(3808522), tint2 = [14239535, 14706218, 14256666, 12076412, 9063616, 5918920, 3105484, 2390200, 1920922];
     const cs = CR.map((q, i) => {
       const c = new three_module_exports.Group(), num3 = String(i + 1), mid = (w) => -CW / 2 + 0.2 - w / 2, nx = () => -CW / 2 + 0.56;
       if (STY === 1) {
@@ -50392,10 +50392,41 @@ void main() {
         line(c, num3, sz * 1, mid, m(tint2[i % tint2.length]), 0.09);
         line(c, q, sz, nx, cream, 0.055);
       }
+      if (STY === 4) {
+        line(c, num3, sz * 1.1, mid, gold, 0.05);
+        line(c, q, sz * 1.02, nx, navy, 0.05);
+        if (i) add(c, new three_module_exports.BoxGeometry(CW - 0.3, 8e-3, 0.01), gold, V(0, RH / 2, 0.03));
+      }
+      if (STY === 5) {
+        const k = Math.min(0.42, 3.75 / wide(q));
+        line(c, num3, 1.15, (w) => -w / 2, gold);
+        c.children[0].position.y = 0.55;
+        line(c, q, k, (w) => -w / 2, cream);
+        c.children[1].position.y = -0.42;
+      }
+      if (STY === 6) {
+        const w = new three_module_exports.Group();
+        add(w, plate(CW, CH * 1.04, 0.05, 0.09), wood[i % 3]);
+        disc(w, CH * 0.44, 0.06, gold);
+        line(w, num3, sz * 0.86, mid, brown, 0.1);
+        line(w, q, sz, nx, cream, 0.065);
+        for (const x of [-CW / 2 + 0.03, CW / 2 - 0.1]) for (const y of [-1, 1]) add(w, new three_module_exports.SphereGeometry(0.014, 12, 8), brown, V(x + 0.03, y * CH * 0.34, 0.062));
+        w.rotation.z = [0.012, -0.014, 6e-3, -8e-3][i % 4];
+        c.add(w);
+      }
       g.add(c);
-      return { c, t: CT + 0.9 + i * CS, x: X0, y: top - 0.46 - (i + 0.5) * RH };
+      return { c, t: CT + 0.9 + i * CS, x: STY === 5 ? 2.72 : X0, y: STY === 5 ? 1.5 : top - 0.46 - (i + 0.5) * RH };
     });
     s.add(g);
+    if (STY === 4) {
+      const H3 = n * RH + 0.16, q = new three_module_exports.Group();
+      add(q, plate(CW + 0.16, H3, 0.16, 0.04), gold);
+      add(q, plate(CW + 0.1, H3 - 0.06, 0.13, 0.07), paper);
+      q.position.set(X0, top - 0.46 - n * RH / 2, -0.24);
+      s.add(q);
+    }
+    if (STY === 5) for (let i = 0; i < n; i++) add(s, new three_module_exports.SphereGeometry(0.06, 24, 16), i <= 4 ? gold : paper, V(2.72 + (i - (n - 1) / 2) * 0.24, 0.55, 0));
+    if (STY === 6) for (const x of [X0 - CW * 0.38, X0 + CW * 0.38]) add(s, new three_module_exports.CylinderGeometry(0.05, 0.05, 6, 24), wood[1], V(x, 0, -0.27));
     const wall = new three_module_exports.Mesh(new three_module_exports.PlaneGeometry(16, 10), new three_module_exports.ShadowMaterial({ color: 409919, opacity: 0.3 }));
     wall.receiveShadow = true;
     wall.position.set(1.9, 1.6, -0.32);
@@ -50412,7 +50443,7 @@ void main() {
       });
       cs.forEach(({ c, t, x, y }, i) => {
         const a = back(T, t, 0.5), b = sm(T, t + 1.02, t + 1.42), u = 1 - sm(T, CE - 0.4 + i * 0.03, CE - 0.1 + i * 0.03), hop = Math.exp(-(((T - (CE - 1) - i * 0.06) / 0.11) ** 2)), arc = Math.sin(b * Math.PI);
-        c.visible = T >= t && u > 1e-3;
+        c.visible = T >= t && u > 1e-3 && (STY !== 5 || i === n - 1 || T < t + CS);
         if (!c.visible) return;
         c.position.set(lerp2(lerp2(1.6, 2.63, a), x, b), lerp2(lerp2(0.6, 1.7 + (y - 1.7) * 0.8, a), y, b) + arc * 0.08, lerp2(lerp2(0.2, 0.9, cl(a)), -0.2, b) + hop * 0.2);
         c.rotation.set(0.05 * (1 - b), (1 - a) * -1.2 + 0.06 * (1 - b) * Math.sin((T - t) * 3) - arc * 0.2 + hop * 0.12 + (1 - u) * 1.6, 0);
