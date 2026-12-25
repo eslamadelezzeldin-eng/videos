@@ -148,3 +148,7 @@
 7. Thompson, G., & Glasø, L. (2018). Situational leadership theory: A test from a leader-follower congruence approach. *Leadership & Organization Development Journal, 39*(5), 574–591.
 8. Blanchard. نسب استخدام الأساليب الأربعة (54٪ / 25٪ / 20٪ / 1٪): أرقام منشورة على موقع الشركة، مش دراسة مستقلة.
 9. Northouse, P. G. *Leadership: Theory and Practice.* SAGE.
+
+---
+
+> **قاعدة الملخصات في السلسلة كلها:** الموضوع القصير ملخص واحد في الآخر، والموضوع الطويل ملخص بعد كل جزء.
