@@ -1,0 +1,2 @@
+// one moment per shot (late, when everything has appeared); usage: node mids.js [fraction]
+const m = { exports: {} }; new Function("module", "exports", require("fs").readFileSync(__dirname + "/log_shots.cjs", "utf8"))(m, m.exports); const { SHOTS, END } = m.exports, f = +(process.argv[2] || 0.75); console.log(SHOTS.map((s, i) => { const z = SHOTS[i + 1] ? SHOTS[i + 1].at : END; return Math.min(s.at + (z - s.at) * f, z - 0.45).toFixed(1); }).join(" "));
