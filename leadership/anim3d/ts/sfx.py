@@ -7,10 +7,10 @@ def lift(t): bed(t,t+1.5,90,420,.05,.6,.25); tone(t,130,.03,1.4,.5,slide=40)
 def grand(t): whoosh(t-.1,.16,1.2,150,2400); thud(t,.28,70); bell(t+.05,.05,(523.25,659.25,783.99,1046.5,1318.5))
 def chapter(t): whoosh(t+.12,.13,.8,200,2200); [tone(t+.35+j*.1,f,.032,1.5,3) for j,f in enumerate((392,523.25,659.25,783.99))]
 F=dict(step=lambda t,g:step(t,.05*g,float(rng.random()*.5-.25)),land=lambda t,g:thud(t,.1*g,130),pop=pop,thud=lambda t,g:thud(t,.16*g),whoosh=lambda t,g:whoosh(t,.07*g,.5),cut=lambda t,g:whoosh(t+.1,.08,.55),gem=gem,gavel=lambda t,g:(thud(t,.34,190),thud(t+.01,.2,420)),lift=lambda t,g:lift(t),bell=lambda t,g:bell(t,.035),grand=lambda t,g:grand(t),chapter=lambda t,g:chapter(t),row=lambda t,g:(whoosh(t-.2,.06,.6),bell(t+.15,.02,(523.25*2**(g*2/12),1046.5*2**(g*2/12)))))
-last={}; n=0
+last={}; cnt=0
 for t,k,g in sorted(E['ev'],key=lambda q:q[0]):
     if t<last.get(k,-9)+(.07 if k in('step','pop') else .15) or t>END-.5: continue
-    last[k]=t; F[k](max(.05,t),g); n+=1
+    last[k]=t; F[k](max(.05,t),g); cnt+=1
 BED=dict(wind=(220,900,.016),room=(80,300,.014),shop=(60,260,.022),city=(60,350,.024),space=(50,190,.03))
 for a,b,k in E['bed']: lo,hi,g=BED[k]; bed(a,b+.3,lo,hi,g,.2,.5)
 # music: soft bowed chords and a harp, original
@@ -30,4 +30,4 @@ chord(O,Q-O+2,(36,48,55,60,64,67),.017,1900); [harp(m,O+i*.22,.03,-.4+i*.16) for
 t=Q+1.6; D=END-t; chord(t-.8,D+.6,(36,48,55,60,64,67,72),.034,2400); [harp(m,t-.4+i*.26,.055,-.5+i*.12) for i,m in enumerate((60,64,67,72,76,79,84,88))]
 out*=np.clip((END-np.arange(len(out))/SR)/1.2,0,1)[:,None]; pk=np.abs(out).max(); out*=.9/max(.9,pk)
 with wave.open(H+'/sfx.wav','wb') as f: f.setnchannels(2); f.setsampwidth(2); f.setframerate(SR); f.writeframes((out*32767).astype('<i2').tobytes())
-print('sfx',n,'events, peak',round(float(pk),2),'secs',round(len(out)/SR,2))
+print('sfx',cnt,'events, peak',round(float(pk),2),'secs',round(len(out)/SR,2))
