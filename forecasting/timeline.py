@@ -12,10 +12,10 @@ for l in (H/'script.txt').read_text().splitlines():
     elif re.match(r'-\d',l): t+=float(l[1:]); lines.append(dict(id='pause%d'%len(lines),sp='-',s=t-float(l[1:]),e=t,cap=''))
     elif re.match(r'[a-z]\d+\|',l):
         id,sp,x=l.split('|',2); say,_,cap=x.partition('||')
-        if prev: t+=.42 if prev!=sp else .3
+        if prev: t+=.5 if prev!=sp else .36
         f=V/f'{id}.wav'
         if f.exists():
-            y,sr=sf.read(f); y=resample_poly(y,SR//100,sr//100); y=y*(.09/np.sqrt((y[np.abs(y)>.02]**2).mean()))
+            y,sr=sf.read(f); y=y if sr==SR else resample_poly(y,SR//100,sr//100); y=y*(.09/np.sqrt((y[np.abs(y)>.02]**2).mean()))
             n=int(.012*SR); y[:n]*=np.linspace(0,1,n); y[-n*3:]*=np.linspace(1,0,n*3)
         else: y=np.zeros(int(len(say)*.075*SR))
         clips.append((t,y)); lines.append(dict(id=id,sp=sp,s=round(t,3),e=round(t+len(y)/SR,3),cap=(cap or say).strip())); t+=len(y)/SR; prev=sp
