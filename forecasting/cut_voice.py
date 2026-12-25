@@ -1,5 +1,5 @@
 """Cut the user's recording into script lines: monotone match of recording pieces to script.txt.
-usage: cut_voice.py <recording> ; needs build/rec.json from asr_rec.py ; writes build/v/<id>.wav"""
+usage: cut_voice.py <recording> <s30 retake> ; needs build/rec.json from asr_rec.py ; writes build/v/<id>.wav"""
 import sys,re,json,difflib,subprocess,numpy as np,soundfile as sf
 def norm(x):
     x=re.sub('[\u064b-\u0652\u0640]','',x); x=re.sub('[إأآ]','ا',x).replace('ة','ه').replace('ى','ي').replace('ظ','ض'); return re.sub(r'[^\w]','',x).lower()
@@ -18,9 +18,10 @@ for i in range(1,n+1):
 j=m; out=[]
 for i in range(n,0,-1): k=B[i,j]; out.append((L[i-1][0],k,j)); j=k
 sf_=subprocess.run(['ffmpeg','-v','error','-i',sys.argv[1],'-ac','1','-ar','48000','-f','f32le','-'],capture_output=True).stdout; x=np.frombuffer(sf_,'f4'); sr=48000; C={}
-# the average is read as 35 at 207.1-208.4 s; the right value is 53, so drop the word (53 stays on screen)
-x=x.copy(); x[int(207.05*sr):int(208.45*sr)]=0; DROP=(207.35,208.35)
+def load(f): return np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',f,'-ac','1','-ar','48000','-f','f32le','-'],capture_output=True).stdout,'f4')
+fix=load(sys.argv[2])[:int(6.5*sr)]  # retake of the average line (s30): follows its opening words
+rms=lambda v:np.sqrt((v[np.abs(v)>.02]**2).mean())
 for i,k,j in out[::-1]:
-    a,b=R[k][0],R[j-1][1]; lo=max(R[k-1][1]+.03 if k else 0,a-.07); hi=min(R[j][0]-.03 if j<m else 1e9,b+.16); y=x[int(lo*sr):int(hi*sr)]; y=np.concatenate([x[int(lo*sr):int(DROP[0]*sr)],x[int(DROP[1]*sr):int(hi*sr)]]) if lo<DROP[0]<hi else y; sf.write(f'build/v/{i}.wav',y,sr,subtype='FLOAT'); C[i]=(round(lo,2),round(hi,2)); h=' '.join(p[3] for p in R[k:j]); q=max(difflib.SequenceMatcher(None,norm(h),t,autojunk=False).ratio() for l in L if l[0]==i for t in l[2:])
+    a,b=R[k][0],R[j-1][1]; lo=max(R[k-1][1]+.03 if k else 0,a-.07); hi=min(R[j][0]-.03 if j<m else 1e9,b+.16); y=x[int(lo*sr):int(hi*sr)]; y=np.concatenate([x[int(lo*sr):int(204.12*sr)],np.zeros(int(.25*sr),'f4'),fix*rms(x[int(201*sr):int(207*sr)])/rms(fix)]) if i=='s30' else y; sf.write(f'build/v/{i}.wav',y,sr,subtype='FLOAT'); C[i]=(round(lo,2),round(hi,2)); h=' '.join(p[3] for p in R[k:j]); q=max(difflib.SequenceMatcher(None,norm(h),t,autojunk=False).ratio() for l in L if l[0]==i for t in l[2:])
     if q<.72: print(i,round(q,2),C[i],h)
 json.dump(C,open('cuts.json','w')); print(len(C),'lines')
