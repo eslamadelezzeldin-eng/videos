@@ -1,0 +1,63 @@
+// SAS Visual Analytics window drawn for the NilaHome film (made from ../forecasting/va_scenes.js)
+module.exports=(K,X)=>{const {c,C,cl,mix,io,out,pop,text,tw,rr,fade,rise,chart,dot,ring}=K,{P,on,LN,side,conf,T}=X,V=require('./va.json');
+const B={x:60,y:112,w:1325,h:783},U={ink:'#1b2230',mute:'#5d6778',line:'#d3d9e2',bg:'#f6f7f9',pane:'#ffffff',blue:'#0b45c6',act:'#1a73d9',sel:'#dbeafe',ser:'#1f77c9',fc:'#e07b00'};
+const LX=B.x+52,LW=290,RW=310,RX=B.x+B.w-48-RW,CX=LX+LW,CW=RX-CX,TOP=B.y+96;
+const t=(s,x,y,o={})=>text(s,x,y,{size:21,w:400,color:U.ink,...o});
+const mn='Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ');
+let cam=[1,0,0];
+const at=(id,f)=>LN[id].s+(LN[id].e-LN[id].s)*f;
+// cam keys: [time, zoom, x, y]
+function setCam(keys){let a=keys[0],b=keys[0],p=1;for(let i=0;i<keys.length;i++)if(T()>=keys[i][0]){a=keys[Math.max(0,i-1)];b=keys[i];p=io((T()-keys[i][0])/.9)}cam=[1,2,3].map(i=>mix(a[i],b[i],p))}
+const FULL=[1,B.x+B.w/2,B.y+B.h/2],LEFT=[1.5,LX+150,B.y+470],RIGHT=[1.45,RX+120,B.y+400],MID=[1.35,CX+CW/2,B.y+440];
+function win(f){c.save();c.shadowColor='rgba(92,200,255,.45)';c.shadowBlur=36;c.fillStyle=U.bg;rr(B.x,B.y,B.w,B.h,16);c.fill();c.restore();c.save();rr(B.x,B.y,B.w,B.h,16);c.clip();const[z,cx,cy]=cam,hw=B.w/2/z,hh=B.h/2/z,x=Math.max(B.x+hw,Math.min(B.x+B.w-hw,cx)),y=Math.max(B.y+hh,Math.min(B.y+B.h-hh,cy));c.translate(B.x+B.w/2,B.y+B.h/2);c.scale(z,z);c.translate(-x,-y);f();c.restore();c.strokeStyle='#5cc8ff';c.lineWidth=2;rr(B.x,B.y,B.w,B.h,16);c.stroke()}
+function icon(k,x,y,q){c.save();c.strokeStyle=c.fillStyle=q;c.lineWidth=2.4;c.lineJoin='round';c.translate(x,y);c.beginPath();
+  if(k=='data'){for(const v of[-7,0,7]){c.moveTo(-10,v);c.ellipse(0,v,10,4,0,Math.PI,-Math.PI,true)}}
+  if(k=='obj'){c.moveTo(-11,-10);c.lineTo(-11,9);c.lineTo(11,9);c.moveTo(-8,4);c.lineTo(-2,-3);c.lineTo(3,1);c.lineTo(10,-9)}
+  if(k=='out'){for(const v of[-7,0,7]){c.moveTo(-10,v);c.lineTo(-6,v);c.moveTo(-2,v);c.lineTo(11,v)}}
+  if(k=='opt'){c.arc(0,0,9,0,7);c.moveTo(4,4);c.lineTo(12,12)}
+  if(k=='role'){c.rect(-10,-9,14,18);c.moveTo(-10,-3);c.lineTo(4,-3);c.moveTo(-10,3);c.lineTo(13,3);c.lineTo(9,-1);c.moveTo(13,3);c.lineTo(9,7)}
+  if(k=='act'){c.rect(-10,-9,14,13);c.moveTo(0,0);c.lineTo(11,8);c.lineTo(5,9);c.lineTo(2,13);c.closePath()}
+  if(k=='filt'){c.moveTo(-10,-9);c.lineTo(10,-9);c.lineTo(2,1);c.lineTo(2,10);c.lineTo(-2,7);c.lineTo(-2,1);c.closePath()}
+  c.stroke();c.restore()}
+function shell(l,r,saved){c.fillStyle=U.bg;c.fillRect(B.x,B.y,B.w,B.h);c.fillStyle=U.blue;c.fillRect(B.x,B.y,B.w,44);for(let i=0;i<9;i++){c.fillStyle='#fff';c.fillRect(B.x+18+(i%3)*7,B.y+13+(i/3|0)*7,4,4)}t('SAS® Visual Analytics - Explore and Visualize',B.x+66,B.y+23,{color:'#fff',size:20});
+  c.fillStyle='#eceff4';c.fillRect(B.x,B.y+44,B.w,52);c.fillStyle=U.sel;rr(B.x+10,B.y+51,42,38,6);c.fill();c.strokeStyle=U.act;c.lineWidth=2;c.stroke();t('✎',B.x+31,B.y+70,{align:'center',size:22});t('Editing',B.x+64,B.y+71);t('NilaHome forecast',B.x+165,B.y+71,{w:700});
+  const sx=B.x+B.w-190;c.save();if(saved>0){c.fillStyle='#bff0d0';rr(sx-16,B.y+52,32,36,6);c.fill()}c.strokeStyle=U.ink;c.lineWidth=2.4;c.strokeRect(sx-10,B.y+60,20,20);c.strokeRect(sx-5,B.y+60,10,7);c.restore();t('⋮',sx+34,B.y+70,{size:26,align:'center'});t('Reports (1)',sx+56,B.y+71,{color:U.act,size:19});t('simulated screen · made-up data',B.x+B.w-18,B.y+23,{size:17,align:'right',color:'#cfdcff'});
+  c.fillStyle='#fff';c.fillRect(LX,TOP,LW,B.h);c.fillRect(RX,TOP,RW,B.h);c.strokeStyle=U.line;c.lineWidth=1.5;c.beginPath();for(const x of[LX,CX,RX,RX+RW]){c.moveTo(x,TOP);c.lineTo(x,B.y+B.h)}c.moveTo(CX,TOP+46);c.lineTo(RX,TOP+46);c.stroke();
+  ['data','obj','out'].forEach((k,i)=>{if(k==l){c.fillStyle=U.sel;c.fillRect(B.x,TOP+14+i*62,52,52);c.fillStyle=U.act;c.fillRect(B.x+48,TOP+14+i*62,4,52)}icon(k,B.x+25,TOP+40+i*62,k==l?U.act:U.mute)});
+  ['opt','role','act','filt'].forEach((k,i)=>{if(k==r){c.fillStyle=U.sel;c.fillRect(RX+RW,TOP+14+i*62,48,52);c.fillStyle=U.act;c.fillRect(RX+RW,TOP+14+i*62,4,52)}icon(k,RX+RW+25,TOP+40+i*62,k==r?U.act:U.mute)});
+  t('Page 1',CX+22,TOP+24);t('+',CX+118,TOP+23,{size:26});c.fillStyle=U.act;c.fillRect(CX+14,TOP+43,78,3)}
+// left pane list: rows [text, kind] kind h=group, m=measure, c=category, d=date, o=object
+function list(title,rows,hl){t(title,LX+18,TOP+28,{size:25,w:700});const pos={};let y=TOP+76;c.fillStyle='#f1f4f8';rr(LX+14,y-18,LW-28,36,6);c.fill();t('Filter',LX+48,y,{color:U.mute});c.strokeStyle=U.mute;c.lineWidth=2;c.beginPath();c.arc(LX+30,y-2,6,0,7);c.moveTo(LX+34,y+3);c.lineTo(LX+39,y+8);c.stroke();y+=48;
+  for(const[s,k]of rows){pos[s]=[LX+130,y];if(hl==s){c.fillStyle=U.sel;c.fillRect(LX+4,y-19,LW-8,38)}if(k=='h'){t('⌄',LX+22,y-4,{color:U.mute,size:22,align:'center'});t(s,LX+38,y,{w:700})}else{chipic(k,LX+54,y);t(s,LX+74,y)}y+=39}return pos}
+function chipic(k,x,y){c.save();c.lineWidth=2.2;c.strokeStyle={m:'#2a8a4a',c:'#8a4fbf',d:'#c26a00'}[k]||U.mute;c.beginPath();if(k=='m'){c.strokeRect(x-9,y-6,18,12);c.moveTo(x-4,y-6);c.lineTo(x-4,y);c.moveTo(x+2,y-6);c.lineTo(x+2,y)}else if(k=='d'){c.strokeRect(x-8,y-8,16,16);c.moveTo(x-8,y-3);c.lineTo(x+8,y-3)}else if(k=='c'){c.arc(x,y,8,0,7);c.moveTo(x-3,y);c.lineTo(x+3,y)}else{c.moveTo(x-9,y-8);c.lineTo(x-9,y+7);c.lineTo(x+9,y+7);c.moveTo(x-6,y+3);c.lineTo(x-1,y-3);c.lineTo(x+3,y);c.lineTo(x+8,y-7)}c.stroke();c.restore()}
+const DATA=[['Category','h'],['Branch','c'],['Category_Name','c'],['Channel','c'],['Month','d'],['Region','c'],['Measure','h'],['Avg_Temp_C','m'],['Discount_Pct','m'],['List_Price_EGP','m'],['Marketing_EGP','m'],['Rainy_Days','m'],['Ramadan_Days','m'],['Units_Sold','m']];
+const OBJ1=[['Tables','h'],['Crosstab','o'],['List table','o'],['Graphs','h'],['Bar chart','o'],['Line chart','o'],['Pie chart','o'],['Scatter plot','o'],['Time series plot','o']];
+const OBJ2=[['Analytics','h'],['Automated explanation','o'],['Automated prediction','o'],['Forecasting','o'],['Network analysis','o'],['Path analysis','o'],['Text topics','o'],['Controls','h'],['Drop-down list','o']];
+// right pane
+function rhead(title,obj){t(title,RX+18,TOP+28,{size:25,w:700});c.fillStyle='#f1f4f8';rr(RX+14,TOP+54,RW-28,40,6);c.fill();t(obj,RX+26,TOP+75);t('⌄',RX+RW-34,TOP+70,{color:U.mute})}
+function role(y,name,items,glow){t(name,RX+20,y,{w:700});if(glow){c.save();c.strokeStyle=U.act;c.setLineDash([8,5]);c.lineWidth=3;rr(RX+12,y-20,RW-24,46+Math.max(1,items.length)*40,8);c.stroke();c.restore()}items.forEach(([s,k,a=1],i)=>fade(a,()=>{c.fillStyle=U.sel;rr(RX+20,y+18+i*40,RW-40,34,6);c.fill();chipic(k,RX+40,y+35+i*40);t(s,RX+60,y+36+i*40)}));if(items.length==0||items.every(i=>(i[2]??1)<=0))t('+ Add',RX+22,y+38,{color:U.act})}
+const FN=['Ramadan_Days','Discount_Pct','Marketing_EGP','Avg_Temp_C','Rainy_Days'];
+function roles(q={}){rhead('Data Roles',q.obj||'Forecasting - Units_Sold');role(TOP+130,'Time axis',q.time?[['Month','d',q.time]]:[],q.g==1);role(TOP+236,'Measures',q.meas?[['Units_Sold','m',q.meas]]:[],q.g==2);if(!q.nof)role(TOP+342,'Underlying factors',FN.map((n,i)=>[n,'m',(q.f||[])[i]||0]).filter(k=>k[2]>0),q.g==3)}
+function options(h,q={}){rhead('Options','Forecasting - Units_Sold');const g=(s,y,open)=>{c.fillStyle='#eef1f6';c.fillRect(RX+8,y-20,RW-16,40);t((open?'⌄  ':'›  ')+s,RX+20,y,{w:700})};g('General',TOP+126);g('Style',TOP+172);g('Forecast',TOP+218,1);
+  const box=(s,v,y,a)=>{t(s,RX+22,y,{});c.fillStyle='#fff';c.strokeStyle=a?U.act:'#9aa5b8';c.lineWidth=a?3.5:1.8;rr(RX+22,y+18,RW-44,42,6);c.fill();c.stroke();t(v,RX+36,y+40,{w:700,size:24});if(a&&T()*2%1<.5){c.fillStyle=U.ink;c.fillRect(RX+40+tw(v,24),y+27,2,24)}};box('Forecast horizon',h,TOP+264,q.a==1);box('Confidence interval','95%',TOP+350,q.a==2);g('Axes',TOP+446);g('Legend',TOP+492)}
+// the forecasting chart itself. d: {y,fit,fc,sd}; o: n horizon, p history reveal, pf forecast reveal, base ghost line
+// d: {y,fit,fc,sd}, Y0 first year. o: n horizon, p history reveal, pf forecast reveal, base ghost line
+function graph(d,o={}){const H=d.y.length,Y0=d.y0||2021,x=o.x??CX+16,y=o.y??TOP+60,w=o.w??CW-32,h=o.h??B.y+B.h-TOP-76,p=o.p??1,pf=o.pf??1,hz=o.n??12,n=H+hz,hi=o.hi??50,lo=o.lo??0,sz=19;c.fillStyle='#fff';c.strokeStyle=o.sel?U.act:U.line;c.lineWidth=o.sel?3:1.5;rr(x,y,w,h,8);c.fill();c.stroke();t(o.title||'Units_Sold (thousands)',x+18,y+26,{w:700,size:22});
+  const g=chart(x+54,y+58,w-72,h-150,lo,hi,n,{pad:8});for(const v of o.ticks||[0,10,20,30,40,50]){c.strokeStyle='#e6eaf0';c.lineWidth=1.3;c.beginPath();c.moveTo(g.x,g.Y(v));c.lineTo(g.x+g.w,g.Y(v));c.stroke();t(String(v),g.x-8,g.Y(v),{size:sz,align:'right',color:U.mute})}const st=H>80?24:12;for(let i=0;i<n;i+=st)if(g.X(i)<g.x+g.w-14)t(String(Y0+i/12),Math.max(g.x+20,g.X(i)),g.y+g.h+24,{size:sz,align:'center',color:U.mute});t('Month',g.x+g.w/2,g.y+g.h+50,{size:sz,align:'center',color:U.ink});
+  if(o.series){g.line(d.y.map((v,i)=>[i,v]),p,U.ser,{lw:3.2,flat:1});return g}
+  d.y.forEach((v,i)=>{if(p*H>i){c.strokeStyle=U.ser;c.lineWidth=H>80?1.6:2;c.beginPath();c.arc(g.X(i),g.Y(v),H>80?3.4:4.5,0,7);c.stroke()}});g.line(d.fit.map((v,i)=>[i,v]),p,U.ser,{lw:H>80?2:2.5,flat:1});
+  if(pf>0){const F=d.fc.slice(0,hz);c.strokeStyle='#4b5668';c.lineWidth=2;c.beginPath();c.moveTo(g.X(H-.6),g.y-14);c.lineTo(g.X(H-.6),g.y+g.h);c.stroke();g.band(F.map((v,i)=>[H+i,v-1.96*d.sd[i],v+1.96*d.sd[i]]),pf,U.ser,.32);if(o.base)g.line([[H-1,d.fit[H-1]],...o.base.slice(0,hz).map((v,i)=>[H+i,v])],1,'#9aa5b8',{lw:3,dash:[7,6],flat:1});g.line([[H-1,d.fit[H-1]],...F.map((v,i)=>[H+i,v])],pf,U.ser,{lw:4,flat:1})}
+  const ly=y+h-20;c.strokeStyle=U.ser;c.lineWidth=4;c.beginPath();c.moveTo(x+w/2-190,ly);c.lineTo(x+w/2-150,ly);c.stroke();t('Units (Model)',x+w/2-142,ly,{size:sz});c.lineWidth=2.4;c.beginPath();c.arc(x+w/2+30,ly,6,0,7);c.stroke();t('Units (Actual)',x+w/2+44,ly,{size:sz});return g}
+function cursor(keys){// [t,x,y,click?]
+  const n=T();let a=keys[0],b=a;for(const k of keys){if(n>=k[0]){a=k;b=k}else{b=k;break}}const p=b===a?1:io(1-(b[0]-n)/Math.min(.8,b[0]-a[0])),x=mix(a[1],b[1],p),y=mix(a[2],b[2],p);for(const k of keys)if(k[3]){const q=(n-k[0])/.45;if(q>0&&q<1){c.save();c.globalAlpha*=1-q;c.strokeStyle='#e0355b';c.lineWidth=5;c.beginPath();c.arc(k[1],k[2],8+34*q,0,7);c.stroke();c.restore()}}
+  const d=keys.find((k,i)=>k[4]&&n>=k[0]&&keys[i+1]&&n<keys[i+1][0]);if(d){c.save();c.globalAlpha*=.92;c.fillStyle=U.act;const w=tw(d[4],22,700)+34;rr(x+14,y+16,w,40,8);c.fill();text(d[4],x+31,y+37,{size:22});c.restore()}
+  c.save();c.translate(x,y);c.scale(1.25,1.25);c.fillStyle='#111';c.strokeStyle='#fff';c.lineWidth=2;c.beginPath();c.moveTo(0,0);c.lineTo(0,24);c.lineTo(6,19);c.lineTo(10,28);c.lineTo(14,26);c.lineTo(10,17);c.lineTo(18,17);c.closePath();c.fill();c.stroke();c.restore()}
+function note(id,f,en,x=722,y=850){const p=P(id,f,.45);if(p>0)rise(p,()=>{const w=tw(en,34,800)+60;c.save();c.shadowColor='rgba(0,0,0,.5)';c.shadowBlur=18;c.fillStyle='#2f230a';c.strokeStyle=C.gold;c.lineWidth=3;rr(x-w/2,y-32,w,64,32);c.fill();c.stroke();c.restore();text(en,x,y,{size:34,w:800,align:'center'})})}
+const row=(R,s)=>[LX+120,TOP+124+39*R.findIndex(r=>r[0]==s)],MIDP=[CX+CW/2,B.y+430];
+const seen=(id,f=0)=>T()>=at(id,f);
+
+
+function whatbtn(a){const WX=RX+20,WY=TOP+598;c.save();c.fillStyle=a?U.act:'#fff';c.strokeStyle=U.act;c.lineWidth=2.5;rr(WX,WY,RW-40,46,8);c.fill();c.stroke();c.restore();t('What If',WX+(RW-40)/2,WY+24,{align:'center',w:700,color:a?'#fff':U.act,size:23})}
+function dialog(p,tab,f){if(p<=0)return;fade(p,()=>{c.fillStyle='rgba(20,28,45,.35)';c.fillRect(B.x,B.y,B.w,B.h);const x=B.x+60,y=B.y+400,w=B.w-120,h=350;c.save();c.shadowColor='rgba(0,0,0,.4)';c.shadowBlur=30;c.fillStyle='#fff';rr(x,y,w,h,12);c.fill();c.restore();t('Simplified view',x+w-30,y+36,{align:'right',size:19,color:U.mute});['Scenario Analysis','Goal Seeking'].forEach((s,i)=>{t(s,x+34+i*230,y+36,{w:i==tab?700:400,size:25,color:i==tab?U.act:U.mute});if(i==tab){c.fillStyle=U.act;c.fillRect(x+34+i*230,y+56,tw(s,25,700),4)}});f(x,y+84,w)})}
+function grid(x,y,rows){const ms=['Jun 2027','Jul 2027','Aug 2027'],w0=360;c.fillStyle='#e4ebf6';c.fillRect(x+30,y,1140,50);ms.forEach((s,i)=>t(s,x+30+w0+270*i+135,y+26,{w:700,align:'center',size:24}));rows.forEach((r,j)=>{const yy=y+50+j*62;c.fillStyle=j%2?'#f4f7fb':'#fff';c.fillRect(x+30,yy,1140,62);t(r[0],x+52,yy+32,{w:700,size:26});r.slice(1).forEach((v,i)=>{const o=typeof v=='object'?v:{s:v};if(o.h){c.fillStyle='#ffe9a8';c.strokeStyle='#e0a200';c.lineWidth=2.5;rr(x+30+w0+270*i+50,yy+8,170,46,8);c.fill();c.stroke()}t(String(o.s),x+30+w0+270*i+135,yy+32,{align:'center',size:28,w:700})})})}
+return{B,U,LX,LW,RW,RX,CX,CW,TOP,t,at,setCam,FULL,LEFT,RIGHT,MID,win,shell,list,rhead,role,roles,options,graph,cursor,note,row,MIDP,seen,whatbtn,dialog,grid,chipic,DATA,OBJ1,OBJ2,V}};
