@@ -11,7 +11,7 @@ f,fb=Font(name='Arial',size=10),Font(name='Arial',size=10,bold=True,color='FFFFF
 for r in s.iter_rows():
     for h,c in zip(H,r):
         c.font=fb if c.row==1 else f
-        if c.row>1 and h not in T: c.number_format='mmm yyyy' if h=='Month' else '0.0' if h in('Discount_Pct','Avg_Temp_C') else '#,##0'
+        if c.row>1 and h not in T: c.number_format='mm-dd-yy' if h=='Month' else '0.0' if h in('Discount_Pct','Avg_Temp_C') else '#,##0'
 for i,h in enumerate(H,1): s.column_dimensions[CL(i)].width=max(len(h)+5,19 if h=='Category' else 14)
 t=Table(displayName='NilaHome_Sales',ref=f'A1:{CL(len(H))}{len(R)}'); t.tableStyleInfo=TableStyleInfo(name='TableStyleMedium2',showRowStripes=True); s.add_table(t); s.freeze_panes='B2'
 wb.save('NilaHome_Data_Table.xlsx')
