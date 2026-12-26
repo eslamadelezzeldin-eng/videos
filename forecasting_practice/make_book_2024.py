@@ -45,7 +45,7 @@ page('Explain_Map','خريطة الشرح: كل فكرة وتطلعها منين
 ('موسم الخصم','Bar chart: Month_Name مع Discount_Pct (Average).',f"نوفمبر {A['novavg']:.1f}% والشهر العادي حوالي 5%. وفي عرض زيادة حوالي 10% مرة في السنة: مايو 2024، وأغسطس 2025، ويناير 2026."),
 ('غلطة Sum','نفس الرسمة بس Discount_Pct بـ Sum.',f"نوفمبر يطلع {n(A['novsum'])}%! النسب متتجمعش، لازم Average."),
 ('بيع كتير وربح قليل','ارسم Units_Sold و Gross_Profit_EGP بالشهور.','نوفمبر أعلى شهر بيع، وفي نفس الوقت أقل شهر ربح في كل سنة. السبب الخصم.'),
-('Automated explanation','صفحة جديدة، Response = Gross_Profit_EGP.','الخصم المفروض يبان من أهم العوامل بعد الإيراد. الترتيب بالظبط بيحدده SAS.'),
+('Automated explanation','صفحة جديدة، Response = Gross_Profit_EGP.','أهم 3 على SAS: Revenue_EGP و Cost_EGP و Units_Sold. الخصم بيطلع ضعيف هنا، لأن التحليل بيقارن صف بصف، وحجم الفرع والقسم بيغطي عليه. أثر الخصم بيبان لما تجمع بالشهر.'),
 ('Underlying factors','توقع Gross_Profit_EGP بالفلتر، وحط Discount_Pct في Underlying factors.',f"المدى يضيق من ±{w(P['clean']):.1f} لـ ±{w(PF):.1f} مليون. كل نقطة خصم بتاكل حوالي {-b:.1f} مليون ربح في الشهر."),
 ('عامل ينفع وعامل لأ','توقع Units_Sold، وحط Discount_Pct و Marketing_EGP و Ramadan_Days و Avg_Temp_C و Rainy_Days.',f"التسويق والخصم ورمضان بيساعدوا (t = {t['Marketing_M']:.1f} و {t['Discount_Pct']:.1f} و {t['Ramadan_Days']:.1f}). الحرارة والمطر لأ (t = {t['Avg_Temp_C']:.1f} و {t['Rainy_Days']:.1f})."),
 ('Scenario analysis','What if على توقع الربح: Adjust، Add value to all، اكتب -3.',f"الربح يزيد حوالي {-3*b:.1f} مليون في الشهر، يعني حوالي {-36*b:.0f} مليون في السنة."),
