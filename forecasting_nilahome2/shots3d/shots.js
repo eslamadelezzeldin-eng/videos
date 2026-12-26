@@ -1,0 +1,45 @@
+// The leaking money jar (shot 1 leaks, shot 2 is patched) for the profit film. window.draw(shot, seconds) paints one 1920x1080 frame, always the same for the same time.
+import * as THREE from 'three';
+const W=1920,H=1080,out=document.getElementById('out'),g=out.getContext('2d');
+const R=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true}); R.setSize(W,H); R.shadowMap.enabled=true; R.shadowMap.type=THREE.PCFSoftShadowMap; R.toneMapping=THREE.ACESFilmicToneMapping;
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),io=x=>{x=cl(x);return x*x*(3-2*x)},mix=(a,b,p)=>a+(b-a)*p,pr=(t,a,b)=>io((t-a)/(b-a)),V=(x,y,z)=>new THREE.Vector3(x,y,z),back=x=>{x=cl(x)-1;return 1+2.2*x*x*x+1.2*x*x};
+const rnd=i=>{const s=Math.sin(i*127.1+11.7)*43758.5453;return s-Math.floor(s)},hex=c=>new THREE.Color(c),lerpC=(a,b,p)=>hex(a).lerp(hex(b),p);
+const std=(c,o={})=>new THREE.MeshStandardMaterial({color:c,roughness:.55,metalness:.05,...o});
+const box=(w,h,d,m)=>{const q=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);q.castShadow=q.receiveShadow=true;return q};
+function key(t,ks){let i=0;while(i<ks.length-2&&t>=ks[i+1][0])i++;const a=ks[i],b=ks[i+1],p=io((t-a[0])/(b[0]-a[0]));return a[1].map((v,k)=>mix(v,b[1][k],p))}
+function cam(C,v){C.position.set(v[0],v[1],v[2]);C.lookAt(v[3],v[4],v[5]);if(v[6]){C.fov=v[6];C.updateProjectionMatrix()}}
+function label(s,h,o={}){const c=document.createElement('canvas'),x=c.getContext('2d'),f=(o.w||800)+' 72px Baloo';x.font=f;const w=x.measureText(s).width+56;c.width=w;c.height=108;x.font=f;if(o.bg!==0){x.fillStyle=o.bg||'rgba(9,16,34,.86)';x.beginPath();x.roundRect(2,2,w-4,104,30);x.fill();x.lineWidth=4;x.strokeStyle=o.color||'#5cc8ff';x.stroke()}x.fillStyle=o.ink||'#fff';x.textBaseline='middle';x.fillText(s,28,60);const tx=new THREE.CanvasTexture(c);tx.colorSpace=THREE.SRGBColorSpace;const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:tx,transparent:true,depthTest:false,toneMapped:false}));sp.scale.set(h*w/108,h,1);sp.renderOrder=9;return sp}
+// flat titles over the picture
+function txt(s,x,y,o={}){const {size=60,w=800,color='#fff',align='center',a=1}=o;g.save();g.globalAlpha=a;g.font=`${w} ${size}px Baloo`;g.textAlign=align;g.textBaseline='middle';g.shadowColor='rgba(0,0,0,.7)';g.shadowBlur=26;g.fillStyle=color;g.fillText(s,x,y);g.restore()}
+function pill(s,x,y,o={}){const a=o.a??1;if(a<=0)return;g.save();g.globalAlpha=a;g.font=`800 ${o.size||44}px Baloo`;const w=g.measureText(s).width+70,h=(o.size||44)*1.7;g.fillStyle='rgba(9,16,34,.88)';g.strokeStyle=o.color||'#ffc94d';g.lineWidth=4;g.beginPath();g.roundRect(x-w/2,y-h/2,w,h,h/2);g.fill();g.stroke();g.fillStyle='#fff';g.textAlign='center';g.textBaseline='middle';g.fillText(s,x,y+3);g.restore()}
+function grade(t,o){ // tint, light shafts, dust, vignette
+  if(o.ray>0){g.save();g.globalCompositeOperation='screen';for(let i=0;i<5;i++){const x=o.rx+i*85,a=o.ray*(.10+.04*Math.sin(t*.7+i*2));const q=g.createLinearGradient(x,0,x+o.rd,H);q.addColorStop(0,`rgba(${o.rc},${a})`);q.addColorStop(1,`rgba(${o.rc},0)`);g.fillStyle=q;g.beginPath();g.moveTo(x,-10);g.lineTo(x+46,-10);g.lineTo(x+o.rd+190,H);g.lineTo(x+o.rd,H);g.fill()}
+    for(let i=0;i<70;i++){const x=(rnd(i)*W+t*(6+14*rnd(i+90)))%W,y=(rnd(i+200)*H-t*(5+12*rnd(i+300))%H+H)%H;g.fillStyle=`rgba(${o.rc},${o.ray*(.12+.3*rnd(i+400))*(0.6+.4*Math.sin(t+i))})`;g.beginPath();g.arc(x,y,1+2.4*rnd(i+500),0,7);g.fill()}g.restore()}
+  if(o.tint){g.save();g.globalCompositeOperation='soft-light';g.fillStyle=o.tint;g.fillRect(0,0,W,H);g.restore()}
+  const v=g.createRadialGradient(W/2,H/2,H*.45,W/2,H/2,H*1.12);v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,`rgba(4,8,20,${o.vig??.6})`);g.fillStyle=v;g.fillRect(0,0,W,H)}
+const show=(S,C)=>{R.render(S,C);g.drawImage(R.domElement,0,0)};
+
+/* ---------- a glass jar of coins with a hole ---------- */
+const S=new THREE.Scene(),C=new THREE.PerspectiveCamera(40,W/H,.05,100);S.background=hex('#0d1730');S.fog=new THREE.Fog('#0d1730',16,40);
+S.add(new THREE.HemisphereLight('#cfe0ff','#3a2a18',1.5));const sun=new THREE.DirectionalLight('#ffe2b0',3.6);sun.position.set(-6,12,9);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.radius=4;Object.assign(sun.shadow.camera,{left:-10,right:10,top:10,bottom:-6});S.add(sun);const rim=new THREE.PointLight('#5cc8ff',60,30);rim.position.set(6,6,-6);S.add(rim);
+const floor=new THREE.Mesh(new THREE.PlaneGeometry(80,60),std('#1d315f',{roughness:.95}));floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;S.add(floor);
+const JR=1.9,JH=5,HY=.95,glass=new THREE.MeshStandardMaterial({color:'#a9d8ff',transparent:true,opacity:.17,roughness:.08,side:THREE.DoubleSide,depthWrite:false});
+const jar=new THREE.Mesh(new THREE.CylinderGeometry(JR,JR,JH,64,1,true),glass);jar.position.y=JH/2;S.add(jar);for(const[y,r,k]of[[JH,JR,.09],[.05,JR,.07]]){const q=new THREE.Mesh(new THREE.TorusGeometry(r,k,16,80),new THREE.MeshStandardMaterial({color:'#d8efff',transparent:true,opacity:.6,roughness:.15}));q.rotation.x=Math.PI/2;q.position.y=y;S.add(q)}
+// the hole looks at the camera side, to the right
+const HA=.62,hx=Math.cos(HA)*JR,hz=Math.sin(HA)*JR,hole=new THREE.Group();{const a=new THREE.Mesh(new THREE.CircleGeometry(.36,28),new THREE.MeshBasicMaterial({color:'#050912'})),b=new THREE.Mesh(new THREE.TorusGeometry(.38,.06,10,28),std('#ff6b4a',{emissive:'#ff3a1a',emissiveIntensity:.7}));hole.add(a,b);for(let i=0;i<6;i++){const k=box(.03,.36+.2*rnd(i),.02,std('#e8f6ff'));k.castShadow=false;const w=i*1.05+.3;k.position.set(Math.cos(w)*.58,Math.sin(w)*.58,0);k.rotation.z=w-Math.PI/2;hole.add(k)}hole.position.set(hx*1.015,HY,hz*1.015);hole.rotation.y=Math.PI/2-HA;S.add(hole)}
+const patch=new THREE.Group();{const m=std('#f0b27a',{roughness:.8});patch.add(box(1.7,.62,.07,m));const n=box(.6,.5,.09,std('#fbe3c8'));patch.add(n);patch.children.forEach(q=>q.castShadow=false);patch.rotation.y=Math.PI/2-HA;S.add(patch)}
+const N=2200,coin=new THREE.InstancedMesh(new THREE.CylinderGeometry(.2,.2,.055,20),std('#ffc53d',{metalness:.55,roughness:.32,emissive:'#7a4a00',emissiveIntensity:.35}),N);coin.castShadow=coin.receiveShadow=true;coin.frustumCulled=false;S.add(coin);
+const M=new THREE.Matrix4(),Q=new THREE.Quaternion(),E=new THREE.Euler(),one=V(1,1,1),off=new THREE.Matrix4().makeScale(0,0,0),IN=1500,DR=90,LK=130,FL=N-IN-DR-LK;
+const pile=[...Array(IN)].map((_,i)=>{const a=rnd(i)*6.283,r=Math.sqrt(rnd(i+3e3))*(JR-.24);return{x:Math.cos(a)*r,z:Math.sin(a)*r,y:.05+i/IN*(JH-.35),rx:(rnd(i+6e3)-.5)*1.1,rz:(rnd(i+9e3)-.5)*1.1}});
+const set=(i,x,y,z,a,b)=>{E.set(a,0,b);Q.setFromEuler(E);M.compose(V(x,y,z),Q,one);coin.setMatrixAt(i,M)};
+function world(t,lv,leak,pour,spill){ // lv: coins inside 0..1, leak/pour 0..1 strength, spill: coins on the floor 0..1
+  let k=0;for(let i=0;i<IN;i++,k++){const p=pile[i];if(i<lv*IN)set(k,p.x,p.y,p.z,p.rx,p.rz);else coin.setMatrixAt(k,off)}
+  const top=lv*(JH-.35)+.1;for(let i=0;i<DR;i++,k++){const u=(t*1.15+i/DR)%1;if(rnd(i+50)<pour){const y=9.5-(9.5-top)*u*u;set(k,(rnd(i)-.5)*1.6,y,(rnd(i+99)-.5)*1.6,t*7+i,t*5+i*2)}else coin.setMatrixAt(k,off)}
+  for(let i=0;i<LK;i++,k++){const u=((t*1.25+i/LK)%1)*.62,v=3.1+rnd(i)*1.3,w=HA+(rnd(i+20)-.5)*.42,r=JR+v*u,y=HY+(rnd(i+40)-.5)*.3+.9*u-5.2*u*u;if(rnd(i+70)<leak&&y>.04)set(k,Math.cos(w)*r,y,Math.sin(w)*r,t*8+i,t*6+i);else coin.setMatrixAt(k,off)}
+  for(let i=0;i<FL;i++,k++){if(i<spill*FL){const w=HA+(rnd(i+500)-.5)*1.15,r=JR+.7+rnd(i+800)*2.9*Math.min(1,.4+i/FL);set(k,Math.cos(w)*r,.04+rnd(i+900)*.16*(1-i/FL)+.03,Math.sin(w)*r,(rnd(i+5)-.5)*.5,(rnd(i+6)-.5)*.5)}else coin.setMatrixAt(k,off)}
+  coin.instanceMatrix.needsUpdate=true}
+const G='#7ff0ac';
+function shot1(t){R.toneMappingExposure=1.05;patch.visible=false;hole.visible=true;world(t,.2+.03*Math.sin(t*1.3),1,1,pr(t,0,11)*.95+.05);cam(C,key(t,[[0,[0,4.6,12.5,0,3.1,0,40]],[5.6,[.4,4.2,11.6,.2,2.9,0,40]],[8.2,[5.0,2.0,7.0,1.8,1.15,1.0,38]],[12,[5.6,1.8,6.4,1.9,1.1,1.1,38]]]));show(S,C);grade(t,{ray:.6,rx:150,rd:260,rc:'255,225,170',vig:.6});
+  const o=1-pr(t,6,6.6);pill('NOVEMBER 2026',410,150,{size:48,a:pr(t,.3,.8)*o});txt('45,774',410,300,{size:150,color:'#5cc8ff',a:pr(t,.9,1.3)*o});txt('UNITS · BEST MONTH EVER',410,402,{size:42,a:pr(t,.9,1.3)*o});const b=pr(t,4,4.5)*o;txt('11.3M',1500,300,{size:150,color:'#ff6b6b',a:b});txt('EGP PROFIT · LOWEST OF 2026',1500,402,{size:42,a:b})}
+function shot2(t){R.toneMappingExposure=1.1;const f=pr(t,1.5,6.2);hole.visible=t<1.25;patch.visible=t>.7;const q=back((t-.7)/.7),d=1.1+(1-q)*1.1;patch.position.set(Math.cos(HA)*JR*d-(d>1.11?0:Math.cos(HA)*JR*.08),HY,Math.sin(HA)*JR*d-(d>1.11?0:Math.sin(HA)*JR*.08));world(t,mix(.2,.97,f),t<1.3?1:0,t<6?1:0,.95);cam(C,key(t,[[0,[5.2,2.0,6.8,1.8,1.15,1.0,38]],[1.8,[5.0,2.2,7.2,1.7,1.3,.9,38]],[5.5,[.6,4.6,12.6,.2,3.0,0,40]],[9,[0,4.4,12.0,0,2.9,0,40]]]));show(S,C);grade(t,{ray:.7,rx:150,rd:260,rc:'255,225,170',vig:.55});txt('LEAK FIXED!',960,150,{size:mix(80,130,back((t-5.4)/.6)),color:G,a:pr(t,5.4,5.8)})}
+const SH=[0,[shot1,12],[shot2,9]];window.dur=n=>SH[n][1];window.draw=(n,t)=>{g.globalAlpha=1;SH[n][0](t);return true};window.ready=true;
