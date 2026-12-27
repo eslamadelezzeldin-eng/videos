@@ -42,7 +42,7 @@ def keys(d):
     o=np.zeros(int(d*SR)); t=0
     while t<d-.05: n=int(.02*SR); i=int(t*SR); o[i:i+n]+=rng.standard_normal(n)*np.exp(-np.arange(n)/SR*260)*rng.uniform(.5,1); t+=rng.uniform(.07,.14)
     return o
-L={l['id']:l for l in TL['lines']}; at=lambda i,f=0:L[i]['s']+(L[i]['e']-L[i]['s'])*f; SC={s['id']:s for s in TL['scenes']}
+L={l['id']:l for l in TL['lines']}; WR=json.load(open(B.parent/'warp.json')); wp=lambda i,f:f if i not in WR or not 0<f<1 else float(np.interp(f,[0]+[a for a,_ in WR[i]]+[1],[0]+[b for _,b in WR[i]]+[1])); at=lambda i,f=0:L[i]['s']+(L[i]['e']-L[i]['s'])*wp(i,f); SC={s['id']:s for s in TL['scenes']}
 T=lambda d:np.arange(int(d*SR))/SR
 def boom(d=1.3,f0=110,f1=38):
     t=T(d); f=f1+(f0-f1)*np.exp(-t*14); x=np.sin(2*np.pi*np.cumsum(f)/SR)*np.exp(-t*3.6); n=rng.standard_normal(len(t))*np.exp(-t*30)*.5; return x+n
@@ -84,12 +84,14 @@ FXS=dict(whoosh=lambda t:add(fx,whoosh(),t-.2,.16),boom=lambda t:add(fx,boom(),t
  buzz=lambda t:add(fx,buzz(),t,.10),slam=lambda t:add(fx,boom(.6,170,55),t,.36),alarm=lambda t:add(fx,alarm(),t,.09),steps=lambda t:add(fx,steps(),t,.22),light=lambda t:(add(fx,click(),t,.4),add(fx,boom(.3,200,90),t,.16)),
  stamp=lambda t:(add(fx,boom(.5,210,60),t,.5),add(fx,bells([79,84]),t+.12,.06)),heart=lambda t:add(fx,heart(),t,.45),guilty=lambda t:(add(fx,boom(1.8,150,33),t,.55),add(fx,alarm(),t+.12,.05)),
  slice=lambda t:(add(fx,whoosh(.35),t-.1,.25),add(fx,click(),t+.1,.3)),shockm=lambda t:(add(fx,boom(1.2,140,40),t,.42),add(fx,womp(),t+.35,.035)),horn=lambda t:add(fx,horn(),t,.05))
+FXS['like']=lambda t:(add(fx,click(),t,.5),add(fx,pop(620),t+.03,.28),add(fx,bells([76,83]),t+.05,.07))
+FXS['bell']=lambda t:[add(fx,bells([88]),t+k*.16,.07) for k in range(4)]
 FXS['drops']=lambda t:[add(fx,pop(300+500*(k/34)),t+k/34*(L['b3']['e']-t),.09) for k in range(34)]
 FXS['drum']=lambda t:(add(fx,roll(L['a4']['s']-t-.12),t,.17),add(fx,riser(L['a4']['s']-t-.1),t,.09))
 hush=[]
 for q in (B.parent/'events.txt').read_text().splitlines():
-    if not q.startswith('a'): continue
-    k,n=q.split()[:2]; i,f=k.split('@'); t=at(i,float(f))
+    if not q.strip() or q.startswith('#'): continue
+    k,n=q.split()[:2]; i,f=k.split('@'); t=SC['end']['s']+float(f) if i=='end' else at(i,float(f))
     if n.startswith('clock'):
         m=int(n[5:]); s0=L[i]['e']+(.18 if m==3 else .07); hush.append((s0-.1,s0+m))
         for z in range(m*2): add(fx,tick(z%2==0),s0+z*.5,.3 if z%2==0 else .13)
@@ -97,10 +99,12 @@ for q in (B.parent/'events.txt').read_text().splitlines():
     else: FXS[n](t)
 hush+=[(at('a3',.6),L['a4']['e']+.1),(at('a5',.86),SC['title']['s']+1.4),(at('a23',0),at('a24',.3)),(at('b11',.7),at('b11',.82)+.9),(at('b4',0),at('b5',.3)),(at('a27',.2),L['a27']['e'])]
 # duck music under speech
-w=int(.02*SR); e=np.sqrt(np.convolve(v**2,np.ones(w)/w,'same'))>.01; n=int(.35*SR); env=np.convolve(e.astype(float),np.ones(n)/n,'same'); g=1-.55*np.clip(env*2,0,1)
+def box(x,n):  # moving average, same result as np.convolve(x,ones(n)/n,'same') but fast
+    c=np.concatenate([[0],np.cumsum(x)]); j=np.arange(len(x))+(n-1)//2; return (c[np.minimum(j+1,len(x))]-c[np.maximum(j+1-n,0)])/n
+w=int(.02*SR); e=np.sqrt(np.maximum(0,box(v**2,w)))>.01; n=int(.35*SR); env=box(e.astype(float),n); g=1-.55*np.clip(env*2,0,1)
 h=np.ones(N)
 for u,w0 in hush: h[int(u*SR):int(w0*SR)]=0
-z=int(.12*SR); h=np.convolve(h,np.ones(z)/z,'same'); g=g*h
+z=int(.12*SR); h=box(h,z); g=g*h
 t=np.arange(N)/SR; fade=np.minimum(1,np.minimum(t/1.2,(TL['total']-t)/2.5)).clip(0,1); mus/=np.sqrt((mus**2).mean())
-m=mus*.026*g*fade; d=int(.011*SR); left=v+fx+m; right=v+fx+np.concatenate([np.zeros(d),m[:-d]])
+fx=fx*(1-.45*np.clip(env*2,0,1)); m=mus*.026*g*fade; d=int(.011*SR); left=v+fx+m; right=v+fx+np.concatenate([np.zeros(d),m[:-d]])
 o=np.stack([left,right],1); print('peak',np.abs(o).max()); o=np.tanh(o*1.15)/1.15 if np.abs(o).max()>.9 else o; sf.write(B/'mix.wav',o,SR)

@@ -71,7 +71,6 @@ a35@1.02 clock5
 a36@0 horn
 a36@.2 type
 a37@.5 whoosh
-a37@1.2 title
 b1@.2 pop
 b1@.42 pop
 b1@.58 pop
@@ -94,3 +93,13 @@ b13@.25 slam
 b13@.8 ding
 b14@.3 whoosh
 b14@.72 ding
+end@.7 title
+end@1.3 pop
+end@6.1 slam
+end@6.4 whoosh
+end@6.7 pop
+end@7 pop
+end@8 like
+end@10 like
+end@10.1 party
+end@11.6 bell
