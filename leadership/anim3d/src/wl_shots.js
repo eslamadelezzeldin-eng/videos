@@ -26,7 +26,7 @@ const ped = (x, t, k, at, o = {}) => P("pedestal", [x, 0, 0], { t: at, i: "rise"
   shot(y + B, "hall", { tr: "push", c: [{ ...A("k", [0, -1.7, 1.6, 0.25, "think", -0.1]) }, A("m", [0, 1.7, 1.6, -0.25, "clasp", 0.6])], p: [P("FaQuestion", [0, 3.7, 1], { t: y + 0.1, s: 1.6, bob: 1 })], cam: go(y, e(1) + 0.85, [0, 2.4, 11, 0, 3, 0], [0, 2.1, 9.2, 0, 2.8, 0]), tx: [[y, e(1) + 0.85, "Who is the |leader?|", "bc", 170]], ev: [[y + 0.1, "grand"]] }); }
 
 // ── 1 Four Words: the library of scores
-{ const j = w(2, "الباحث"), l = w(2, "٢٢١"), d = w(3, "القيادة"), g = w(3, "مجموعة"), z = w(3, "عشان"), p = w(4, "Process"), n = w(4, "مش"), f = w(4, "Influence"), m = w(5, "Common"), u = w(5, "مش");
+{ const j = w(2, "الباحث"), l = w(2, "٢٢١") - 0.5, d = w(3, "القيادة"), g = w(3, "مجموعة"), z = w(3, "عشان"), p = w(4, "Process"), n = w(4, "مش"), f = w(4, "Influence"), m = w(5, "Common"), u = w(5, "مش");
   shot(cAt(2), "scores", { tr: "slide", c: [A("h", [cAt(2), -6, 1.6, 1.3, "idle"], [s(2) + 0.6, -2.6, 1.8, 0.4, "present"])], cam: go(cAt(2), j, [0, 8, 22, 0, 6, -6], [-1, 2.8, 12.4, -0.6, 3.6, -1]), tx: [chap(2, 1, "Four Words", 1.8)] });
   shot(j + B, "scores", { c: [A("h", [0, -3, 1.8, 0.5, "present"])], p: [P("book", [1.4, 2, 0.4], { t: l - 0.2, s: 1, bob: 1 })], cam: go(j, s(3), [-1.4, 2.5, 11.6, -0.4, 3.2, 0], [0, 2.4, 10.4, -0.2, 3.1, 0]), tx: [[j, l - 0.1, "JOSEPH ROST |1991|", "bc", 155], [l, s(3) + B, "|221| definitions!", "bc", 175]] });
   shot(s(3) + B, "scores", { c: [A("h", [0, 0, 2, 0, "open"])], cam: go(s(3), d, [-0.6, 2, 9, 0, 2.8, 0], [0.3, 1.9, 7.8, 0, 2.7, 0]), tx: [[w(3, "أشهر"), d + B, "NORTHOUSE", "bc", 180]] });
