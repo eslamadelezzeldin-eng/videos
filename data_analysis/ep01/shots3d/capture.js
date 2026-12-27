@@ -5,5 +5,5 @@ const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader',
 const shot=async t=>Buffer.from((await p.evaluate(t=>{draw(t);return document.getElementById('out').toDataURL('image/jpeg',.94)},t)).split(',')[1],'base64');
 const [m,...a]=process.argv.slice(2);fs.mkdirSync(B+'/f3',{recursive:true});const nm=i=>B+'/f3/'+String(i).padStart(5,'0')+'.jpg';
 if(m=='still')for(const q of a){const[id,f]=q.split('@'),l=TL.lines.find(l=>l.id==id),i=Math.round((l?l.s+(l.e-l.s)*(f??.95):+id)*F),z=Date.now();fs.writeFileSync(nm(i),await shot(i/F));console.log(q,i,Date.now()-z,'ms')}
-else{const J=[];R3.forEach(([u,v])=>{for(let i=Math.floor(u*F);i<=Math.ceil(v*F);i++)J.push(i)});const[k,n]=a.map(Number);let c=0;for(let j=k;j<J.length;j+=n){fs.writeFileSync(nm(J[j]),await shot(J[j]/F));c++}console.log('film',k,c)}
+else{const J=[];R3.forEach(([u,v])=>{for(let i=Math.floor(u*F);i<=Math.ceil(v*F);i++)J.push(i)});const[k,n]=a.map(Number);let c=0;for(let j=k;j<J.length;j+=n){if(fs.existsSync(nm(J[j])))continue;fs.writeFileSync(nm(J[j]),await shot(J[j]/F));c++}console.log('film',k,c)}
 await b.close();s.close()})();
