@@ -1,5 +1,4 @@
-# Right Driver, Right Road
-## Contingency Theory
+# Contingency Theory - Right Driver, Right Road
 
 **التعليق الصوتي:** مصري · **الكتابة على الشاشة:** إنجليزي · **القائد:** نفس الشخصية بالبدلة
 
