@@ -124,9 +124,6 @@ g3@0 whoosh
 g3@.1 type
 g3@.64 ding
 g4@.37 womp
-g5@.02 whoosh
-g5@.12 pop
-g5@.47 like
-g5@.62 like
-g5@.63 party
-g5@.925 bell
+end@.1 whoosh
+end@2.2 pop
+end@2.3 title
