@@ -1,0 +1,5 @@
+@font-face{font-family:Baloo;font-weight:800;src:url(fonts/baloo-bhaijaan-2-arabic-800-normal.woff2);unicode-range:U+0600-06FF,U+200C-200E,U+FB50-FEFC}
+@font-face{font-family:Baloo;font-weight:800;src:url(fonts/baloo-bhaijaan-2-latin-800-normal.woff2);unicode-range:U+0000-00FF,U+2013-2026}
+@font-face{font-family:Baloo;font-weight:700;src:url(fonts/baloo-bhaijaan-2-arabic-700-normal.woff2);unicode-range:U+0600-06FF,U+200C-200E,U+FB50-FEFC}
+@font-face{font-family:Baloo;font-weight:700;src:url(fonts/baloo-bhaijaan-2-latin-700-normal.woff2);unicode-range:U+0000-00FF,U+2013-2026}
+*{margin:0;box-sizing:border-box}body{font-family:Baloo;overflow:hidden}
