@@ -197,3 +197,10 @@ Big ideas, made simple. Short animated courses in Egyptian Arabic: leadership, d
 
 **ألوان القناة:** أزرق بترولي `#174a5a`، وكريمي `#fff1d8`، وبرتقالي `#ffa53a` (وعلى الخلفية الفاتحة `#e07f1c`)، والنضارة `#15171a`.
 **الحروف:** اسم القناة مرسوم مخصوص. السلوجن والصور المصغرة بخط Baloo Bhaijaan 2 المجاني.
+
+## المقدمة (فولدر `intro/`)
+| الملف | تستخدمه فين |
+|---|---|
+| `Intro - without buttons (4 s).mp4` | أول كل فيديو |
+| `Intro - with buttons (8 s).mp4` | آخر الفيديو، أو أول فيديوهات القناة |
+| `Extra - glasses drop on the name (4 s).mp4` | نسخة بديلة: النضارة بتقع على الاسم |

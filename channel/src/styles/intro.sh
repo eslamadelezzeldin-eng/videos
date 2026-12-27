@@ -1,0 +1,7 @@
+#!/bin/bash
+# [FN=opening LAST=659] intro.sh <out folder> <width> <height> <pixel ratio> <t...|all> : frames of the opening (4 s, 25 a second, three looks per frame for motion blur)
+cd "$(dirname "$0")"; O="$1"; mkdir -p "$O"; A=../../../leadership/anim3d; NODE_PATH=$A/node_modules $A/node_modules/.bin/esbuild styles.js --bundle --format=iife --outfile="$O/b.js" --log-level=error || exit 1
+echo '<body style="margin:0"><script src="b.js"></script>' > "$O/p.html"; cat > "$O/f.js" <<'J'
+const {chromium}=require('playwright'),fs=require('fs');(async()=>{const [o,w,h,pr,...n]=process.argv.slice(2),b=await chromium.launch({args:["--use-gl=angle","--use-angle=swiftshader","--enable-unsafe-swiftshader","--ignore-gpu-blocklist"]}),p=await b.newPage({viewport:{width:+w,height:+h}});p.on('pageerror',e=>console.log(e.message));await p.goto('file://'+o+'/p.html?pr='+pr);await p.waitForFunction(()=>window.ready);for(const i of n){const f=`${o}/f_${String(i).padStart(3,'0')}.jpg`;if(fs.existsSync(f))continue;const u=await p.evaluate(([t,w,h,process_])=>{window[process_](t,w,h);return document.querySelector('canvas').toDataURL('image/jpeg',0.96)},[i/75,+w,+h,process.env.FN||'intro']);fs.writeFileSync(f,Buffer.from(u.split(',')[1],'base64'))}await b.close()})()
+J
+export NODE_PATH=/opt/node22/lib/node_modules; W=$2 H=$3 P=$4; shift 4; [ "$1" = all ] && set -- $(seq 0 ${LAST:-299}); N=4; for k in $(seq 0 $((N-1))); do L=(); i=0; for f in "$@"; do [ $((i%N)) = $k ] && L+=($f); i=$((i+1)); done; node "$O/f.js" "$O" $W $H $P "${L[@]}" & done; wait

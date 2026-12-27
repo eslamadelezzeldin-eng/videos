@@ -14,4 +14,6 @@ R={}
 for k,s in (('smile',1),('own',0)): B=b(s); R[k]={'b':B,'a':a(-B['box'][0],B['ax'])}; print(k,R[k]['a']['box'],B['box'])
 w=L.shewaya(); R['line']={'b':R['own']['b'],'a':{'box':[w.x,-378,0,161],'ink':L.outline(w.p),'hot':L.outline(w.g),'dots':[c(x,y,L.DR) for x,y in w.d],'hotdots':[],'rings':[w.l[0]]}}; print('line',w.x)
 R['mark']={'b':{'box':[-470,-2*L.R-33,208,161],'ink':L.outline([L.ring(0,-L.R),f'|M{L.R} {-L.R}V-10C{L.R} 84 6 128 -104 128','M-104 128h.1'])+L.outline([L.ring(-262,-L.R)]),'dots':[],'rings':[0,-262]}} # the waw and the meem alone
+ring=lambda x:L.outline([L.ring(x,-L.R)])[0]
+R['face']={'b':{'box':[-470,-2*L.R-33,208,161],'ink':[ring(0),ring(-260),L.outline([f'|M{L.R} {-L.R}V-10C{L.R} 84 6 128 -104 128','M-104 128h.1'])[0]],'dots':[],'rings':[0,-260]}} # the same, in three pieces that can move
 json.dump(R,open(H/'comic.json','w'))
