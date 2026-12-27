@@ -187,13 +187,13 @@ Big ideas, made simple. Short animated courses in Egyptian Arabic: leadership, d
 
 | الملف | مكانه |
 |---|---|
-| `1 Profile picture.png` | Picture (و `1b` نسخة بحرف الشين بس، أوضح في الحجم الصغير) |
+| `1 Profile picture.png` | Picture (و `1b` نسخة بالنضارة بس، أوضح في الحجم الصغير) |
 | `2 Banner.jpg` | Banner image |
-| `3 Watermark.png` | Video watermark، واختار "Entire video" |
+| `3 Watermark.png` | النضارة لوحدها: Video watermark، واختار "Entire video" |
 | `thumbnails/` | الصورة المصغرة لكل فيديو، بنفس الرقم |
 | `logo/` | اللوجو 3D، ومسطح للخلفية الفاتحة والغامقة، لأي استخدام بره يوتيوب |
 
 **مهم وانت بترفع:** في سؤال Audience اختار **"No, it's not made for kids"**. الفيديوهات أنيميشن بس للكبار، ولو اتعلمت للأطفال التعليقات بتتقفل.
 
-**ألوان القناة:** أخضر بترولي `#0d3b3b`، وعاجي `#fbf1dd`، ونحاسي `#e8a24a` (وعلى الخلفية الفاتحة `#c9772a`).
+**ألوان القناة:** أزرق بترولي `#174a5a`، وكريمي `#fff1d8`، وبرتقالي `#ffa53a` (وعلى الخلفية الفاتحة `#e07f1c`)، والنضارة `#15171a`.
 **الحروف:** اسم القناة مرسوم مخصوص. السلوجن والصور المصغرة بخط Baloo Bhaijaan 2 المجاني.

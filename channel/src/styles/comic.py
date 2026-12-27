@@ -12,4 +12,6 @@ def a(width,ax): # the dots of the yeh stay clear of the alef below
     e=-width+L.shewaya().x*-1; u=[20-e*.45,40-e*.55]; at=max(x for x,y in L.shewaya(0,*u,0).d if y==108); w=L.shewaya(0,*u,at-(ax-L.S/2-L.DR-20)); return {'box':[w.x,-378,0,161],'ink':L.outline(w.p),'hot':L.outline(w.g),'dots':[c(x,y,L.DR) for x,y in w.d],'hotdots':[],'rings':[w.l[0]]}
 R={}
 for k,s in (('smile',1),('own',0)): B=b(s); R[k]={'b':B,'a':a(-B['box'][0],B['ax'])}; print(k,R[k]['a']['box'],B['box'])
+w=L.shewaya(); R['line']={'b':R['own']['b'],'a':{'box':[w.x,-378,0,161],'ink':L.outline(w.p),'hot':L.outline(w.g),'dots':[c(x,y,L.DR) for x,y in w.d],'hotdots':[],'rings':[w.l[0]]}}; print('line',w.x)
+R['mark']={'b':{'box':[-470,-2*L.R-33,208,161],'ink':L.outline([L.ring(0,-L.R),f'|M{L.R} {-L.R}V-10C{L.R} 84 6 128 -104 128','M-104 128h.1'])+L.outline([L.ring(-262,-L.R)]),'dots':[],'rings':[0,-262]}} # the waw and the meem alone
 json.dump(R,open(H/'comic.json','w'))
