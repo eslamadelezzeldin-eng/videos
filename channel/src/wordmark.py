@@ -44,4 +44,13 @@ def union(ds): # joined letters become one clean outline
         q=h.bounds; o=min((g for g in R if g[0][0]<=q[0] and g[0][1]<=q[1] and g[0][2]>=q[2] and g[0][3]>=q[3]),key=lambda g:(g[0][2]-g[0][0])*(g[0][3]-g[0][1])); o[1]+=cmd(h)
     return [g[1] for g in R]
 a=word('معلومات',0); b=word('شوية',a[2]+230); out={'w':b[2],'ink':union(a[0])+union(b[0]),'dots':a[1]+b[1]}
-json.dump(out,open(H/'name.json','w')); print(out['w'],len(out['ink']),[[round(v) for v in d] for d in out['dots']])
+json.dump(out,open(H/'name.json','w'))
+# the same words one by one, and the slogan in its two colours (its dots stay part of the letters)
+def part(t,dots=True):
+    k,d,w=word(t,0)
+    if not dots: k=k+[f'M{x-r} {y}A{r} {r} 0 1 0 {x+r} {y}A{r} {r} 0 1 0 {x-r} {y}Z' for x,y,r in d]; return {'w':w,'ink':k,'dots':[]}
+    return {'w':w,'ink':union(k),'dots':d}
+slog=part('المعلومة التقيلة',False)
+# the two full stops are not in the Arabic font file: draw them at the end (left) of the first half
+slog={'w':slog['w']+330,'shift':330,'dots':[],'ink':slog['ink'],'stops':[70,230]}
+json.dump({'a':part('شوية'),'b':part('معلومات'),'s1':slog,'s2':part('بكارتون خفيف',False)},open(H/'words.json','w')); print({k:(round(v['w']),len(v['ink']),len(v['dots'])) for k,v in json.load(open(H/'words.json')).items()})
