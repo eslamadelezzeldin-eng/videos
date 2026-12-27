@@ -1,7 +1,7 @@
 # خطة سلسلة القيادة
 
 ## ترتيب العرض
-1. What Is Leadership? - The Baton Is Not Enough (الفيديو بيتعمل)
+1. What Is Leadership? - The Baton Is Not Enough ✅ خلص
 2. Trait vs Skills Approach - Born or Built? ✅ خلص
 3. Behavioral Approach - Heat and Heart (السكريبت جاهز)
 4. Situational Approach - One Style Doesn't Fit All ✅ خلص
@@ -18,7 +18,7 @@
 15. Culture and Leadership
 
 ## ترتيب الشغل
-What Is Leadership? الأول، وبعدها Behavioral، وبعدها من Path–Goal لحد الآخر بنفس ترتيب العرض.
+Behavioral الأول، وبعدها من Path–Goal لحد الآخر بنفس ترتيب العرض.
 
 ## القواعد
 - كل موضوع في فيديو لوحده.
