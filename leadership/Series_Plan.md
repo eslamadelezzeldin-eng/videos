@@ -1,7 +1,7 @@
 # خطة سلسلة القيادة
 
 ## ترتيب العرض
-1. What Is Leadership?
+1. What Is Leadership? - The Baton Is Not Enough (السكريبت جاهز)
 2. Trait vs Skills Approach - Born or Built? ✅ خلص
 3. Behavioral Approach
 4. Situational Approach - One Style Doesn't Fit All ✅ خلص
