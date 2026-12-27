@@ -35,4 +35,4 @@
 Data Analysis, تحليل البيانات, Descriptive Analytics, Diagnostic Analytics, Predictive Analytics, Prescriptive Analytics, Data Analyst, تعلم تحليل البيانات, Walmart
 
 ## End Screen في YouTube Studio
-من 4:47 لآخر الفيديو: حط عنصر Video فوق المربع اللي على الشمال.
+من 4:45 لـ 4:51: حط عنصر Video فوق المربع اللي في النص. بعد كده الخاتمة بتبدأ، فخلّيها فاضية.

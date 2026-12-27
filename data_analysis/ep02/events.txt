@@ -111,9 +111,6 @@ a16@0 whoosh
 a16@.1 type
 a16@.77 ding
 a17@.02 womp
-a18@.02 whoosh
-a18@.12 pop
-a18@.47 like
-a18@.62 like
-a18@.63 party
-a18@.925 bell
+end@.1 whoosh
+end@2.2 pop
+end@2.3 title

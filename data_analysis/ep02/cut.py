@@ -9,4 +9,5 @@ for i,a,b in zip(ID,F,F[1:]):
         s=R[k][0]-(.07 if k==a else min(.12,(R[k][0]-R[k-1][1])/2)); e=R[k][1]+(.2 if k==b-1 else min(MAX-.12,(R[k+1][0]-R[k][1])/2))
         if k+1<len(R): e=min(e,R[k+1][0]-.03)
         q=x[int(max(0,s)*sr):int(e*sr)].copy(); f=int(.006*sr); q[:f]*=np.linspace(0,1,f); q[-f:]*=np.linspace(1,0,f); st.append((n+(R[k][0]-s)*sr,R[k][3])); y.append(q); n+=len(q)
+    if i=='a18': y=[np.concatenate(y)[int(3.20*sr):]]  # Like and Subscribe are in the channel's outro
     sf.write(f'build/v/{i}.wav',np.concatenate(y),sr,subtype='FLOAT'); print(i,f'{n/sr:.2f}s',' '.join(f'{p/n:.2f}:{t[:14].strip()}' for p,t in st))

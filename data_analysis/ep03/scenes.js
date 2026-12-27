@@ -5,6 +5,7 @@ const TL=require('./build/timeline.json'),F=require('./facts.json'),R3=require('
 const LN=Object.fromEntries(TL.lines.map(l=>[l.id,l])),SC=Object.fromEntries(TL.scenes.map(s=>[s.id,s]));
 // warp.json: where in the recorded line the word of an effect really falls
 const WR=require('./warp.json'),WP=(i,f)=>{if(!WR[i]||f<=0||f>=1)return f;const k=[[0,0],...WR[i],[1,1]];let j=0;while(f>k[j+1][0])j++;const a=k[j],b=k[j+1];return a[1]+(b[1]-a[1])*(f-a[0])/(b[0]-a[0])};
+const BAR=292.460; // the length the progress bar counts to (about the film with its outro)
 let T=0;const A=(id,f=0)=>LN[id].s+(LN[id].e-LN[id].s)*WP(id,f),P=(id,f=0,d=.5)=>cl((T-A(id,f))/d),on=(a,b)=>T>=LN[a].s-.1&&T<LN[b||a].e+.2;
 const EV=fs.readFileSync(__dirname+'/events.txt','utf8').split('\n').filter(l=>/^[a-z]+\d*@/.test(l)).map(l=>{const[k,n]=l.split(/\s+/),[i,f]=k.split('@');return[SC[i]?SC[i].s+ +f:A(i,+f),n]});
 const RED='#ff5b70',GRN='#43e08a',SPC={S:'#4fd6c4',L:'#ffc15a',H:'#ff8ba0',Z:'#c58bff'},SPN={S:'فهيم',L:'لولو',H:'عمك الحاج',Z:'العرافة'},who={S:'host',L:'lolo',H:'hagg',Z:'zara'},BGC={S:'#174a5c',L:'#5a3a63',H:'#2d4d86',Z:'#43246e'};
@@ -133,7 +134,7 @@ module.exports=function(t){T=t;let i=TL.scenes.findIndex(s=>t<s.e);if(i<0)i=TL.s
   for(const[u,n]of EV)if(FL[n]&&t>=u&&t<u+.4){c.fillStyle=`rgba(${FL[n][1]},${FL[n][0]*(1-(t-u)/.4)**2})`;c.fillRect(0,0,W,H)}
   // slanted wipe between scenes, right to left
   for(let j=2;j<TL.scenes.length;j++){const u=(t-TL.scenes[j].s)/.34;if(Math.abs(u)<1){const x=-u*2300;[['#ffc94d',1150],['#5cc8ff',1070],['#0d1730',990]].forEach(([q,h])=>{c.fillStyle=q;c.beginPath();const a=W/2+x-h,b=W/2+x+h;c.moveTo(a+150,0);c.lineTo(b+150,0);c.lineTo(b-150,H);c.lineTo(a-150,H);c.fill()})}}
-  const v=c.createRadialGradient(W/2,H/2,700,W/2,H/2,1250);v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,'rgba(0,0,0,.4)');c.fillStyle=v;c.fillRect(0,0,W,H);c.fillStyle='rgba(255,255,255,.14)';c.fillRect(0,0,W,7);c.fillStyle=C.gold;c.fillRect(W-W*t/TL.total,0,W*t/TL.total,7);caption();const e=cl((TL.total-t)/.4);if(e<1){c.fillStyle=`rgba(0,0,0,${1-e})`;c.fillRect(0,0,W,H)}};
+  const v=c.createRadialGradient(W/2,H/2,700,W/2,H/2,1250);v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,'rgba(0,0,0,.4)');c.fillStyle=v;c.fillRect(0,0,W,H);c.fillStyle='rgba(255,255,255,.14)';c.fillRect(0,0,W,7);c.fillStyle=C.gold;c.fillRect(W-W*t/BAR,0,W*t/BAR,7);caption();const e=cl((TL.total-t)/.4);if(e<1){c.fillStyle=`rgba(0,0,0,${1-e})`;c.fillRect(0,0,W,H)}};
 // film frame -> which 3D picture (the rewind plays the opening backwards)
 module.exports.pic=i=>{const t=i/TL.fps;return R3.some(([a,b])=>t>=a&&t<=b)?i:-1};
 Object.assign(module.exports,{TL,X3,EV});

@@ -36,4 +36,4 @@
 Data Analysis, تحليل البيانات, Data Analyst, تعلم تحليل البيانات, تحليل البيانات للمبتدئين, Data Cleaning, Profit, Discount, John Snow
 
 ## End Screen في YouTube Studio
-من 4:48 لآخر الفيديو: حط عنصر Video فوق المربع اللي على الشمال.
+من 4:45 لـ 4:51: حط عنصر Video فوق المربع اللي في النص. بعد كده الخاتمة بتبدأ، فخلّيها فاضية.

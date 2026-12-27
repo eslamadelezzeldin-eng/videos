@@ -39,4 +39,4 @@
 Data Analysis, تحليل البيانات, أنواع البيانات, Types of Data, Numeric, Categorical, Discrete, Continuous, Nominal, Ordinal, Excel, تعلم تحليل البيانات
 
 ## End Screen في YouTube Studio
-من 4:40 لآخر الفيديو: حط عنصر Video فوق المربع اللي على الشمال.
+من 4:38 لـ 4:44: حط عنصر Video فوق المربع اللي في النص. بعد كده الخاتمة بتبدأ، فخلّيها فاضية.

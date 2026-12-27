@@ -5,6 +5,7 @@ const TL=require('./build/timeline.json'),F=require('./facts.json'),R3=require('
 const LN=Object.fromEntries(TL.lines.map(l=>[l.id,l])),SC=Object.fromEntries(TL.scenes.map(s=>[s.id,s]));
 // warp.json: where in the recorded line the word of an effect really falls
 const WR=require('./warp.json'),WP=(i,f)=>{if(!WR[i]||f<=0||f>=1)return f;const k=[[0,0],...WR[i],[1,1]];let j=0;while(f>k[j+1][0])j++;const a=k[j],b=k[j+1];return a[1]+(b[1]-a[1])*(f-a[0])/(b[0]-a[0])};
+const BAR=300.225; // the length the progress bar counts to (about the film with its outro)
 let T=0;const A=(id,f=0)=>LN[id].s+(LN[id].e-LN[id].s)*WP(id,f),P=(id,f=0,d=.5)=>cl((T-A(id,f))/d),on=(a,b)=>T>=LN[a].s-.1&&T<LN[b||a].e+.2;
 const EV=fs.readFileSync(__dirname+'/events.txt','utf8').split('\n').filter(l=>/^[a-z]+\d*@/.test(l)).map(l=>{const[k,n]=l.split(/\s+/),[i,f]=k.split('@');return[SC[i]?SC[i].s+ +f:A(i,+f),n]});
 const RED='#ff5b70',GRN='#43e08a',SPC={S:'#4fd6c4',L:'#ffc15a',H:'#ff8ba0',Z:'#c58bff'},SPN={S:'فهيم',L:'لولو',H:'عمك الحاج',Z:'العرافة'},who={S:'host',L:'lolo',H:'hagg',Z:'zara'},BGC={S:'#174a5c',L:'#5a3a63',H:'#2d4d86',Z:'#43246e'};
@@ -114,18 +115,13 @@ S.quiz=()=>{backdrop(T,1);if(T<A('a15')-.1){big('دورك يا محقق!',960,95
   else if(T<A('a17')-.1){guy('S',480,430,1.5,{mood:'happy',look:1});card(860,200,900,500,C.gold,P('a16',.02,.4),()=>{text('إجابتك في التعليقات',1310,300,{size:76,w:800,align:'center',color:C.gold});c.fillStyle='#fff';rr(940,390,740,130,30);c.fill();const s='نطّ سؤال ... و ...';text(s.slice(0,Math.ceil(s.length*P('a16',.1,1.2))),1640,456,{size:60,align:'right',color:'#17203c'});fade(P('a16',.45,.35),()=>text('الحل في أول الحلقة 3',1310,610,{size:56,align:'center'}))})}
   else{guy('H',700,430,1.6,{mood:'sad',look:1});juice(1330,520,1.5*pop(P('a17',.02,.4)));if(T>A('a17',.35)){c.save();c.strokeStyle=RED;c.lineWidth=34;c.lineCap='round';const p=P('a17',.35,.3);c.beginPath();c.moveTo(1150,300);c.lineTo(1150+360*p,300+440*p);c.stroke();c.restore()}big('عاوز تكييف!',1330,150,{size:130,color:C.cyan,p:P('a17',.55,.35),slam:1})}};
 
-// ---- the end: Like, Subscribe, next episode (the box on the left is free for YouTube's end screen video)
-S.end=()=>{backdrop(T,1);const u=T-SC.end.s,q=(a,d=.4)=>cl((u-a)/d),L1=A('a18',.47)-SC.end.s,L2=A('a18',.62)-SC.end.s,L3=A('a18',.925)-SC.end.s,press=a=>1-.12*Math.sin(Math.PI*cl((u-a+.08)/.3)),burst=(x,y,a,col)=>{const p=cl((u-a)/.7);if(p>0&&p<1)for(let i=0;i<14;i++){const g=i/14*6.283,r=120+190*out(p);c.save();c.globalAlpha=1-p;c.fillStyle=i%2?col:C.gold;c.beginPath();c.arc(x+Math.cos(g)*r*1.5,y+Math.sin(g)*r*.75,11*(1-p*.5),0,7);c.fill();c.restore()}};
-  big('عجبتك الحلقة؟',1400,120,{size:116,color:C.gold,p:q(.5),slam:1});
-  card(90,150,800,450,C.cyan,q(5.3),()=>{text('الحلقة 3 · قريبًا',490,280,{size:56,align:'center',color:C.mute});text('أنواع الـ Data',490,400,{size:112,w:800,align:'center',color:C.gold});text('والحل بتاع التحدي',490,515,{size:50,align:'center'})});
-  if(u<5.4)fade(1-q(5,.35),()=>guy('S',490,400,1.55,{mood:'happy',look:1}));
-  big('شوف الحلقة الجاية',490,680,{size:66,p:q(5.7)});
-  const a=q(.9),b=q(1.15),li=u>L1,su=u>L2;
-  if(a>0){pill(1400,330,470,150,pop(a)*press(L1),li?'#2f7bff':'#26345c');thumb(-120,-2,1.15+.35*Math.sin(Math.PI*cl((u-L1)/.5)),'#fff');text('Like',55,4,{size:88,w:800,align:'center',color:'#fff'});c.restore();burst(1400,330,L1,'#5cc8ff')}
-  if(b>0){pill(1330,540,620,150,pop(b)*press(L2),su?'#e9edf7':'#ff0033');text(su?'Subscribed':'Subscribe',0,4,{size:88,w:800,align:'center',color:su?'#17203c':'#fff'});c.restore();burst(1330,540,L2,'#ff5b70');const r=u-L3,w=r>0?Math.sin(r*22)*.45*Math.exp(-r*1.1):0;pill(1750,540,150,150,pop(b)*press(L3),r>0?C.gold:'#26345c');bell(0,4,1.05,w,r>0?'#17203c':'#fff');c.restore();burst(1750,540,L3,'#ffc94d')}
-  [['S',1040],['L',1280],['H',1520],['Z',1760]].forEach(([k,x],i)=>bub(k,'happy',x,810-Math.abs(Math.sin(T*4+i*.9))*16*(u>L2?1:.3),i?q(1.6+i*.15):q(5.4)));
-  const e=io(cl((u-L1+1)/.8)),f=io(cl((u-L1-.12)/(L2-L1-.2))),g=io(cl((u-L2-.35)/.7));if(e>0&&u<L3+1.6)hand(mix(mix(mix(1980,1500,e),1480,f),1765,g),mix(mix(mix(1000,345,e),560,f),560,g),1.15*press(L1)*press(L2)*press(L3));
-  text('المصادر: HBS Online · NOAA · New York Times',490,790,{size:36,w:400,align:'center',color:'#c9d4ee',a:q(6.2)});text('شركة NilaHome متخيلة، والـ Data معمولة للتعليم',490,845,{size:36,w:400,align:'center',color:'#c9d4ee',a:q(6.2)})};
+// ---- the end: next episode (the middle box is free for YouTube's end screen video). Like and Subscribe are in the channel's outro, see ../outro
+S.end=()=>{backdrop(T,1);const u=T-SC.end.s,q=(a,d=.4)=>cl((u-a)/d);
+  if(u<2.45)fade(1-q(2.1,.3),()=>guy('S',960,470,1.7,{mood:'happy',look:0,arm:.75+.25*Math.sin(T*9)}));
+  big('الحلقة الجاية',960,95,{size:120,color:C.gold,p:q(2.3),slam:1});
+  card(480,185,960,450,C.cyan,q(2.45),()=>{text('الحلقة 3 · قريبًا',960,290,{size:56,align:'center',color:C.mute});text('أنواع الـ Data',960,415,{size:120,w:800,align:'center',color:C.gold});text('والحل بتاع التحدي',960,540,{size:54,align:'center'})});
+  [['L',570],['S',830],['H',1090],['Z',1350]].forEach(([k,x],i)=>bub(k,'happy',x,800-Math.abs(Math.sin(T*4+i*.9))*16*(u<6?1:.3),q(2.70+i*.13),k=='S'?0:undefined));
+  text('المصادر: HBS Online · NOAA · New York Times',960,975,{size:36,w:400,align:'center',color:'#c9d4ee',a:q(3.20)});text('شركة NilaHome متخيلة، والـ Data معمولة للتعليم',960,1030,{size:36,w:400,align:'center',color:'#c9d4ee',a:q(3.20)})};
 function caption(){const l=TL.lines.find(l=>l.sp!='-'&&T>=l.s-.05&&T<=l.e+.22);if(!l)return;const sz=44;let rows=[l.cap];if(tw(l.cap,sz)>1300){const w=l.cap.split(' ');let b=1,bd=1e9;for(let i=1;i<w.length;i++){const d=Math.abs(tw(w.slice(0,i).join(' '),sz)-tw(w.slice(i).join(' '),sz));if(d<bd)bd=d,b=i}rows=[w.slice(0,b).join(' '),w.slice(b).join(' ')]}
   const wd=Math.max(...rows.map(r=>tw(r,sz)))+90,h=rows.length*56+24,y=1062-h;c.save();c.fillStyle='rgba(5,9,20,.88)';c.strokeStyle=SPC[l.sp];c.lineWidth=3;rr(960-wd/2,y,wd,h,20);c.fill();c.stroke();c.restore();rows.forEach((r,i)=>text(r,960,y+40+i*56,{size:sz,align:'center'}));const n=SPN[l.sp],nw=tw(n,28)+36;c.fillStyle=SPC[l.sp];rr(960+wd/2-nw-24,y-26,nw,42,21);c.fill();text(n,960+wd/2-24-nw/2,y-5,{size:28,w:800,align:'center',color:'#0a1020'})}
 const FL={shock:[1,'255,255,255'],guilty:[.8,'255,60,80'],boom:[.5,'255,220,150'],title:[.45,'120,200,255'],shockm:[.55,'255,255,255'],stamp:[.25,'255,255,255']},SH={slam:12,shockm:26,slice:18,alarm:12};
@@ -135,7 +131,7 @@ module.exports=function(t){T=t;let i=TL.scenes.findIndex(s=>t<s.e);if(i<0)i=TL.s
   for(const[u,n]of EV)if(FL[n]&&t>=u&&t<u+.4){c.fillStyle=`rgba(${FL[n][1]},${FL[n][0]*(1-(t-u)/.4)**2})`;c.fillRect(0,0,W,H)}
   // slanted wipe between scenes, right to left
   for(let j=2;j<TL.scenes.length;j++){const u=(t-TL.scenes[j].s)/.34;if(Math.abs(u)<1){const x=-u*2300;[['#ffc94d',1150],['#5cc8ff',1070],['#0d1730',990]].forEach(([q,h])=>{c.fillStyle=q;c.beginPath();const a=W/2+x-h,b=W/2+x+h;c.moveTo(a+150,0);c.lineTo(b+150,0);c.lineTo(b-150,H);c.lineTo(a-150,H);c.fill()})}}
-  const v=c.createRadialGradient(W/2,H/2,700,W/2,H/2,1250);v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,'rgba(0,0,0,.4)');c.fillStyle=v;c.fillRect(0,0,W,H);c.fillStyle='rgba(255,255,255,.14)';c.fillRect(0,0,W,7);c.fillStyle=C.gold;c.fillRect(W-W*t/TL.total,0,W*t/TL.total,7);caption();const e=cl((TL.total-t)/.4);if(e<1){c.fillStyle=`rgba(0,0,0,${1-e})`;c.fillRect(0,0,W,H)}};
+  const v=c.createRadialGradient(W/2,H/2,700,W/2,H/2,1250);v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,'rgba(0,0,0,.4)');c.fillStyle=v;c.fillRect(0,0,W,H);c.fillStyle='rgba(255,255,255,.14)';c.fillRect(0,0,W,7);c.fillStyle=C.gold;c.fillRect(W-W*t/BAR,0,W*t/BAR,7);caption();const e=cl((TL.total-t)/.4);if(e<1){c.fillStyle=`rgba(0,0,0,${1-e})`;c.fillRect(0,0,W,H)}};
 // film frame -> which 3D picture (the rewind plays the opening backwards)
 module.exports.pic=i=>{const t=i/TL.fps;return R3.some(([a,b])=>t>=a&&t<=b)?i:-1};
 Object.assign(module.exports,{TL,X3,EV});
