@@ -1,5 +1,4 @@
-# Born or Built?
-## Trait Approach vs Skills Approach
+# Trait vs Skills Approach - Born or Built?
 
 **التعليق الصوتي:** مصري · **الكتابة على الشاشة:** إنجليزي · **القائد:** نفس الشخصية بالبدلة
 
