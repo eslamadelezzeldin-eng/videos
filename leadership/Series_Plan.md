@@ -3,7 +3,7 @@
 ## ترتيب العرض
 1. What Is Leadership? - The Baton Is Not Enough ✅ خلص
 2. Trait vs Skills Approach - Born or Built? ✅ خلص
-3. Behavioral Approach - Heat and Heart (السكريبت جاهز)
+3. Behavioral Approach - Heat and Heart (الفيديو بيتعمل)
 4. Situational Approach - One Style Doesn't Fit All ✅ خلص
 5. Contingency Theory - Right Driver, Right Road ✅ خلص
 6. Path–Goal Theory
