@@ -48,9 +48,9 @@ json.dump(out,open(H/'name.json','w'))
 # the same words one by one, and the slogan in its two colours (its dots stay part of the letters)
 def part(t,dots=True):
     k,d,w=word(t,0)
-    if not dots: k=k+[f'M{x-r} {y}A{r} {r} 0 1 0 {x+r} {y}A{r} {r} 0 1 0 {x-r} {y}Z' for x,y,r in d]; return {'w':w,'ink':k,'dots':[]}
+    if not dots: k=union(k)+[f'M{x-r} {y}A{r} {r} 0 1 0 {x+r} {y}A{r} {r} 0 1 0 {x-r} {y}Z' for x,y,r in d]; return {'w':w,'ink':k,'dots':[]}
     return {'w':w,'ink':union(k),'dots':d}
-slog=part('المعلومة التقيلة',False)
+slog=part('معلومة تقيلة',False)
 # the two full stops are not in the Arabic font file: draw them at the end (left) of the first half
 slog={'w':slog['w']+330,'shift':330,'dots':[],'ink':slog['ink'],'stops':[70,230]}
-json.dump({'a':part('شوية'),'b':part('معلومات'),'s1':slog,'s2':part('بكارتون خفيف',False)},open(H/'words.json','w')); print({k:(round(v['w']),len(v['ink']),len(v['dots'])) for k,v in json.load(open(H/'words.json')).items()})
+json.dump({'a':part('شوية'),'b':part('معلومات'),'s1':slog,'s2':part('على الخفيف',False),'c':part('ش')},open(H/'words.json','w')); print({k:(round(v['w']),len(v['ink']),len(v['dots'])) for k,v in json.load(open(H/'words.json')).items()})

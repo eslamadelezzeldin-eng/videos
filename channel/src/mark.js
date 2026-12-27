@@ -1,5 +1,0 @@
-// the mark: the letter ش with a smile, its three dots are three "bits": circle, square, play
-exports.C = { navy: "#1c2d5f", deep: "#142248", ivory: "#fbf3e2", coral: "#ef7257", teal: "#3fb8a8", gold: "#f3bf4d" };
-exports.mark = (ink, c = exports.C, w = 80) => `<path d="M777 500V572A70 70 0 0 1 637 572V524M637 572A70 70 0 0 1 497 572V508V642A136 136 0 0 1 225 642V590" fill="none" stroke="${ink}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="566" cy="356" r="61" fill="${c.coral}"/><rect x="651" y="298" width="116" height="116" rx="31" fill="${c.teal}"/><path d="M615 162Q615 142 633 152L721 203Q737 213 721 223L633 274Q615 284 615 264Z" fill="${c.gold}" stroke="${c.gold}" stroke-width="18" stroke-linejoin="round"/>`;
-exports.svg = (o = {}) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" width="${o.size || 1000}" height="${o.size || 1000}">${o.bg ? `<rect width="1000" height="1000" rx="${o.r || 0}" fill="${o.bg}"/>` : ""}<g transform="translate(-1 18) ${o.k ? `translate(${500 * (1 - o.k)} ${500 * (1 - o.k)}) scale(${o.k})` : ""}">${exports.mark(o.ink || exports.C.ivory, o.c)}</g></svg>`;
