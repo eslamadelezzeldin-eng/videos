@@ -1,0 +1,2 @@
+// node events.js <work folder> : writes events.json, the film's own list of what appears when
+const {chromium}=require('/opt/node22/lib/node_modules/playwright');(async()=>{const o=process.argv[2],b=await chromium.launch({args:["--use-gl=angle","--use-angle=swiftshader","--enable-unsafe-swiftshader","--ignore-gpu-blocklist"]}),p=await b.newPage();p.on('pageerror',e=>console.log(e.message));await p.goto('file://'+o+'/page.html');require('fs').writeFileSync(o+'/events.json',JSON.stringify(await p.evaluate(()=>EVENTS())));await b.close()})()

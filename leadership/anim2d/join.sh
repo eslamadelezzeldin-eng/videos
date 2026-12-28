@@ -1,0 +1,8 @@
+#!/bin/bash
+# join.sh <work folder> <logo frames folder> <out.mp4> : f/ + the 3D logo ending + voice.wav + sfx.wav; the logo's time comes from events.json
+set -e; O="$1"; N=$(python3 -c "import json;print(int(json.load(open('$O/events.json'))['T']['logo']*25))"); TOT=$((N+210)); D=$(python3 -c "print($TOT/25)")
+if [ ! -f "$O/v.mp4" ]; then ffmpeg -v error -y -framerate 25 -i "$O/f/%05d.jpg" -framerate 75 -i "$2/f_%03d.jpg" -filter_complex "[0:v]trim=end_frame=$N,scale=1920:1080:out_range=tv,format=yuv420p,setsar=1[a];[1:v]tmix=frames=3,select='eq(mod(n,3),2)',setpts=N/25/TB,scale=1920:1080:flags=lanczos:out_range=tv,format=yuv420p,setsar=1,fps=25[b];[a][b]concat=n=2:v=1[v]" -map "[v]" -frames:v $TOT -r 25 -c:v libx264 -crf 18 -preset veryfast "$O/v.mp4"; fi
+ffmpeg -v error -y -i "$O/voice.wav" -i "$O/sfx.wav" -filter_complex "[0:a]highpass=f=70,loudnorm=I=-16:TP=-2:LRA=9,aresample=48000,aformat=channel_layouts=stereo,apad=whole_dur=$D,asplit[a][k];[1:a][k]sidechaincompress=threshold=0.04:ratio=3:attack=15:release=250[s];[a][s]amix=2:normalize=0[m]" -map "[m]" -t $D -c:a pcm_f32le "$O/m.wav"
+G=$(ffmpeg -hide_banner -nostats -i "$O/m.wav" -af ebur128=framelog=quiet -f null - 2>&1 | awk '/I:/{v=$2} END{print -16-v}')
+ffmpeg -v error -y -i "$O/v.mp4" -i "$O/m.wav" -map 0:v -map 1:a -af "volume=${G}dB,alimiter=limit=0.8:level=disabled" -c:v copy -c:a aac -b:a 192k -movflags +faststart -t $D "$3"
+ffprobe -v error -show_entries stream=codec_type,duration,nb_frames,width,height -of csv=p=0 "$3"; ffmpeg -hide_banner -nostats -i "$3" -vn -af ebur128=peak=true:framelog=quiet -f null - 2>&1 | grep -E "I:|Peak:"
