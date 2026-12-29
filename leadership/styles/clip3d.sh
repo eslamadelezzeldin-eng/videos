@@ -1,7 +1,7 @@
 #!/bin/bash
-# clip3d.sh <work folder> [frames] : like clip.sh, for the 3D film
-cd "$(dirname "$0")"; W=$1; shift; O=$W/film3d; mkdir -p $O/f; cp fonts.css ../anim2d/{people,rig,lib2}.js $W/cues.js $O/; ln -sfn $W/node_modules $O/node_modules
-NODE_PATH=../anim3d/node_modules ../anim3d/node_modules/.bin/esbuild film3d.js --bundle --format=iife --outfile=$O/all.js --log-level=error || exit 1
-sed 's#<svg id="v"#<canvas id="c" style="position:absolute;left:0;top:0;width:1920px;height:1080px"></canvas><svg id="v" style="position:absolute;left:0;top:0"#' play.html > $O/play.html
-sed 's#chromium.launch()#chromium.launch({args:["--use-gl=angle","--use-angle=swiftshader","--enable-unsafe-swiftshader","--ignore-gpu-blocklist"]})#' $W/cinema/go.js > $O/go.js
+# [FILM=logo3d] clip3d.sh <work folder> [frames] : like clip.sh, for the 3D films
+cd "$(dirname "$0")"; W=$1; shift; N=${FILM:-film3d}; O=$W/$N; mkdir -p $O/f; cp fonts.css ../anim2d/{people,rig,lib2}.js $W/cues.js ../../channel/src/fonts/baloo-bhaijaan-2-latin-800-normal.woff2 $O/; echo "@font-face{font-family:BalooL;font-weight:800;src:url(baloo-bhaijaan-2-latin-800-normal.woff2)}" >> $O/fonts.css; ln -sfn $W/node_modules $O/node_modules
+NODE_PATH=../anim3d/node_modules ../anim3d/node_modules/.bin/esbuild $N.js --bundle --format=iife --outfile=$O/all.js --log-level=error || exit 1
+sed 's#<svg id="v"#<canvas id="c" style="position:absolute;left:0;top:0;width:1920px;height:1080px"></canvas><svg id="v" style="position:absolute;left:0;top:0"#; s#<script src="all.js"></script>#<script>window.fontsReady=document.fonts.load("800 86px BalooL").catch(()=>0)</script><script>document.fonts.load("800 86px BalooL").then(()=>{const s=document.createElement("script");s.src="all.js";s.onload=()=>window.ok=1;document.body.append(s)})</script>#' play.html > $O/play.html
+sed 's#chromium.launch()#chromium.launch({args:["--use-gl=angle","--use-angle=swiftshader","--enable-unsafe-swiftshader","--ignore-gpu-blocklist"]})#' $W/cinema/go.js | sed 's#await p.evaluate(()=>{setTime#await p.waitForFunction(()=>window.ok);&#; s#HITS:FILM.HITS#HITS:FILM.HITS,THUD:FILM.THUD#' > $O/go.js
 for k in 0 1 2 3; do node $O/go.js $O $k 4 "$@" & done; wait
