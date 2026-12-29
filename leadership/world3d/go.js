@@ -1,0 +1,6 @@
+const { chromium } = require("playwright"), fs = require("fs");
+(async () => { const [o, ...n] = process.argv.slice(2), b = await chromium.launch({ args: ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"] }), p = await b.newPage({ viewport: { width: 1920, height: 1080 } }); p.on("pageerror", (e) => console.log("PAGE ERROR", e.message)); await p.goto("file://" + o + "/page.html"); await p.waitForFunction(() => window.ok, null, { timeout: 60000 });
+  if (n[0] === "events") fs.writeFileSync(o + "/events.json", JSON.stringify(await p.evaluate(() => ({ ev: FILM.events(), LOGO: FILM.LOGO, SHOTS: FILM.SHOTS, IRIS: FILM.IRIS, CARDS: FILM.CARDS, A5: FILM.NA5 }))));
+  else if (n[0] === "check") console.log((await p.evaluate(() => { const r = {}; for (let T = 0.3; T < FILM.LOGO; T += 0.4) for (const x of FILM.check(T)) { const k = x.split(" ").slice(0, -4).join(" "); r[k] = T.toFixed(1) + "s " + x; } return Object.values(r); })).join("\n"));
+  else for (const i of n) { const f = `${o}/f/${String(i).padStart(5, "0")}.jpg`; if (fs.existsSync(f)) continue; await p.evaluate((t) => setTime(t), i / 25); await p.screenshot({ path: f, type: "jpeg", quality: 95 }); }
+  await b.close(); })();
