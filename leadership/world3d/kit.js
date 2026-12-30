@@ -38,4 +38,4 @@ const q = (n, w) => cue(n, w), sy = (t, w) => say(t, w), bk = (t, i) => ((t * 0.
 const phAt = (m, s) => { const p = m.world(m["h" + s]); p.add(V(0, 0.26, 0.08)); phone.position.copy(p); phone.rotation.set(0, m.G.rotation.y, 0.08); glow.position.copy(p).add(V(0, 0.12, 0.08)); return p; };
 const render = () => R.render(S, C);
 const GLW = (str) => { let x = 0; for (const c of str) x += c === " " ? 0.38 : GL.g[c].a / GL.cap; return x; };
-export { GLW, THREE, V, PI, sn, cs, mx, cl1, rnd, m3, es, sp, wob, TEAL, CR, OR, SD, RED, COR, S, C, R, M, INK, ORM, WH, T2, ms, ball, tg, glyph, word, drop, stroke, Letter, cast, badge, boss, bx, place, crate, phone, glow, pl, light, goto, q, sy, bk, cam, phAt, render };
+export { key, GLW, THREE, V, PI, sn, cs, mx, cl1, rnd, m3, es, sp, wob, TEAL, CR, OR, SD, RED, COR, S, C, R, M, INK, ORM, WH, T2, ms, ball, tg, glyph, word, drop, stroke, Letter, cast, badge, boss, bx, place, crate, phone, glow, pl, light, goto, q, sy, bk, cam, phAt, render };
