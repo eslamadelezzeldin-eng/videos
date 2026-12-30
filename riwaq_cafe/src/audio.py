@@ -136,7 +136,10 @@ def env(x,at,re): # smoothed level, looking slightly ahead
 PRE,AT,GAP=10.,60.75,22.5; M=int((PRE+GAP)*SR)
 def spread(x): i=int(AT*SR); z=lambda s:np.zeros((int(s*SR),)+x.shape[1:]); return np.concatenate([z(PRE),x[:i],z(GAP),x[i:]])[:N+M]
 fx,send,vo=spread(fx),spread(send),spread(vo); N=N+M; n0=N; C=PRE+AT
-for t0,k,g,p in [(1.22,'switch',.9,0),(1.35,'spark',.7,.3)]+[(2.42+.625*j,'whoosh',.5,(-.6,.6)[j%2]) for j in range(4)]+[(5+.39*j,'whoosh',.55,(.7,-.7)[j%2]) for j in range(8)]+[(5+.1*j,'tick',.45,0) for j in range(30)]+[(9.0+.12*j,'ding',.12,.2*j-.5) for j in range(4)]\
+KIND=os.environ.get('INTRO','a'); TE={'a':[(1.22,'switch',.9,0),(1.35,'spark',.7,.3)]+[(2.42+.625*j,'whoosh',.5,(-.6,.6)[j%2]) for j in range(4)]+[(5+.39*j,'whoosh',.55,(.7,-.7)[j%2]) for j in range(8)]+[(5+.1*j,'tick',.45,0) for j in range(30)]+[(9.0+.12*j,'ding',.12,.2*j-.5) for j in range(4)],
+ 'b':[(.2,'whoosh',.25,-.5),(2.6,'whoosh',.25,.5),(5.0,'thud',.5,0),(5.55,'whoosh',.9,0),(6.15,'whoosh',.8,0)]+[(8.4+.12*j,'ding',.12,.2*j-.5) for j in range(4)],
+ 'c':[(.15+.22*j,'tick',.35,.1*j-.5) for j in range(10)]+[(2.3,'whoosh',.7,0)]+[(2.95+.625*j,'whoosh',.45,(-.5,.5)[j%2]) for j in range(8)]+[(2.5+.625*j,'thud',.45,0) for j in range(8)]+[(2.5+.1*j,'tick',.3,.4) for j in range(50)]+[(7.75,'whoosh',.8,0)]}[KIND]
+for t0,k,g,p in TE\
  +[(C-.15,'whoosh',.7,0)]+[(C+.9+4.6/29*j,'tick',.4,j/20-.7) for j in range(29)]+[(C+5.55,'ding',.7,0),(C+5.6,'whoosh',.5,0),(C+7.7,'whoosh',.5,.5),(C+12.6,'whoosh',.75,0)]\
  +[(C+13.6+4*r+q,k,g,0) for r in(0,1) for q,k,g in((0,'pop',.4),(.45,'tick',.5),(.75,'tick',.5),(1.1,'pop',.4),(1.35,'pop',.4),(1.7,'ding',.5),(2.4,'thud',.5))]: put(fx,_c['v_'+k],t0,g*.5,p,.15)
 E=np.clip(env(vo,.25,.035)/.12,0,1); F_=np.clip(env(np.abs(fx).max(1),.4,.1)/.6,0,1)

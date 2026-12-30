@@ -65,15 +65,35 @@ for b in range(4,NB):
     if K is Z and not last: n('bell',c[0]+12,t,4,92); [n('harp',m+24,t+.25*i,1.5,66) for i,m in enumerate(c+tuple(x+12 for x in c))]
 # teaser: a breath, the sign strikes on, four shots, time runs backwards, the title
 w=lambda s:s/.625
-[n('trem',m,0,1.95,30+8*i,0) for i,m in enumerate((57,64,69,76))]; [n('timp',45,w(.55)+.09*i,.1,30+7*i,0) for i in range(12)]; swell.append((1.25,1.5))
 def hit(s,c,lo,d,g):
     for m in c: [n(i,m+o,w(s),d,v*g,0) for i,o,v in(('horn',-12,116),('tbn',-12,106 if m<74 else 0),('choir',0,118),('slow',0,110),('vln',12,104),('tpt',0,100 if m>66 else 0))]
     [n(i,lo+o,w(s),d,118*g,0) for i,o in(('cb',0),('vlc',12),('tuba',0),('slow',0))]; n('timp',lo if lo>36 else lo+12,w(s),1,118*g,0); n('taiko',40,w(s),1,120*g,0); boom.append((s,1.3*g))
-hit(1.25,(57,60,64,69,76),33,1.95,1.); crash.append((1.25,1.3)); [n('vla',(57,64,69,64)[i%4]+12*(i%8>3),2+.25*i,.2,70+3*i,0) for i in range(8)]
-for j,(c,lo) in enumerate((((57,60,64,69),45),((53,57,60,72),41),((55,60,64,76),48),((55,59,62,79),43))): # one stab per shot
-    s=2.5+.625*j; hit(s,c,lo-12 if lo>44 else lo,.5,.95); crash.append((s,.35)); [n(i,c[k%4]+o,4+j+.25*k,.2,88,0) for k in range(4) for i,o in(('vla',0),('vln',12))]; n('taiko',45,4+j+.5,.4,90,0); n('taiko',52,4+j+.75,.3,80,0)
-for k in range(20): n('vln',93-k,8+.25*k,.22,104-2*k,0); n('vla',81-k,8+.25*k,.22,98-2*k,0); n('harp',96-k-(k%2)*5,8+.25*k,.6,84-2*k,0) # the rewind slides down twenty steps
-[n('trem',m,8,4.9,74,0) for m in(57,60,63,66)]; [n('timp',45,8+.625*k,.4,92,0) for k in range(8)]; [n('taiko',45,8+.625*k,.4,84,0) for k in range(8)]; swell+=[(5.0,.7),(8.12,1.7)]
+KIND=os.environ.get('INTRO','a')
+if KIND=='a':
+    [n('trem',m,0,1.95,30+8*i,0) for i,m in enumerate((57,64,69,76))]; [n('timp',45,w(.55)+.09*i,.1,30+7*i,0) for i in range(12)]; swell.append((1.25,1.5))
+    hit(1.25,(57,60,64,69,76),33,1.95,1.); crash.append((1.25,1.3)); [n('vla',(57,64,69,64)[i%4]+12*(i%8>3),2+.25*i,.2,70+3*i,0) for i in range(8)]
+    for j,(c,lo) in enumerate((((57,60,64,69),45),((53,57,60,72),41),((55,60,64,76),48),((55,59,62,79),43))): # one stab per shot
+        s=2.5+.625*j; hit(s,c,lo-12 if lo>44 else lo,.5,.95); crash.append((s,.35)); [n(i,c[k%4]+o,4+j+.25*k,.2,88,0) for k in range(4) for i,o in(('vla',0),('vln',12))]; n('taiko',45,4+j+.5,.4,90,0); n('taiko',52,4+j+.75,.3,80,0)
+    for k in range(20): n('vln',93-k,8+.25*k,.22,104-2*k,0); n('vla',81-k,8+.25*k,.22,98-2*k,0); n('harp',96-k-(k%2)*5,8+.25*k,.6,84-2*k,0) # the rewind slides down twenty steps
+    [n('trem',m,8,4.9,74,0) for m in(57,60,63,66)]; [n('timp',45,8+.625*k,.4,92,0) for k in range(8)]; [n('taiko',45,8+.625*k,.4,84,0) for k in range(8)]; swell+=[(5.0,.7),(8.12,1.7)]
+if KIND=='b': # a quiet piano over long strings, then the dive
+    for m,x in((57,0),(64,.5),(69,1),(72,1.5),(76,2),(72,3),(53,4),(60,4.5),(65,5),(69,5.5),(77,6),(76,7)): n('pno',m,x,3.2,74 if m>70 else 60,0); n('pno',m+12,x+.02,3,40,0) if m>70 else None
+    for c,x in(((45,57,64,72),0),((41,53,60,69),4)): [n('slow',m,x,4.1,58+4*x,0) for m in c]; [n('choir',m,x,4.1,34+7*x,0) for m in c[1:]]
+    n('glk',88,2,3,46,0); n('glk',89,6,3,50,0); n('timp',45,0,2,46,0); n('timp',41,4,2,56,0); boom+=[(0.,.5),(2.5,.6),(5.,1.),(6.25,1.6)]; swell+=[(5.,.6),(6.25,1.5),(8.12,1.5)]; crash.append((6.25,1.1))
+    for m in(48,55,60,64,67): n('slow',m,8,2,96,0); n('horn',m,8,2,92,0) if m<62 else None
+    [n('vla',(60,64,67,72)[i%4]+(12 if i>3 else 0),8+.25*i,.22,74+5*i,0) for i in range(8)]; [n('timp',43,9+.125*i,.12,56+7*i,0) for i in range(8)]
+    for m in(41,53,60,65,69,72,77): n('slow',m,10,1.5,104,0); n('horn',m-12 if m>64 else m,10,1.5,100,0); n('choir',m,10,1.5,96,0) if m>50 else None
+    for m in(43,55,59,62,67,71,79): n('slow',m,11.5,1.45,112,0); n('horn',m-12 if m>64 else m,11.5,1.45,106,0); n('choir',m,11.5,1.45,102,0) if m>50 else None
+    [n('harp',m,10+.1*i,2,92,0) for i,m in enumerate((53,57,60,65,69,72,77,81,84,89))]; [n('vln',77+(0,2,4,5,7,9,11,12)[i],11.5+.18*i,.2,88+3*i,0) for i in range(8)]; n('taiko',40,10,1,118,0); n('taiko',40,11.5,1,108,0)
+if KIND=='c': # the drawing ticks, then one step up for every stage
+    [n('harp',m,.25*i,.8,52+2*i,0) for i,m in enumerate((69,72,76,81,76,72,69,64)*2)]; [n('glk',m,x,1.5,50,0) for m,x in((81,0),(84,1),(88,2),(93,3))]; [n('trem',m,0,3.95,46,0) for m in(57,64,69)]; [n('vlc',45,.5*i,.3,48+7*i,0) for i in range(8)]; [n('timp',45,3+.125*i,.12,46+8*i,0) for i in range(8)]; swell+=[(2.5,1.3),(8.12,1.7)]
+    for j,(c,lo) in enumerate((((57,60,64),45),((57,60,65),41),((55,60,64),48),((55,59,62),43),((57,60,64,69),45),((57,60,65,69),41),((55,60,64,72),48),((59,62,67,74),43),((59,62,65,67,77),43))):
+        x=4+j; g=.55+.055*j; boom.append((x*.625,.5+.09*j)); crash.append((x*.625,.12+.05*j))
+        for m in c: n('horn',m,x,.7,104*g,0); n('tbn',m-12 if m>59 else m,x,.5,96*g,0); n('slow',m,x,.98,100*g,0); n('vln',m+12,x,.9,92*g,0); n('choir',m,x,.98,(70+6*j)*g*1.2,0)
+        [n(i,lo+o_,x,.9,112*g,0) for i,o_ in(('cb',-12),('vlc',0),('tuba',-12 if lo>43 else 0))]; n('taiko',40,x,.6,118*g,0); n('taiko',45,x+.5,.3,84*g,0); n('taiko',52,x+.75,.3,72*g,0); n('timp',lo,x,.6,112*g,0)
+        for k in range(4): n('vla',c[k%3]+12*(k==3),x+.25*k,.2,112*g,0); n('vlc',lo,x+.25*k,.2,86*g,0)
+        n('bell',c[-1]+12,x,1.4,84*g,0); n('tpt',c[-1]+(12 if c[-1]<67 else 0),x,.7,104*g,0) if j>3 else None
+    [n('timp',43,12+.125*i,.12,70+6*i,0) for i in range(8)]
 hit(8.125,(60,64,67,72,79),36,2.5,1.05); crash.append((8.125,1.5)); n('bell',72,13,4,110,0); n('bell',79,14,4,84,0); [n('harp',m,13.2+.09*i,3,96,0) for i,m in enumerate((60,64,67,72,76,79,84,88,91,96))]
 # first ten seconds of the story: one piano note, one idea
 for m,x in((69,0),(76,1.5),(72,2),(81,4),(76,5.5),(79,6),(76,8),(74,10),(72,12)): n('pno',m,x+16.4,3.5,74,0); n('glk',m+12,x+16.4,2,34,0)
