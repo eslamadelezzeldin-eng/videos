@@ -121,38 +121,39 @@ import subprocess,os; from vo import LINES
 def rd(p,ch,af='anull'): return np.frombuffer(subprocess.run(['ffmpeg','-loglevel','error','-i',p,'-af',af,'-ar',str(SR),'-ac',str(ch),'-f','f32le','-'],capture_output=True,check=True).stdout,np.float32).reshape(-1,ch).astype(float)
 def fit(x): o=np.zeros((N,x.shape[1])); k=min(N,len(x)); o[:k]=x[:k]; return o
 vo=np.zeros(N)
-for i,(a,b,_) in enumerate(LINES):
-    p=f'{sys.argv[4]}/{i:02d}.wav'
-    if not os.path.exists(p): print('no line',i); continue
+def say(i,p,a,b,vo):
+    if not os.path.exists(p): print('no line',i); return
     x=rd(p,1)[:,0]; e=np.convolve(np.abs(x),np.ones(882)/882,'same'); k=np.where(e>.012)[0]; q0,q1=max(0,k[0]-1300),min(len(x),k[-1]+6000); d=(q1-q0)/SR; r=max(1,d/(b-a))
     af=f'atrim=start_sample={int(q0)}:end_sample={int(q1)},atempo={r:.4f},highpass=f=75,equalizer=f=3200:t=q:w=1.2:g=2,acompressor=threshold=-22dB:ratio=3:attack=6:release=120:makeup=2'
     x=rd(p,1,f'aresample={SR},'+af)[:,0]; v=np.abs(x)>.02; x*=.17/np.sqrt((x[v]**2).mean()); x[:400]*=np.linspace(0,1,400); x[-2500:]*=np.linspace(1,0,2500)
-    i0=int(a*SR); x=x[:N-i0]; vo[i0:i0+len(x)]+=x; print(i,'speech %.1f / slot %.1f  tempo %.2f'%(d,b-a,r))
+    i0=int(a*SR); x=x[:len(vo)-i0]; vo[i0:i0+len(x)]+=x; print(i,'speech %.1f / slot %.1f  tempo %.2f'%(d,b-a,r))
+for i,(a,b,_) in enumerate(LINES): say(i,f'{sys.argv[4]}/{i:02d}.wav',a,b,vo)
 def env(x,at,re): # smoothed level, looking slightly ahead
     n=int(.02*SR); y=np.abs(x[:len(x)//n*n]).reshape(-1,n).max(1); o=np.zeros_like(y); c=0
     for i,u in enumerate(np.maximum(y,np.roll(y,-6))): c+= (u-c)*(at if u>c else re); o[i]=c
     return np.interp(np.arange(len(x)),np.arange(len(o))*n,o)
 # the teaser goes in front and the cost and risk screens go in at 60.75: effects and narration keep their places around them
-PRE,AT,GAP=10.,60.75,22.5; M=int((PRE+GAP)*SR)
+PRE,AT,GAP=10.,60.75,47.5; M=int((PRE+GAP)*SR)
 def spread(x): i=int(AT*SR); z=lambda s:np.zeros((int(s*SR),)+x.shape[1:]); return np.concatenate([z(PRE),x[:i],z(GAP),x[i:]])[:N+M]
-fx,send,vo=spread(fx),spread(send),spread(vo); N=N+M; n0=N; C=PRE+AT
+fx,send,vo=spread(fx),spread(send),spread(vo); N=N+M; n0=N; C=PRE+AT+.25 # C: second 1000 of the overlay clock
+say('cost',sys.argv[4]+'/i0.wav',C+.6,C+22.9,vo); say('risk',sys.argv[4]+'/i1.wav',C+23.4,C+46.9,vo)
 KIND=os.environ.get('INTRO','a'); TE={'a':[(1.22,'switch',.9,0),(1.35,'spark',.7,.3)]+[(2.42+.625*j,'whoosh',.5,(-.6,.6)[j%2]) for j in range(4)]+[(5+.39*j,'whoosh',.55,(.7,-.7)[j%2]) for j in range(8)]+[(5+.1*j,'tick',.45,0) for j in range(30)]+[(9.0+.12*j,'ding',.12,.2*j-.5) for j in range(4)],
  'b':[(.2,'whoosh',.25,-.5),(2.6,'whoosh',.25,.5),(5.0,'thud',.5,0),(5.55,'whoosh',.9,0),(6.15,'whoosh',.8,0)]+[(8.4+.12*j,'ding',.12,.2*j-.5) for j in range(4)],
  'c':[(.15+.22*j,'tick',.35,.1*j-.5) for j in range(10)]+[(2.3,'whoosh',.7,0)]+[(2.95+.625*j,'whoosh',.45,(-.5,.5)[j%2]) for j in range(8)]+[(2.5+.625*j,'thud',.45,0) for j in range(8)]+[(2.5+.1*j,'tick',.3,.4) for j in range(50)]+[(7.75,'whoosh',.8,0)],
  'd':[(1.75,'whoosh',.7,.3),(2.0,'thud',.4,0)]+[(2.45+.17*j,'whoosh',.3,.6-.15*j) for j in range(9)]+[(4.75,'rise',.5,0),(4.8,'whoosh',.5,0),(7.05,'thud',.7,0),(8.1,'switch',.8,0),(8.2,'spark',.6,.3)],
  'e':[(.1,'whoosh',.35,-.6),(1.6,'whoosh',.35,.6),(3.1,'whoosh',.4,-.5),(4.4,'whoosh',.4,.5),(5.7,'whoosh',.5,-.4),(6.9,'whoosh',.5,.4)]+[(3.6+.11*j,'tick',.22,(j%7)/3-1) for j in range(36)]+[(8.1,'switch',.8,0),(8.2,'spark',.6,.3)]}[KIND]
 for t0,k,g,p in TE\
- +[(C-.15,'whoosh',.7,0)]+[(C+.9+4.6/29*j,'tick',.4,j/20-.7) for j in range(29)]+[(C+5.55,'ding',.7,0),(C+5.6,'whoosh',.5,0),(C+7.7,'whoosh',.5,.5),(C+12.6,'whoosh',.75,0)]\
- +[(C+13.6+4*r+q,k,g,0) for r in(0,1) for q,k,g in((0,'pop',.4),(.45,'tick',.5),(.75,'tick',.5),(1.1,'pop',.4),(1.35,'pop',.4),(1.7,'ding',.5),(2.4,'thud',.5))]: put(fx,_c['v_'+k],t0,g*.5,p,.15)
+ +[(C-.4,'whoosh',.7,0)]+[(C+1.6+4.2/29*j,'tick',.35,j/20-.7) for j in range(29)]+[(C+t,k,g,p) for t,k,g,p in((5.8,'whoosh',.45,0),(6.2,'pop',.4,0),(7.4,'ding',.4,.3),(11.4,'pop',.4,0),(12.6,'ding',.4,.3),(13.0,'whoosh',.35,0),(13.4,'pop',.35,0),(14.5,'ding',.35,.3),(17.0,'whoosh',.45,0),(19.3,'pop',.4,0),(20.7,'ding',.7,0),(22.8,'whoosh',.7,0))]\
+ +[(C+23+t,k,g,0) for r in((2.4,3.2,4.3,6.2,7.9,8.2,8.6,9.3,13),(14.1,14.9,15.5,16.1,16.4,16.7,17,17.4,19.8)) for t,k,g in zip(r,('pop','tick','tick','pop','pop','pop','ding','tick','thud'),(.4,.4,.4,.3,.35,.35,.45,.4,.4))]+[(C+44.2,'ding',.5,-.2),(C+44.45,'ding',.5,.2)]: put(fx,_c['v_'+k],t0,g*.5,p,.15)
 E=np.clip(env(vo,.25,.035)/.12,0,1); F_=np.clip(env(np.abs(fx).max(1),.4,.1)/.6,0,1)
 Q=np.clip(env(vo,.12,.04)/.10,0,1); Q=Q*Q*(3-2*Q) # the music steps back for the narration and stays back between words
 mus=fit(rd(sys.argv[3],2)); mus*=.14/np.sqrt((mus**2).mean())
 ir=np.stack([lp(noise(1.1),4500)*np.exp(-T(1.1)*6) for _ in range(2)],1); ir/=np.sqrt((ir**2).sum(0)); L=N+len(ir)
 room=np.stack([np.fft.irfft(np.fft.rfft(send[:,i]*.5+vo*.10,L)*np.fft.rfft(ir[:,i],L),L)[:N] for i in(0,1)],1)
-Q*=np.where(np.arange(N)/SR>262,.72,1)*np.clip((269.92-np.arange(N)/SR)/.25,0,1) # the closing chords stay present under the three words
+Q*=np.where(np.arange(N)/SR>287,.72,1)*np.clip((294.92-np.arange(N)/SR)/.25,0,1) # the closing chords stay present under the three words
 mix=mus*((1-.82*Q)*(1-.25*F_))[:,None]+fx*.42*(1-.72*E)[:,None]+vo[:,None]+room*.5
 mix*=.82/np.percentile(np.abs(mix),99.95); mix=np.where(np.abs(mix)>.8,np.sign(mix)*(.8+.17*np.tanh((np.abs(mix)-.8)/.17)),mix)
-tt=np.arange(N)/SR; mix*=(np.minimum(1,tt/.4)*np.clip((276.5-tt)/2.2,0,1))[:,None]
+tt=np.arange(N)/SR; mix*=(np.minimum(1,tt/.4)*np.clip((301.5-tt)/2.2,0,1))[:,None]
 with wave.open(sys.argv[2],'wb') as o: o.setnchannels(2);o.setsampwidth(2);o.setframerate(SR);o.writeframes((mix*24800).astype('<i2').tobytes())
 v=E>.5; db=lambda x:round(20*np.log10(np.sqrt((x**2).mean())+1e-9),1)
 print('peak',round(abs(mix).max(),3),'| voice vs bed while speaking: %.1f dB'%(db(vo[v])-db((mix-vo[:,None]*(mix.std()/max(mix.std(),1e-9)))[v].mean(1)*0+(mus*((1-.82*Q)*(1-.25*F_))[:,None]+fx*.42*(1-.72*E)[:,None])[v].mean(1))),'| level',db(mix))

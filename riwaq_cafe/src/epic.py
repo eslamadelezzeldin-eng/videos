@@ -3,7 +3,7 @@
 import sys,os,subprocess,tempfile,wave,numpy as np
 from concurrent.futures import ThreadPoolExecutor
 from music import Score
-SF='/usr/share/sounds/sf2/MuseScore_General_Full.sf2'; SR=44100; PRE,CUT,GAP=10.,60.,22.5; END=277.; N=int(END*SR); BAR=2.5 # a 10 s teaser first, and 22.5 s of cost and risk screens after second 60 of the first cut
+SF='/usr/share/sounds/sf2/MuseScore_General_Full.sf2'; SR=44100; PRE,CUT,GAP=10.,60.,47.5; END=302.; N=int(END*SR); BAR=2.5 # a 10 s teaser first, and 47.5 s of cost and risk screens after second 60 of the first cut
 # name: (GM program, pan, dry gain, hall send)
 INS=dict(vln=(48,40,1.35,.5),vla=(48,56,2.1,.5),vlc=(48,84,2.4,.45),cb=(43,92,1.9,.35),slow=(49,60,.9,.7),trem=(44,50,.7,.7),horn=(60,46,1.05,.8),tpt=(56,74,.75,.7),tbn=(57,80,.75,.6),tuba=(58,86,.9,.5),brs=(61,70,.65,.7),choir=(52,64,.95,1.),bell=(14,30,1.1,.9),harp=(46,36,2.,.7),pno=(0,58,1.,.6),glk=(9,34,.6,.9),timp=(47,64,1.9,.7),taiko=(116,64,1.7,.6),solo=(42,72,1.1,.8))
 S={}
@@ -23,11 +23,11 @@ def lev(t): # level of the score at a second of the final film
     t-=PRE
     if t<0: return None
     if t<CUT: return next(l for e,l in LEV if t<e)
-    if t<CUT+12.5: return (.9,.95,.6,.55,.55,.75,0,.8,A)
+    if t<CUT+25: return (.7,.85,.6,.5,.35,.6,0,.6,A)
     if t<CUT+GAP: return (.6,.9,.8,.75,.5,.6,0,.55,A)
     return next(l for e,l in LEV if t-GAP<e)
 st=0; prev=None
-NB=105
+NB=115
 for b in range(4,NB):
     z=b*BAR; L=lev(z+.01); O,B,P,H,R,M,T,D,K=L; t=b*4; new=L is not prev
     if prev is None or K is not prev[8]: st=b
@@ -116,7 +116,7 @@ hit(8.125,(60,64,67,72,79),36,2.5,1.05); crash.append((8.125,1.5)); n('bell',72,
 # first ten seconds of the story: one piano note, one idea
 for m,x in((69,0),(76,1.5),(72,2),(81,4),(76,5.5),(79,6),(76,8),(74,10),(72,12)): n('pno',m,x+16.4,3.5,74,0); n('glk',m+12,x+16.4,2,34,0)
 n('pno',33,16.4,8,80); n('pno',45,16.4,8,70); boom.append((10.25,.6))
-LG=262. # second the logo scene starts
+LG=287. # second the logo scene starts
 # logo: every page, letter and slogan word has its own note, then the full orchestra (seconds from LG)
 q=lambda s:(LG+s)/.625
 [n('trem',m,q(.1),7.1,62,0) for m in(55,60,64)]; [n('choir',m,q(.1),7.1,74,0) for m in(48,55,60,64)]
@@ -171,4 +171,4 @@ for c in(0,1): out[:,c]=eq(band(out[:,c],28,17000))
 e=np.sqrt(np.convolve((out**2).mean(1)[::441],np.hanning(150)/np.hanning(150).sum(),'same')); e=np.interp(np.arange(N),np.arange(len(e))*441,e); ref=np.percentile(e,80); out*=((np.maximum(e,ref*.12)/ref)**-.3)[:,None]
 out/=np.percentile(np.abs(out),99.9); out=np.tanh(out*.95)*.88; out*=np.clip((END-.4-np.arange(N)/SR)/1.2,0,1)[:,None]
 with wave.open(sys.argv[1],'wb') as o: o.setnchannels(2);o.setsampwidth(2);o.setframerate(SR);o.writeframes((out*32000).astype('<i2').tobytes())
-print('stems',len(S),'peak',abs(out).max().round(2),'rms per 10 s',[round(20*np.log10(np.sqrt((out[i*SR:(i+10)*SR]**2).mean())+1e-9),1) for i in range(0,270,10)])
+print('stems',len(S),'peak',abs(out).max().round(2),'rms per 10 s',[round(20*np.log10(np.sqrt((out[i*SR:(i+10)*SR]**2).mean())+1e-9),1) for i in range(0,300,10)])

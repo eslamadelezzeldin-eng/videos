@@ -10,6 +10,10 @@
 | `src/signs.js` | signage textures in `assets/` |
 | `src/epic.py` | orchestral score of the final film |
 | `src/audio.py` | music, sound effects, logo sting, timed from `sfx.json` |
-| `src/assemble.sh` | final composite |
+| `src/assemble.sh` | composite of the story part |
+| `src/intro.py`, `segment.sh` | the 10 s opening (`a` is the one used; `b`, `c`, `teaser.py`, `cloud.py`, `book.py` are the alternatives) |
+| `src/finale.py`, `fx.py`, `logo_cam.py` | light show over the closing logo |
+
+Film order (5:01): opening 10 s, story up to 1:10, cost baseline and risk register 47.5 s, rest of the story, closing.
 
 Needs: `pip install bpy numpy`, Playwright, ffmpeg, `@fontsource/{poppins,cairo}` (path in `FONTS`).
