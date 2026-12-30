@@ -1,5 +1,5 @@
 // Things the letters meet on the way. Each one hides itself every frame until put() shows it.
-import * as THREE from "three"; import { V, PI, sn, cs, rnd, CR, OR, SD, RED, COR, S, M, INK, ORM, WH, ms, ball, tg, bx, badge, crate, place } from "./kit.js";
+import * as THREE from "three"; import { V, PI, sn, cs, rnd, CR, OR, SD, RED, COR, S, M, INK, ORM, WH, ms, ball, tg, bx, badge, crate } from "./kit.js";
 export const all = [], def = (g) => { g.visible = false; S.add(g); all.push(g); return g; }, G = (...m) => { const g = new THREE.Group(); g.add(...m); return g; };
 export const put = (g, x, y, z = 0, o = {}) => { g.visible = true; g.position.set(x, y, z); g.rotation.set(o.rx || 0, o.ry || 0, o.rz || 0); const s = o.s ?? 1; Array.isArray(s) ? g.scale.set(...s) : g.scale.setScalar(Math.max(0.001, s)); return g; };
 const ext = (p, d, m, b = 0.03) => ms(new THREE.ExtrudeGeometry(new THREE.Shape(p.map(([x, y]) => new THREE.Vector2(x, y))), { depth: d, bevelSize: b, bevelThickness: b, bevelSegments: 4, curveSegments: 20 }), m), cyl = (r, h, m, x = 0, y = 0, z = 0, r2 = r) => ms(new THREE.CylinderGeometry(r, r2, h, 40), m, x, y, z);
@@ -33,12 +33,3 @@ export const orb = def(ball(0.32, GO, 0, 0, 0)), mirror = def(G(bx(1.9, 3.2, 0.1
 export const mini = Array.from({ length: 99 }, (_, i) => { const m = M(COLS[(Math.floor(i / 3)) % 6]); return def(G(ball(0.17, m, 0, 0.5, 0), ms(new THREE.ConeGeometry(0.2, 0.45, 20), m, 0, 0.22, 0))); });
 export const conf = Array.from({ length: 70 }, (_, i) => def(bx(0.14, 0.2, 0.02, 0, 0, 0, M(COLS[i % 6])))), bricks = Array.from({ length: 12 }, (_, i) => def(bx(0.78, 0.4, 0.5, 0, 0, 0, M(i % 2 ? "#d9694f" : "#cf7a22", { roughness: 0.7 }))));
 export const egg = def((() => { const m = M("#fff1d8"), a = ms(new THREE.SphereGeometry(0.85, 40, 24, 0, 2 * PI, 0, PI / 2), m), b = ms(new THREE.SphereGeometry(0.85, 40, 24, 0, 2 * PI, PI / 2, PI / 2), m); a.scale.y = 1.35; const g = G(a, b); g.top = a; return g; })());
-// ---- the places
-const sh = (g, x, y, w) => g.add(bx(w, 0.12, 0.35, x, y, 0));
-place("library", "#2f5f52", "#3a7263", (g) => { for (let r = 0; r < 5; r++) { sh(g, 0, 0.5 + r * 1.75, 40); for (let i = 0; i < 74; i++) { if (rnd(i + r * 80) < 0.13) continue; const h = 0.9 + rnd(i * 3 + r) * 0.55; const b = bx(0.38, h, 0.24, -18.5 + i * 0.5, 0.56 + r * 1.75 + h / 2, 0); b.rotation.z = rnd(i + r * 7) > 0.88 ? 0.16 : 0; g.add(b); } } });
-place("study", "#80573f", "#91674d", (g) => { for (let i = 0; i < 26; i++) g.add(bx(1.15, 9.4, 0.08, -18 + i * 1.45, 5.6, 0)); g.add(bx(44, 0.35, 0.22, 0, 1.0, 0)); });
-place("city", "#2c4b72", "#385b87", (g) => { for (let i = 0; i < 26; i++) { const h = 2.2 + rnd(i) * 4.4; g.add(bx(1.25, h, 0.1, -18 + i * 1.45, h / 2, 0)); for (let k = 0; k < h - 1; k++) if (rnd(i * 9 + k) > 0.6) g.add(bx(0.2, 0.26, 0.14, -18.25 + i * 1.45 + (rnd(k + i) > 0.5 ? 0.5 : 0), 0.7 + k, 0, M("#4f739f"))); } });
-place("stage", "#553d63", "#674b77", (g) => { for (let i = 0; i < 40; i++) g.add(cyl(0.42, 12, g.m || (g.m = M("#674b77", { roughness: 0.85 })), -19 + i * 0.95, 6, -0.25)); });
-place("throne", "#434c60", "#515c73", (g) => { for (let i = 0; i < 9; i++) { const x = -18 + i * 4.5; g.add(cyl(0.6, 9, g.m || (g.m = M("#515c73", { roughness: 0.85 })), x, 4.5, 0), bx(1.7, 0.4, 0.7, x, 0.2, 0.1), bx(1.7, 0.4, 0.7, x, 8.4, 0.1)); } });
-place("morning", "#4b7f7b", "#5d948f", (g) => { const w = M("#74aaa6", { roughness: 0.9 }); for (let i = 0; i < 5; i++) { const x = -14 + i * 7; g.add(bx(4.6, 5, 0.06, x, 4.2, 0, w), bx(0.16, 5.2, 0.16, x, 4.2, 0), bx(4.8, 0.16, 0.16, x, 4.2, 0), bx(5, 0.25, 0.4, x, 1.6, 0.1)); } });
-place("card", "#17434d", "#1d505b", (g) => { for (let r = 0; r < 4; r++) for (let i = 0; i < 12; i++) for (const s of [-1, 1]) { const o = ms(new THREE.TorusGeometry(0.42, 0.07, 10, 40), g.m || (g.m = M("#1f5561", { roughness: 0.9 })), -16.5 + i * 3 + s * 0.47 + (r % 2) * 1.5, 1.1 + r * 2.2, 0); o.castShadow = false; g.add(o); } });
