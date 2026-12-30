@@ -1,7 +1,7 @@
 """Original score + sound effects, synthesised and synced to the 3D timeline (sfx.json written by render.py)."""
 import numpy as np, json, sys, wave
-W=lambda t: t+15*(t>=27.9)+10*(t>=31.6)+10*(t>=56.6) # extra 2D screens
-SR=44100; DUR=213.0; N=int(SR*DUR); rng=np.random.default_rng(3)
+from timeline import fwd as W,INS # story time -> film time
+SR=44100; DUR=240.5; N=int(SR*DUR); rng=np.random.default_rng(3)
 mus=np.zeros((N,2)); fx=np.zeros((N,2)); send=np.zeros((N,2))
 def put(b,x,t,g=1,pan=0,rev=0):
     i=int(t*SR); 
@@ -92,10 +92,10 @@ for i in range(4): s(158.4+.25*i,'pop',.6)
 s(163.3,'rise',.5); s(164.2,'glass',.8); s(164.4,'ding',.5)
 s(81.2,'ding',.7)
 def raw(t,n,g,p=0): _c.setdefault('v_'+n,V(n)); put(fx,_c['v_'+n],t,g*.62,p,.15)
-raw(35.15,'whoosh',.75); raw(42.65,'whoosh',.75); raw(46.65,'whoosh',.75); raw(81.65,'whoosh',.75)
+raw(35.15,'whoosh',.75); raw(42.65,'whoosh',.75); raw(46.65,'whoosh',.75); raw(86.65,'whoosh',.75)
 for i in range(5): raw(36.4+.25*i,'tick',.5)
 raw(37.1,'thud',.4); raw(38.9,'thud',.4)
-for i in range(10): raw(82.6+.22*i,'tick',.45,(i-5)/8)
+for i in range(10): raw(87.6+.22*i,'tick',.45,(i-5)/8)
 for i in range(3): raw(28.4+.3*i,'pop',.5)
 raw(29.7,'ding',.5)
 for i in range(5): raw(30.4+.35*i,'thud',.4); raw(30.65+.35*i,'tick',.5)
@@ -103,14 +103,16 @@ for i in range(6): raw(47.3+.12*i,'pop',.3)
 for i in range(9): raw(48.1+.5*i,'tick',.7,(i-4)/6);
 raw(53.9,'ding',.6)
 for q in(53.8,92.1,115.9,124.4,126.9,130.9,133.1): s(q+.1,'pop',.4); s(q+.45,'ding',.5)
-for a in(36,57,66,74,82,106,120,129,137,146): s(a+.15,'whoosh',.4); s(a+1.12,'thud',1.2); s(a+1.12,'clank',.25); s(a+1.95,'pop',.5) # the activity box drops onto the site
+for p,d,n in INS: # the activity box lifts out of the diagram and drops onto the site
+    if len(n)>2: continue
+    a=W(p)-2.5; raw(a+.02,'pop',.35); raw(a+.5,'whoosh',.45); raw(a+1.53,'thud',1.3); raw(a+1.53,'clank',.3); raw(a+2.4,'whoosh',.3)
 # ambience: construction drill + café murmur
 def drill(t0,d): t=T(d); put(fx,(lp(np.sign(np.sin(2*np.pi*118*t+3*np.sin(2*np.pi*31*t))),3000)*.5+hp(noise(d),2500)*.15)*np.minimum(1,t/.05)*np.minimum(1,(d-t)/.08),W(t0),.055,.4,.2)
 for a,d in((58.6,.7),(59.6,.5),(62.0,.8),(63.1,.5),(66.9,.6),(68.0,.5),(70.1,.7),(83.4,.6),(84.3,.5),(117.4,.4)): drill(a,d)
 for a in(60.3,60.62,60.94,75.0,75.35,75.7,89.8,90.2,90.6,118.2,118.5): s(a,'clank',.35)
 t=T(18); m=sum(lp(hp(noise(18),q*.8),q*1.2)*(.6+.4*np.sin(2*np.pi*rng.uniform(.3,1.4)*t+q)) for q in(300,480,700,1050)); put(fx,m*np.minimum(1,t/2)*np.minimum(1,(18-t)/2),W(137.5),.11,0,.2)
 # ---- logo sting: whooshes and thuds under the instruments played in music.py film() ----
-G=202; put(fx,sweep(1.0,3500,200),G-.35,.3,0,.4)
+G=229.5; put(fx,sweep(1.0,3500,200),G-.35,.3,0,.4)
 for i in range(4): put(fx,_c['v_whoosh'],G+.25+.375*i,.14)
 for i in range(9): put(fx,_c['v_thud'],G+2.28+.09*i,.18)
 put(fx,sweep(.7,600,6000),G+3.0,.38,0,.4)
@@ -136,7 +138,7 @@ ir=np.stack([lp(noise(1.1),4500)*np.exp(-T(1.1)*6) for _ in range(2)],1); ir/=np
 room=np.stack([np.fft.irfft(np.fft.rfft(send[:,i]*.5+vo*.10,L)*np.fft.rfft(ir[:,i],L),L)[:N] for i in(0,1)],1)
 mix=mus*((1-.68*E)*(1-.25*F_))[:,None]+fx*.42*(1-.55*E)[:,None]+vo[:,None]+room*.5
 mix*=.82/np.percentile(np.abs(mix),99.95); mix=np.where(np.abs(mix)>.8,np.sign(mix)*(.8+.17*np.tanh((np.abs(mix)-.8)/.17)),mix)
-tt=np.arange(N)/SR; mix*=(np.minimum(1,tt/.4)*np.clip((212.4-tt)/1.6,0,1))[:,None]
+tt=np.arange(N)/SR; mix*=(np.minimum(1,tt/.4)*np.clip((239.9-tt)/1.6,0,1))[:,None]
 with wave.open(sys.argv[2],'wb') as o: o.setnchannels(2);o.setsampwidth(2);o.setframerate(SR);o.writeframes((mix*32000).astype('<i2').tobytes())
 v=E>.5; db=lambda x:round(20*np.log10(np.sqrt((x**2).mean())+1e-9),1)
 print('peak',round(abs(mix).max(),3),'| voice vs bed while speaking: %.1f dB'%(db(vo[v])-db((mix-vo[:,None]*(mix.std()/max(mix.std(),1e-9)))[v].mean(1)*0+(mus*((1-.68*E)*(1-.25*F_))[:,None]+fx*.42*(1-.55*E)[:,None])[v].mean(1))),'| level',db(mix))
