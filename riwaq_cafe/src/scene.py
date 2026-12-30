@@ -123,7 +123,8 @@ o=text('10.0 m',(5,.75,.05),.5,SURV,(0,0,0),parent=site,ext=.004); add(o,'pop',A
 o=text('70 m²',(5,4.7,.05),1.1,SURV,(0,0,0),parent=site,ext=.01); add(o,'pop',A+10.7,.5,t_['par'],'ding')
 # ================= B1 mechanical =================
 B=t_['mech']; dend=F+11.6
-from mep import *
+from equip import *
+add(toolbox((2.6,.75,0),.4,site),'drop',B+.5,.5,F+11,'clank',.3); add(drill((3.3,.7,0),-.6,site),'pop',B+.7,.4,F+11)
 for i in range(7): add(duct_main((1.0+1.14*i,3.5,2.32),site,label=i in(1,4)),'drop',B+1.0+.33*i,.55,dend,'clank',.35)
 add(ahu((9.05,3.5,2.32),site),'drop',B+.7,.6,dend,'thud',.5)
 for i,(x,sg) in enumerate([(2.2,1),(5.0,1),(7.6,1),(2.2,-1),(5.0,-1),(7.6,-1)]):
@@ -173,15 +174,22 @@ g=empty((6.9,1.6,0),.5,site); cyl(.3,.05,(0,0,0),WOOD,parent=g,seg=24); cyl(.14,
 ld=ladder((3.9,6.0,0),0,1.6,site); add(ld,'pop',E_+.2,.4,E_+7.9)
 # ================= B3 plumbing =================
 Q=t_['plumb']; pend=F+8.6
-heater=empty((9.72,6.3,1.75),0,site); cyl(.21,.75,(0,0,-.37),WHITE,parent=heater,seg=28); cyl(.05,.02,(-.21,0,-.15),RED,(0,-R2,0),heater); add(heater,'drop',Q+.8,.6,None,'thud',.6)
+add(heater((9.72,6.3,1.75),site),'drop',Q+.8,.6,None,'thud',.6)
 PV=mat('pvc','#d9dde0',.35)
-pp=[([(10.0,6.75,.06),(9.0,6.75,.06),(9.0,4.0,.06),(9.2,2.9,.06),(7.4,2.9,.06)],BLUE,.035,.0),([(9.72,6.3,1.38),(9.72,6.3,.06),(9.15,6.3,.06),(9.15,4.0,.06),(9.35,2.7,.06),(7.6,2.7,.06)],RED,.03,.7),
-    ([(7.6,2.45,.05),(9.55,2.45,.05),(9.55,6.9,.05)],PV,.055,1.4),([(9.0,5.0,.06),(9.9,5.0,.06),(9.9,5.0,.85)],BLUE,.028,2.4),([(9.15,5.2,.06),(9.93,5.2,.06),(9.93,5.2,.85)],RED,.026,2.7),([(7.4,2.9,.06),(7.4,2.6,.06),(7.4,2.6,.7)],BLUE,.028,3.0),([(7.6,2.7,.06),(7.6,2.6,.7)],RED,.026,3.2),([(9.0,6.4,.06),(9.6,6.95,.06),(9.6,6.95,.5)],BLUE,.026,3.0)]
-for r,m,w,d in pp: pipe(r,w,m,Q+1.2+d,Q+1.2+d+1.9,pend,site); SFX.append((Q+1.2+d,'water' if m is BLUE else 'clank',.35))
-wc=empty((9.5,6.55,.0),0,site); box((.36,.18,.36),(0,.18,.4+.1),WHITE,parent=wc,origin='b',bev=.04); cyl(.13,.36,(0,-.05,.08),WHITE,parent=wc,r2=.19,seg=24); cyl(.2,.04,(0,-.07,.44),WHITE,parent=wc,seg=28).scale=(.9,1.2,1); add(wc,'drop',Q+4.6,.6,None,'thud',.6)
-gauge=empty((8.4,3.3,.0),0,site); cyl(.03,.55,(0,0,0),STEEL,parent=gauge); cyl(.2,.06,(0,.03,.7),STEEL,(R2,0,0),gauge,seg=28); cyl(.18,.02,(0,-.03,.7),WHITE,(R2,0,0),gauge,seg=28); nd=empty((0,-.06,.7),0,gauge); box((.02,.01,.15),(0,0,0),RED,parent=nd,origin='b'); add(gauge,'pop',Q+5.2,.5,Q+7.9,'pop'); FUNCS.append(lambda t: setattr(nd,'rotation_euler',(0,-2+3.4*ease((t-Q-5.6)/1.6)+.05*math.sin(t*20),0)) if Q+5<t<Q+8 else None)
+pp=[([(10.0,6.75,.06),(9.0,6.75,.06),(9.0,4.0,.06),(9.2,2.9,.06),(7.4,2.9,.06)],PXB,.035,.0),([(9.72,6.3,1.38),(9.72,6.3,.06),(9.15,6.3,.06),(9.15,4.0,.06),(9.35,2.7,.06),(7.6,2.7,.06)],PXR,.03,.7),
+    ([(7.6,2.45,.05),(9.55,2.45,.05),(9.55,6.9,.05)],PVCG,.055,1.4),([(9.0,5.0,.06),(9.9,5.0,.06),(9.9,5.0,.85)],PXB,.028,2.4),([(9.15,5.2,.06),(9.93,5.2,.06),(9.93,5.2,.85)],PXR,.026,2.7),([(7.4,2.9,.06),(7.4,2.6,.06),(7.4,2.6,.7)],PXB,.028,3.0),([(7.6,2.7,.06),(7.6,2.6,.7)],PXR,.026,3.2),([(9.0,6.4,.06),(9.6,6.95,.06),(9.6,6.95,.5)],PXB,.026,3.0)]
+for r,m,w,d in pp: pipe(r,w,m,Q+1.2+d,Q+1.2+d+1.9,pend,site); SFX.append((Q+1.2+d,'water' if m is PXB else 'clank',.35))
+for r,m,w,d in pp:
+    for k,q in enumerate(r[1:-1]): add(union(q,site,w*1.45) if m is not PVCG else ball(w*1.5,q,PVCG,site,seg=14),'pop',Q+1.4+d+.35*k,.25,pend,'tick',.2)
+add(wc((9.5,6.58,0),site),'drop',Q+4.6,.6,None,'thud',.6); add(basin((9.96,5.1,.86),site),'drop',Q+4.9,.55,None,'thud',.5); add(floordrain((9.3,5.4,.012),site),'pop',Q+4.3,.3,pend)
+add(manifold((9.97,4.45,.72),site),'pop',Q+2.2,.45,F+3.4,'clank',.5)
+for i,(x,y,a,m) in enumerate([(9.0,4.6,R2,PXB),(9.15,4.9,R2,PXR),(8.2,2.9,0,PXB),(8.5,2.7,0,PXR)]): add(valve((x,y,.065),a,m,site),'pop',Q+3.2+.2*i,.35,pend,'clank',.3)
+for i,(x,y,a) in enumerate([(9.07,5.6,R2),(9.07,4.3,R2),(9.55,5.8,R2),(9.55,3.6,R2),(8.7,2.8,0),(7.9,2.8,0)]): add(saddle((x,y,.055),a,site,.3 if i<2 or i>3 else .17),'pop',Q+3.0+.15*i,.25,pend,'tick',.2)
+gauge,nd=testpump((8.1,3.55,0),.12,site); add(gauge,'drop',Q+4.9,.5,Q+7.9,'thud'); hs=empty((0,0,0),0,site); hoserun(hs,(7.86,3.52,.36),(8.2,2.93,.12),RUB,.013,.1); merge(hs); add(hs,'pop',Q+5.2,.3,Q+7.9)
+FUNCS.append(lambda t: setattr(nd,'rotation_euler',(0,-2.2+3.0*ease((t-Q-5.6)/1.6)+.03*math.sin(t*20),0)) if Q+4.8<t<Q+8 else None)
+add(toolbox((6.6,4.5,0),.5,site),'drop',Q+.4,.45,Q+7.9,'clank',.3)
 crew((8.15,6.2,0),0,'down',Q+.3,Q+7.9,skin=1); crew((7.0,3.6,0),-1.2,'down',Q+.5,Q+7.9,.9,skin=0); crew((9.1,6.0,0),.6,'up',Q+.7,Q+3.8,.3,skin=2)
-for i in range(5): o=cyl(.045,1.5,(5.0,4.2+.11*i,.05),[BLUE,RED,PV][i%3],(0,R2,0),site,seg=10); add(o,'pop',Q+.3+.06*i,.4,Q+7.9)
+for i in range(5): o=cyl(.045,1.5,(5.0,4.2+.11*i,.05),[PXB,PXR,PVCG][i%3],(0,R2,0),site,seg=14); add(o,'pop',Q+.3+.06*i,.4,Q+7.9)
 # ================= A3 finishing =================
 # 1 partitions 0-3.5s
 def glasswall(x0,y0,x1,y1,h,t,door=None):
@@ -323,15 +331,11 @@ K=t_['equip']
 def eq(o,dt,s='thud',g=.5,mode='drop'): zput(o); add(o,mode,K+dt,.55,None,s,g)
 ct=empty((8.25,2.05,Z),0,site); box((2.7,.62,.98),(0,0,0),WOOD,parent=ct,origin='b'); box((2.8,.72,.07),(0,0,.98),MARBLE,parent=ct,origin='b'); box((.09,.68,1.0),(-1.36,0,0),MARBLE,parent=ct,origin='b'); box((2.7,.03,.02),(0,-.33,.05),LED,parent=ct,bev=0); box((2.7,.03,.02),(0,-.335,.96),LED,parent=ct,bev=0); text('Café',(-.25,-.34,.53),.42,NEON,font='pac',parent=ct,ext=.02); cup((.55,-.36,.43),ct,NEON,1.9); eq(ct,.3,'thud',.9)
 bc=empty((8.4,3.62,Z),0,site); box((2.8,.42,.9),(0,0,0),WOODD,parent=bc,origin='b'); box((2.84,.46,.05),(0,0,.9),MARBLE,parent=bc,origin='b'); eq(bc,.7)
-es=empty((8.6,3.52,Z+.95),0,site); box((.75,.42,.4),(0,0,.05),BLACK,parent=es,origin='b',bev=.03); box((.77,.3,.05),(0,-.03,.45),STEEL,parent=es,origin='b'); box((.7,.12,.03),(0,-.2,.06),STEEL,parent=es)
-for x in(-.2,.2): cyl(.035,.06,(x,-.2,.22),STEEL,parent=es); box((.025,.16,.025),(x,-.3,.24),BLACK,parent=es); cup((x,-.2,.08),es)
-for x in(-.25,0,.25): cup((x,0,.5),es)
-eq(es,1.6,'clank',.6); 
-for i,x in enumerate((9.2,9.42)): g=empty((x,3.6,Z+.95),0,site); box((.15,.22,.3),(0,0,0),BLACK if i else STEEL,parent=g,origin='b',bev=.02); cyl(.05,.18,(0,0,.3),GLASS,parent=g,r2=.09); cyl(.055,.09,(0,0,.32),COFFEE,parent=g,r2=.075); eq(g,2.1+.2*i,'clank',.4)
-fr=empty((7.35,3.62,Z),0,site); box((.6,.5,1.9),(0,0,0),DARK,parent=fr,origin='b'); box((.5,.03,1.65),(0,-.25,.15),mat('fridgein','#cfe6ff',emit=1.2),parent=fr,origin='b')
-for i in range(12): cyl(.035,.2,(-.16+.11*(i%4),-.28,.25+.52*(i//4)),[ORG,LEAF,RED,YEL][i%4],parent=fr,seg=10)
-box((.54,.015,1.7),(0,-.32,.12),GLASS,parent=fr,origin='b',bev=0); eq(fr,2.6,'thud',.7)
-ps=empty((7.5,2.05,Z+1.05),0,site); box((.2,.16,.03),(0,0,0),BLACK,parent=ps,origin='b'); box((.36,.03,.26),(0,.02,.05),BLACK,(.25,0,0),ps,origin='b'); box((.32,.01,.22),(0,.04,.07),SCREEN,(.25,0,0),ps,origin='b',bev=0); eq(ps,5.05,'beep',.5)
+es=espresso((8.62,3.6,Z+.95),site); eq(es,1.6,'clank',.6)
+for i,x in enumerate((9.2,9.42)): eq(grinder((x,3.62,Z+.95),site,INOX if i==0 else None),2.1+.2*i,'clank',.4)
+eq(barsink((7.88,3.6,Z+.955),site),1.9,'clank',.4); eq(knockbox((8.09,3.5,Z+.95),site),2.3,'tick',.4)
+fr=fridge((7.35,3.62,Z),site); eq(fr,2.6,'thud',.7)
+ps=possys((7.5,2.05,Z+1.05),site); eq(ps,5.05,'beep',.5)
 qr=empty((7.1,1.9,Z+1.05),0,site); box((.17,.05,.22),(0,0,0),WOOD,parent=qr,origin='b'); picture(.15,.19,(0,-.03,.11),img_mat('qr','qr.png',.4),parent=qr); eq(qr,5.35,'beep',.4)
 dc=empty((8.95,2.0,Z+1.05),0,site); box((1.15,.5,.04),(0,0,0),BLACK,parent=dc,origin='b'); box((1.15,.5,.45),(0,0,.03),GLASS,parent=dc,origin='b',bev=0); box((1.12,.42,.012),(0,0,.24),GLASS,parent=dc); box((1.17,.52,.03),(0,0,.47),BLACK,parent=dc,origin='b'); box((1.1,.02,.015),(0,-.2,.455),LED,parent=dc,bev=0); [box((.03,.03,.45),(x,y,.03),BLACK,parent=dc,origin='b',bev=0) for x in(-.57,0,.57) for y in(-.24,.24)]; eq(dc,4.75,'glass',.6)
 sh=empty((8.7,3.82,Z+1.42),0,site); box((2.1,.1,.6),(0,0,0),CREAM,parent=sh,origin='b')
@@ -352,12 +356,14 @@ crew((9.75,2.8,Z),2.2,'front',K+1.0,K+8.9,skin=2,vest=False,shirt=GRN,hat=HATW);
 M_=t_['stock']
 def st(o,dt,s='pop',g=.35,mode='pop'): zput(o); add(o,mode,M_+dt,.4,None,s,g)
 for i,(x,y,s) in enumerate([(6.9,.9,.5),(7.35,.85,.42),(7.0,.9,.36)]): add(carton((x,y,Z+(.35 if i==2 else 0)),s,.3*i,ZR['cafe']),'drop',M_+.3+.15*i,.45,M_+6.8,'thud',.4)
-for i in range(4): g=empty((6.95+.3*i,.55,Z),.3*i,ZR['cafe']); box((.24,.15,.36),(0,0,0),mat('bag','#7b4a2a',.9),parent=g,origin='b',bev=.05); box((.13,.16,.12),(0,0,.12),CREAM,parent=g,origin='b',bev=.004); add(g,'drop',M_+.8+.12*i,.4,M_+6.8,'thud',.3)
+for i in range(4): add(coffeebag((6.95+.27*i,.42,Z),.15*(-1)**i,ZR['cafe'],[MATB,SLEEVE,KRAFT,MATB][i]),'drop',M_+.8+.12*i,.4,M_+6.8,'thud',.3)
+add(milkcrate((7.95,.95,Z),.1,ZR['cafe']),'drop',M_+.6,.45,M_+6.8,'thud',.35)
 for i in range(16):
-    g=empty((8.95-.48+.137*(i%8)+(.02 if i%8>3 else 0),1.98,Z+(1.1 if i<8 else 1.30)),0,site); ball(.055,(0,0,.02),PASTRY,g,(1,1.6,.75),seg=10); st(g,1.4+.07*i,'tick',.3)
+    st(pastry((0,2)[i%8//4] if i<8 else (1,3)[i%8//4],site,(8.95-.48+.137*(i%8)+(.02 if i%8>3 else 0),1.98,Z+(1.095 if i<8 else 1.297))),1.4+.07*i,'tick',.3)
 for i in range(6): st(cup((7.75+.13*i,3.76,Z+1.48),site,None,.9),2.4+.08*i,'tick',.3)
 bk=empty((8.65,3.74,Z+1.47),0,site); books(bk,0,0,0,9,5,'x',.24); st(bk,3.0); [st(plant((9.12+.17*i,3.76,Z+1.47),.32,site,20+i),3.1+.1*i) for i in range(4)]
-g=empty((8.1,3.6,Z+.95),0,site); [cyl(.03,.2,(-.1+.075*i,0,0),[ORG,COFFEE,RED,LEAF][i],parent=g,seg=10) for i in range(4)]; st(g,3.4)
+for i,c_ in enumerate((ORG,COFFEE,RED,LEAF)): st(syrup((9.62+.0*i,3.5+.075*i,Z+.95),site,mat('sy%d'%i,['#e08a1e','#5a2e18','#b3212d','#3f8a3c'][i],.12)),3.4+.08*i)
+for i in range(3): st(cupstack((9.02+.0*i,3.5+.09*i,Z+.95) if i<0 else (7.72+.1*i,2.28,Z+1.05),site,6+i),3.5+.1*i)
 g=plant((7.05,2.2,Z+1.05),.7,site,33); st(g,3.7)
 AP=mat('apron','#1b335f',.8)
 bar=person((8.35,2.85,Z),-R2,WHITE,SUIT,1,0,apron=AP); rec=person((7.45,2.8,Z),-R2,YEL,SUIT,2,1,longhair=True); cln=person((6.75,1.25,Z),.5,GRN,SUIT,3,2)
@@ -512,7 +518,7 @@ cut(K,(2.7,2,'cafe',(0,(5.7,-1.6,2.9),(8.2,2.7,.9),32),(2.7,(6.4,-1.0,2.5),(8.4,
       (2.1,4,'cafe',(0,(8.0,1.55,1.85),(8.75,3.6,1.3),30),(2.1,(8.5,1.7,1.75),(8.9,3.6,1.28),32)),
       (1.7,4,'cafe',(0,(6.5,.55,1.75),(7.9,2.1,1.2),32),(1.7,(7.0,.4,1.7),(8.4,2.1,1.2),33)),
       (2.5,2,(0,(5.0,1.2,2.6),(6.6,6.4,1.4),29),(2.5,(3.9,1.6,2.3),(3.9,6.8,1.7),29)))
-cut(M_,(1.5,4,'cafe',(0,(5.6,-.8,1.35),(7.2,.9,.4),32),(1.5,(6.1,-.9,1.3),(7.3,.9,.45),34)),
+cut(M_,(1.5,4,'cafe',(0,(6.1,2.3,1.6),(7.5,.75,.25),30),(1.5,(6.5,2.35,1.5),(7.55,.75,.25),32)),
       (2.0,4,'cafe',(0,(8.3,.75,1.75),(8.9,2.1,1.3),32),(2.0,(8.9,.7,1.7),(9.0,2.1,1.32),34)),
       (4.5,2,'cafe',(0,(6.9,-1.5,1.9),(8.1,2.6,1.2),33),(4.5,(6.0,-1.5,1.95),(7.9,2.6,1.15),33)))
 cut(O,(3.4,0,(0,(3.4,-5.6,3.6),(4.8,1.8,.6),31),(3.4,(3.2,-3.8,3.3),(4.4,3.0,.6),32)),
