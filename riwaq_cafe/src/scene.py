@@ -242,7 +242,7 @@ add(fw,'growz',F+9.6,.7,None,'whoosh',.3)
 for s in(-1,1):
     for i in range(7): o=box((.05,.07,2.5),(4.55+s*(1.83+.11*i),6.87,Z),WOODD,parent=site,origin='b',bev=0); add(o,'growz',F+9.9+.07*i,.4,None,'tick',.25)
 o,pg=book_logo((4.55,6.84,1.72),.7,LOGOB,LOGON,site,.04); add(o,'pop',F+10.2,.5,None,'ding',.4)
-o=text('Work & Study Space',(4.55,6.82,1.42),.32,LOGON,parent=site); add(o,'pop',F+10.4,.5); o=text('Learn · Work · Enjoy',(4.55,6.82,1.06),.21,LOGOB,font='pop5i',parent=site); add(o,'pop',F+10.6,.5)
+o=text('Riwaq Café',(4.55,6.82,1.4),.46,LOGON,parent=site); add(o,'pop',F+10.4,.5); o=text('Study · Work · Connect',(4.55,6.82,1.03),.21,LOGOB,font='pop5i',parent=site); add(o,'pop',F+10.6,.5)
 # ceiling comes down, hides MEP, then is cut away for the view
 ceil=empty((0,0,0),0,site); alive(ceil,F+11.0,F+13.6)
 def cf(t): ceil.location=(0,0,path([(F+11.0,7,0),(F+12.1,0,0),(F+12.5,0,0),(F+13.6,8,0)],t).x)
@@ -296,8 +296,8 @@ fur(bs,1.9,z='relax')
 # communal table
 fur(box((4.0,2.0,.015),(4.75,4.95,Z),RUG,parent=site,origin='b'),2.0,None,mode='pop'); g=longtable((4.6,4.95,Z),3.1,.85,site)
 box((.34,.12,.07),(0,0,.76),BLACK,parent=g,origin='b'); [plant((x,0,.76),.4,g,i) for i,x in enumerate((-.9,-.5,.5,.9))]; [laptop((x,y,.77),r,g) for x,y,r in((-1.1,-.22,-R2),(.75,.22,R2))]; fur(g,2.1,'thud',.6)
-for i in range(3): fur(simplechair((3.55+1.05*i,4.22,Z),R2,[NAVY,YEL][i%2],site),2.3+.09*i,'pop',.3)
-for i in range(3): fur(simplechair((3.55+1.05*i,5.68,Z),-R2,[YEL,NAVY][i%2],site),2.6+.09*i,'pop',.3)
+for i in range(4): fur(simplechair((3.4+.8*i,4.22,Z),R2,[NAVY,YEL][i%2],site),2.3+.09*i,'pop',.3)
+for i in range(4): fur(simplechair((3.4+.8*i,5.68,Z),-R2,[YEL,NAVY][i%2],site),2.6+.09*i,'pop',.3)
 bn=empty((4.55,6.62,Z),0,site); box((3.1,.45,.38),(0,0,0),WOOD,parent=bn,origin='b'); box((3.0,.44,.1),(0,0,.38),NAVY,parent=bn,origin='b',bev=.04); box((3.0,.1,.32),(0,.18,.48),NAVY,parent=bn,origin='b',bev=.04); fur(bn,2.4)
 for k,(x,y) in enumerate([(3.75,2.75),(5.95,2.75)]):
     g=roundtable((x,y,Z),parent=site); plant((.05,.08,.765),.45,g,7+k); cup((-.2,-.15,.77),g); fur(g,3.0+.2*k)
@@ -305,8 +305,18 @@ for k,(x,y) in enumerate([(3.75,2.75),(5.95,2.75)]):
 # meeting room
 g=longtable((7.7,5.3,Z),1.5,.8,site,R2); plant((0,0,.76),.45,g,9); fur(g,3.7)
 for i,(x,y,r) in enumerate([(7.05,4.95,0),(7.05,5.65,0),(8.35,4.95,P),(8.35,5.65,P)]): fur(simplechair((x,y,Z),r,NAVY,site),3.9+.08*i,'pop',.3)
-for i,(x,y,s) in enumerate([(2.45,6.55,1.2),(6.2,6.5,1.2),(2.85,6.35,.95),(8.45,6.6,1.15),(3.72,.42,.9),(6.4,.45,1.1),(.35,2.75,.9)]): fur(plant((x,y,Z),s,site,i),4.3+.13*i,'pop',.35,z='none')
+for i,(x,y,s) in enumerate([(2.45,6.55,1.2),(6.2,6.5,1.2),(2.85,6.35,.95),(8.45,6.6,1.15),(3.72,.42,.9),(.35,2.75,.9)]): fur(plant((x,y,Z),s,site,i),4.3+.13*i,'pop',.35,z='none')
 for x in(4.35-.35,6.0): fur(plant((x,-.62,-.09),1.25,site,int(x)),5.4,'pop')
+# acoustic treatment of the silent zone: felt panels on the wall + glazed screen
+FELT=[mat('felt%d'%i,c,.98,noise=d,scale=60) for i,(c,d) in enumerate([('#1f4a94','#183c7a'),('#e9b23a','#d69f28'),('#c9d2df','#b7c2d2')])]
+for i in range(6):
+    for j in range(2): o=box((.06,.46,.36),(.08,3.78+.5*i,Z+1.62+.4*j),FELT[(i+2*j)%3],parent=site,origin='b',bev=.02); fur(o,.5+.06*i+.1*j,'pop',.25,mode='pop',z='none')
+ANIM_N=len(ANIM); glassside(1.86,3.72,1.86,6.68,2.0,C+.9)
+o=text('Quiet, please',(1.9,5.2,Z+1.55),.2,NAVY,(R2,0,R2),ext=.006,parent=site); fur(o,1.6,None,mode='pop',z='none')
+# window bar: four extra seats in dead space
+wb=empty((8.05,.3,Z),0,site); box((2.9,.36,.05),(0,0,.82),WOOD,parent=wb,origin='b'); [box((.05,.3,.82),(x,0,0),CAP,parent=wb,origin='b') for x in(-1.4,0,1.4)]; laptop((-.4,0,.87),R2,wb); cup((.35,0,.875),wb); plant((1.2,0,.87),.4,wb,41); fur(wb,3.5,'thud',.5,z='none')
+for i in range(4):
+    g=empty((6.95+.72*i,.72,Z),0,site); cyl(.16,.025,(0,0,0),BLACK,parent=g,seg=24); cyl(.022,.55,(0,0,0),BLACK,parent=g); cyl(.17,.09,(0,0,.54),[NAVY,YEL][i%2],parent=g,r2=.18,seg=28); fur(g,3.7+.08*i,'pop',.3,z='none')
 mt=empty((5,-.75,-.085),0,site); box((1.6,.8,.02),(0,0,0),BLACK,parent=mt,origin='b'); text('Welcome',(0,0,.025),.32,GOLD,(0,0,0),'pac',.002,mt); fur(mt,5.6,'pop')
 crew((6.3,4.5,Z),2.9,'clip',U+6.2,t_['equip'],hat=HATW,vest=False,shirt=NAVY,pants=SUIT)
 crew((2.3,3.4,Z),-.6,'front',U+6.5,t_['equip'],skin=1); crew((6.4,1.6,Z),1.2,'front',U+6.9,t_['equip'],skin=3)
@@ -365,9 +375,10 @@ g1=[((3.75+.72*math.cos(a),2.75+.72*math.sin(a),sz),a+P) for a in(.6,.6+R2,.6+3*
 cols=[PNK,BEI,GRN,TAN,WHITE,ORG and TAN]
 for i,(l,r) in enumerate(g1+g2): guest(l,r,cols[i],O+.8+.35*i,['talk','sip','talk','talk','sip','talk'][i],sit=True,skin=i%4,hair=(i*3)%4,longhair=i%2==0)
 for i in(0,1,3): guest((1.32,2.72+1.0*i,Z),P,[GRN,PNK,BEI][i%3],O+1.2+.4*i,'type',sit=True,skin=(i+1)%4,hair=i,longhair=i==1)
-for i,(x,y,r) in enumerate([(3.55,4.32,R2),(5.65,5.58,-R2),(5.65,4.32,R2),(4.6,5.58,-R2)]): guest((x,y,Z),r,[TAN,WHITE,PNK,GRN][i],O+2+.3*i,'type',sit=True,skin=i,hair=3-i,longhair=i%2==1)
+for i,(x,y,r) in enumerate([(3.4,4.32,R2),(5.8,5.58,-R2),(5.0,4.32,R2),(4.2,5.58,-R2)]): guest((x,y,Z),r,[TAN,WHITE,PNK,GRN][i],O+2+.3*i,'type',sit=True,skin=i,hair=3-i,longhair=i%2==1)
 for i,(x,y,r) in enumerate([(7.13,4.95,0),(8.27,5.65,P),(7.13,5.65,0)]): guest((x,y,Z),r,[SUIT,BEI,WHITE][i],O+3+.3*i,'talk',sit=True,skin=i,hair=i)
 guest((3.95,1.75,Z+.03),P,TAN,O+4.0,'talk',z='relax',sit=True,skin=1,hair=2)
+for i_g,(x_g,c_g) in enumerate(((7.67,GRN),(9.11,PNK))): J_=person((x_g,.72,Z+.14),-R2,c_g,sit=True,skin=i_g+1,hair=i_g,longhair=i_g==1); J_['root'].parent=site; add(J_['root'],'pop',O+2.6+.4*i_g,.4,None,'pop',.25); work(J_,'type' if i_g==0 else 'sip',O+2.6,END,i_g,3)
 guest((1.45,2.5,Z+.03),-R2,PNK,O+3.6,'sip',z='relax',sit=True,skin=2,hair=1,longhair=True)
 w1=person((0,0,0),0,GRN,JEAN,0,1); w2=person((0,0,0),0,PNK,SUIT,2,0,longhair=True)
 for i,J in enumerate((w1,w2)):
