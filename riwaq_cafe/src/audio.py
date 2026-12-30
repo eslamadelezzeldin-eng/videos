@@ -112,10 +112,10 @@ for a,d in((58.6,.7),(59.6,.5),(62.0,.8),(63.1,.5),(66.9,.6),(68.0,.5),(70.1,.7)
 for a in(60.3,60.62,60.94,75.0,75.35,75.7,89.8,90.2,90.6,118.2,118.5): s(a,'clank',.35)
 t=T(18); m=sum(lp(hp(noise(18),q*.8),q*1.2)*(.6+.4*np.sin(2*np.pi*rng.uniform(.3,1.4)*t+q)) for q in(300,480,700,1050)); put(fx,m*np.minimum(1,t/2)*np.minimum(1,(18-t)/2),W(137.5),.11,0,.2)
 # ---- logo sting: whooshes and thuds under the instruments played in music.py film() ----
-G=229.5; put(fx,sweep(1.0,3500,200),G-.35,.3,0,.4)
-for i in range(4): put(fx,_c['v_whoosh'],G+.25+.375*i,.14)
-for i in range(9): put(fx,_c['v_thud'],G+2.28+.09*i,.18)
-put(fx,sweep(.7,600,6000),G+3.9,.3,0,.4); put(fx,sweep(1.0,400,7000),G+7.05,.42,0,.4)
+G=229.5; put(fx,sweep(1.0,3500,200),G-.35,.16,0,.4)
+for i in range(4): put(fx,_c['v_whoosh'],G+.25+.375*i,.07)
+for i in range(9): put(fx,_c['v_thud'],G+2.28+.09*i,.05)
+put(fx,sweep(.7,600,6000),G+3.9,.08,0,.4); put(fx,sweep(1.0,400,7000),G+7.05,.09,0,.4)
 # ---- music, narration, ducking, master: audio.py sfx.json out.wav film.wav VODIR ----
 import subprocess,os; from vo import LINES
 def rd(p,ch,af='anull'): return np.frombuffer(subprocess.run(['ffmpeg','-loglevel','error','-i',p,'-af',af,'-ar',str(SR),'-ac',str(ch),'-f','f32le','-'],capture_output=True,check=True).stdout,np.float32).reshape(-1,ch).astype(float)
