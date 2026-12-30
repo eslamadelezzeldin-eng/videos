@@ -94,6 +94,24 @@ if KIND=='c': # the drawing ticks, then one step up for every stage
         for k in range(4): n('vla',c[k%3]+12*(k==3),x+.25*k,.2,112*g,0); n('vlc',lo,x+.25*k,.2,86*g,0)
         n('bell',c[-1]+12,x,1.4,84*g,0); n('tpt',c[-1]+(12 if c[-1]<67 else 0),x,.7,104*g,0) if j>3 else None
     [n('timp',43,12+.125*i,.12,70+6*i,0) for i in range(8)]
+if KIND in 'de':
+    if KIND=='d': # the book: a music box, the cover opens, pages turn, the building climbs
+        for i,m in enumerate((81,76,72,76,83,79,76,72)): n('glk',m,.375*i,1.6,70-3*(i%2),0); n('harp',m-12,.375*i,1.4,66,0)
+        [n('slow',m,0,3.1,40,0) for m in(45,57,64)]; [n('choir',m,1.5,1.7,38,0) for m in(57,64)]; swell+=[(3.0,1.1)]; boom+=[(1.9,.5),(3.0,1.)]
+        for j in range(5): [n('harp',m,3.2+.72*j+.045*k,1.2,66+5*j,0) for k,m in enumerate(((57,60,64,69,72,76,81),(53,57,60,65,69,72,77),(55,60,64,67,72,76,84),(55,59,62,67,71,74,83),(57,60,64,69,76,81,88))[j])]
+        for c,x,l in(((45,57,60,64,69),3,1.6),((41,53,57,60,69),4.6,1.5),((48,55,60,64,72),6.1,1.5)): [n('slow',m,x,l+.05,74+4*x,0) for m in c]; [n('choir',m,x,l+.05,56+5*x,0) for m in c[1:]]; [n('horn',m,x,l,62+4*x,0) for m in c[1:3]]; n('cb',c[0]-12,x,l,80,0)
+    else: # the galaxy: a low drone, falling bells, arpeggios that keep doubling
+        [n('cb',33,0,7.6,84,0),n('vlc',45,0,7.6,70,0)]; [n('choir',m,0,3.9,62,0) for m in(57,64,69)]; [n('choir',m,3.9,3.7,74,0) for m in(57,60,65,69)]; [n('trem',m,0,7.6,46,0) for m in(69,76)]; boom+=[(0.,1.),(2.5,1.1)]; swell+=[(2.5,.8),(5.,.9)]; crash.append((2.5,.35))
+        for i,m in enumerate((93,88,84,81,88,84,81,76,84,81,76,72)): n('glk',m,.32*i,2.4,58,0); n('bell',m-12,.32*i,3,34,0) if i%4==0 else None
+        for i in range(16): n('harp',(57,64,69,72,76,72,69,64)[i%8]+(12 if i>7 else 0),2+.25*i,1.,62+2*i,0)
+        for i in range(8): n('vla',(57,60,64,69)[i%4],6+.2*i,.2,66+4*i,0)
+    c=((57,60,64,69),45),((53,57,60,65),41),((55,60,64,72),48),((55,59,62,67),43),((57,60,65,69),41) # the climb: half-beat ostinato, drums and brass growing to the edge
+    for j,(h_,lo) in enumerate(c):
+        x=7.6+.96*j if j<4 else 11.44; l=.96 if j<4 else 1.1; g=.62+.09*j; n('cb',lo-12 if lo>40 else lo,x,l,104*g,0); [n('slow',m,x,l+.04,108*g,0) for m in h_]; [n('choir',m,x,l+.04,112*g,0) for m in h_]; [n('horn',m,x,l,104*g,0) for m in h_[:3]]; [n('vln',m+12,x,l,96*g,0) for m in h_[1:]]
+        for k in range(4): n('vlc',lo,x+.24*k,.2,100*g,0); n('vla',h_[k%4]+(12 if j>2 else 0),x+.24*k,.2,108*g,0)
+        n('taiko',40,x,.6,114*g,0); n('taiko',45,x+.48,.4,90*g,0); n('timp',lo if lo>40 else lo+12,x,.6,104*g,0); boom.append((x*.625,.5*g))
+        if j>1: [n('tbn',m-12,x,l,92*g,0) for m in h_[2:]]; n('tpt',h_[-1]+(12 if h_[-1]<67 else 0),x,l,88*g,0)
+    [n('timp',43,11.6+.11*i,.11,52+7*i,0) for i in range(9)]; [n('vln',72+i,11.0+.15*i,.16,64+4*i,0) for i in range(12)]; swell.append((8.12,1.8))
 hit(8.125,(60,64,67,72,79),36,2.5,1.05); crash.append((8.125,1.5)); n('bell',72,13,4,110,0); n('bell',79,14,4,84,0); [n('harp',m,13.2+.09*i,3,96,0) for i,m in enumerate((60,64,67,72,76,79,84,88,91,96))]
 # first ten seconds of the story: one piano note, one idea
 for m,x in((69,0),(76,1.5),(72,2),(81,4),(76,5.5),(79,6),(76,8),(74,10),(72,12)): n('pno',m,x+16.4,3.5,74,0); n('glk',m+12,x+16.4,2,34,0)

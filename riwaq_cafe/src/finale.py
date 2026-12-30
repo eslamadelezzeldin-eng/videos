@@ -1,36 +1,20 @@
 """Closing light show on the rendered logo frames: light gathers into the logo, every slogan word strikes, then the full orchestra hit bursts the logo into sparks, rays and fireworks.
 finale.py LOGOFRAMES CAM.json OUT [first last]   (350 frames, second 0 = logo scene starts; all motion is a function of time and is projected with the real camera)"""
-import sys,os,json,cv2,numpy as np
+import sys,os,json,cv2,numpy as np,fx
+from fx import *
 from multiprocessing import Pool
-FR,CAM,OUT=sys.argv[1:4]; W,H=1920,1080; F0=4008; PM={int(k):np.array(v) for k,v in json.load(open(CAM)).items()}; cl=lambda x,a=0.,b=1.:np.clip(x,a,b); ease=lambda x:(lambda x:x*x*(3-2*x))(cl(x))
+FR,CAM,OUT=sys.argv[1:4]; fx.ORG=200; F0=4008; PM={int(k):np.array(v) for k,v in json.load(open(CAM)).items()}; cl=lambda x,a=0.,b=1.:np.clip(x,a,b); ease=lambda x:(lambda x:x*x*(3-2*x))(cl(x))
 SLT=[4.6,5.73,6.83]; HIT=8.0; GOLD=np.array([.22,.62,1.]); WARM=np.array([.55,.85,1.]); BLUE=np.array([1.,.55,.22]); R=lambda s:np.random.default_rng(s)
 def rd(i): return cv2.resize(cv2.imread(f'{FR}/{F0+i:05d}.jpg'),(W,H),interpolation=cv2.INTER_LANCZOS4).astype(np.float32)/255
-def proj(P,p): q=np.c_[p[:,0]+200,p[:,1],p[:,2],np.ones(len(p))]@P.T; w=np.maximum(q[:,3],1e-6); return (q[:,0]/w+1)*W/2,(1-q[:,1]/w)*H/2,np.where(q[:,3]>.3,1,0)*6/w
 def plane(P,x,y): # pixel -> point on the logo plane
     A=np.c_[P[:,0],P[:,2],P[:,3]+200*P[:,0]][[0,1,3]]; n=np.c_[x/W*2-1,1-y/H*2,np.ones(len(x))]; s=np.linalg.solve(A,n.T).T; s/=s[:,2:]; return np.c_[s[:,0],np.zeros(len(x)),s[:,1]]
 # points on the real logo: book, letters, words
 _im=rd(170); _m=_im.max(2)>.42; ys,xs=np.nonzero(_m); _k=R(1).permutation(len(xs)); _p=plane(PM[F0+170],xs[_k].astype(float),ys[_k].astype(float)); _c=_im[ys[_k],xs[_k]]
 ok=(abs(_p[:,0])<3)&(_p[:,2]>.2)&(_p[:,2]<4); _p,_c=_p[ok],_c[ok]; BOOK=_p[_p[:,2]>1.95]; TOP=BOOK[:,2].max(); LET=_p[(_p[:,2]>.85)&(_p[:,2]<=1.95)]; WORD=_p[_p[:,2]<.72]
 CX=[WORD[(WORD[:,0]>a)&(WORD[:,0]<b)][:,0].mean() for a,b in((-3,-.75),(-.75,.65),(.65,3))]
-class Pts:
-    def __init__(s): s.b=np.zeros((H*W,3),np.float32)
-    def add(s,P,p,col,a,mirror=.0):
-        for z,g in((1,1.),(-1,mirror)):
-            if g<=0: continue
-            x,y,k=proj(P,p*np.array([1,1,z])); w=np.asarray(a)*k*g; ix=np.floor(x-.5).astype(int); iy=np.floor(y-.5).astype(int); fx,fy=x-.5-ix,y-.5-iy
-            for dx,dy,v in((0,0,(1-fx)*(1-fy)),(1,0,fx*(1-fy)),(0,1,(1-fx)*fy),(1,1,fx*fy)):
-                X,Y=ix+dx,iy+dy; o=(X>=0)&(X<W)&(Y>=0)&(Y<H)&(w>.002)
-                if not o.any(): continue
-                j=(Y*W+X)[o]
-                for c in range(3): s.b[:,c]+=np.bincount(j,(v*w*(col[:,c] if col.ndim==2 else col[c]))[o],H*W).astype(np.float32)
-    def img(s,core=1.15,gain=1.):
-        b=s.b.reshape(H,W,3); h=cv2.resize(b,(W//4,H//4),interpolation=cv2.INTER_AREA); g=lambda q,k:cv2.resize(cv2.GaussianBlur(h,(0,0),q),(W,H)); return gain*(cv2.GaussianBlur(b,(0,0),core)*9+g(2,0)*22+g(9,0)*42)
-def mixcol(r,n): return np.array([GOLD,GOLD,WARM,BLUE])[r.integers(0,4,n)]
 def swirl(tg,ta,t,D,seed,n):
     r=R(seed); p=tg[:n]; n=len(p); u=(t-(ta-D))/D; e=1-ease(u)**.8; th=r.uniform(0,6.28,n)+5.5*e; rad=r.uniform(2.5,7,n)*e
     q=p+np.c_[rad*np.cos(th),rad*np.sin(th)*.7,rad*.55*np.sin(th*.7+r.uniform(0,6,n))]; q[:,2]=np.maximum(q[:,2],.02); return q,cl(u*4)*np.where(u<1,1,np.exp(-(u-1)*D*5))
-def ring(P,L,cx,z,rad,floor,a,col,width=.05,seed=0):
-    r=R(seed); n=5200; th=r.uniform(0,6.28,n); q=rad+r.normal(0,1,n)*width*(1+rad*.5); p=np.c_[cx+q*np.cos(th),q*np.sin(th),np.full(n,z)] if floor else np.c_[cx+q*np.cos(th),np.full(n,.2),z+q*np.sin(th)]; p=p if floor else p[p[:,2]>0]; L.add(P,p,col,a)
 SHELL=[(0,-4.6,5.0,0),(0,4.7,5.2,1),(.625,0,6.2,2),(1.25,-3.4,6.0,1),(1.25,3.5,5.8,0),(1.875,5.6,4.6,2),(2.5,-5.6,4.4,0),(3.125,1.6,6.3,1),(3.75,-2.4,6.1,2)]
 def f(i):
     t=i/24; P=PM[F0+i]; im=rd(i); m=cl((im.max(2)-.28)/.3); m=cv2.GaussianBlur(m,(0,0),1.6)[...,None]; back,front=Pts(),Pts(); x=t-HIT; lx,ly,_=proj(P,np.array([[0,0,1.9]])); lx,ly=float(lx[0]),float(ly[0])
