@@ -52,6 +52,19 @@ W=2.8
 box((10.4,.2,W),(5,7.1,0),RAW,parent=site,origin='b',bev=0); box((.2,7,W),(-.1,3.5,0),RAW,parent=site,origin='b',bev=0); box((.2,7,W),(10.1,3.5,0),RAW,parent=site,origin='b',bev=0)
 CUT=.42
 for x0,x1 in((0,3.9),(6.1,10)): box((x1-x0+.4 if 0 else x1-x0,.2,CUT),((x0+x1)/2,-.1,0),CONC2,parent=site,origin='b',bev=.01)
+SGB=mat('sgb','#101d38',.35); SGG=mat('sgg','#d9a441',.28,metal=.85); SGL=mat('sgl','#fff3da',.4,emit=2.4); SGO=mat('sgo','#ffbf4d',.4,emit=2.0); SGH=mat('sgh','#ffcf86',emit=5)
+def shopsign(g):
+    """main fascia sign: tall navy board, gold frame, light line, raised gold-edged letters, logo and slogan"""
+    z0,h,w=W+.02,1.72,7.0; zc=z0+h/2
+    box((w+.16,.10,h+.16),(5,-.30,zc),SGG,parent=g,bev=.04); box((w,.12,h),(5,-.33,zc),SGB,parent=g,bev=.03)
+    iw,ih=w-.26,h-.24
+    for s in(-1,1): box((iw,.02,.028),(5,-.40,zc+s*ih/2),SGH,parent=g,bev=0); box((.028,.02,ih),(5+s*iw/2,-.40,zc),SGH,parent=g,bev=0)
+    tx,tz=6.0,zc+.19
+    text('Riwaq Café',(tx,-.43,tz),1.2,SGG,parent=g,ext=.05); text('Riwaq Café',(tx,-.50,tz),1.2,SGL,parent=g,ext=.012)
+    text('Study.  Work.  Connect.',(tx,-.42,zc-.52),.33,SGO,parent=g,ext=.012)
+    book_logo((2.72,-.44,zc-.45),.8,SGL,SGO,g,.06)
+    for x in(2.3,5,7.7): # brass picture lamps over the board
+        cyl(.022,.42,(x,-.34,z0+h+.04),SGG,(1.15,0,0),g,seg=8); cyl(.05,.95,(x-.475,-.74,z0+h+.2),SGG,(0,R2,0),g,seg=12); box((.86,.05,.02),(x,-.74,z0+h+.145),SGH,parent=g,bev=0)
 def top(finished):
     g=empty((0,0,0),0,site)
     m=FACW if finished else CONC2
@@ -62,9 +75,7 @@ def top(finished):
     for x in(-.12,10.12): box((.2,7.4,.55),(x,3.5,W+.2),m,parent=g,origin='b')
     if finished:
         for i in range(34): box((.05,.05,.62),(.15+.294*i,-.25,W+.12),WOOD,parent=g,origin='b',bev=0)
-        box((4.4,.1,.7),(5,-.27,W+.08),DARK,parent=g,origin='b')
-        text('Riwaq Café',(5.4,-.36,W+.45),.58,NEON,parent=g,ext=.03)
-        b,_=book_logo((3.5,-.36,W+.28),.36,NEON,YEL,g,.05)
+        shopsign(g)
         box((10.3,.04,.03),(5,-.93,W-.1),LED,parent=g,bev=0)
         for x in(1,2.9,5,7.1,9): cyl(.05,.03,(x,-.5,W-.15),LEDW,parent=g)
         for x0,x1 in((.2,3.7),(6.3,9.8)):
@@ -510,8 +521,8 @@ cut(F,(3.2,0,(0,(4.6,-1.8,5.2),(7.6,4.8,1.1),31),(3.2,(5.4,-1.2,4.4),(7.6,5.0,1.
       (2.4,3,(0,(3.0,-1.7,1.9),(4.4,2.0,.1),30),(2.4,(5.4,-1.4,2.0),(6.2,2.6,.1),31)),
       (1.7,3,(0,(3.2,3.1,1.5),(4.4,6.9,1.5),30),(1.7,(4.0,2.9,1.6),(4.5,6.9,1.5),32)),
       (2.1,0,(0,(4.4,-6.8,6.6),(5,3.2,1.2),30),(2.1,(4.0,-8.0,5.6),(5,2.0,1.6),30)),
-      (4.4,0,(0,(.6,-8.8,2.4),(4.8,0,1.7),29),(4.4,(3.2,-7.4,1.6),(5.0,0,1.95),30)))
-cut(U,(4.2,0,(0,(-.6,-10.6,3.2),(3.8,-2.2,1.0),29),(4.2,(1.8,-9.4,3.0),(4.6,-1.6,1.0),31)),
+      (4.4,0,(0,(.4,-10.0,2.4),(4.9,0,2.05),29),(4.4,(3.0,-9.0,1.7),(5.1,0,2.35),30)))
+cut(U,(4.2,0,(0,(-.6,-11.4,3.3),(3.9,-2.2,1.5),29),(4.2,(1.8,-10.4,3.1),(4.7,-1.6,1.5),30)),
       (2.0,0,(0,(3.0,-7.6,5.4),(4.0,1.2,.6),31),(2.0,(2.6,-3.6,4.4),(1.9,3.6,.5),32)),
       (1.6,3,'relax',(0,(4.9,.3,2.6),(2.0,1.75,.4),24),(1.6,(4.5,.25,2.35),(1.95,1.75,.45),25)),
       (1.7,3,'shared',(0,(3.0,1.3,2.6),(4.6,5.2,.7),30),(1.7,(4.6,1.0,2.5),(4.8,5.2,.7),30)),
