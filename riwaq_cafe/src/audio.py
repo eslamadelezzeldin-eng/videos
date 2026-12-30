@@ -41,39 +41,6 @@ def kick(): t=T(.32); return np.sin(2*np.pi*(48*t+9*(1-np.exp(-t*28))/2.0))*np.e
 def snare(): t=T(.22); return (hp(noise(.22),1500)*.22*np.exp(-t*22)+np.sin(2*np.pi*190*t)*np.exp(-t*30)*.25)
 @memo
 def hat(o): d=.18 if o else .05; t=T(d); return hp(noise(d),7000)*np.exp(-t*(18 if o else 80))*.13
-# ---- score ----
-B=.625; BAR=2.5
-P=[(60,64,67,71),(55,59,62,69),(57,60,64,67),(53,57,60,64)]; R=[36,43,45,41]
-MEL=[(76,0),(79,1),(83,1.5),(81,2.5),(79,3.25)],[(74,0),(79,1),(78,1.5),(74,2.5)],[(72,0),(76,1),(79,1.5),(81,2.5),(83,3.25)],[(81,0),(79,1),(76,1.5),(72,2.5)]
-def level(t): # pad, keys, bass, drums, arp, melody
-    if t<5: return (.8,0,0,0,.5,0)
-    if t<10: return (.9,.5,0,0,.8,0)
-    if t<35: return (.6,1,.7,.55,.5,0)
-    if t<47.5: return (.9,.7,.5,.2,.4,0)
-    if t<82.5: return (.5,1,1,1,.6,0)
-    if t<100: return (.7,1,1,1,.9,.6)
-    if t<120: return (.6,1,1,1,.8,.5)
-    if t<137.5: return (.8,1,.8,.6,.6,.4)
-    if t<147.5: return (1,.8,.5,.3,.5,.4)
-    if t<155: return (1,1,1,1.1,1,.9)
-    if t<165: return (1.2,1,.8,.5,.9,.9)
-    return None
-for b in range(int(180/BAR)):
-    t0=b*BAR; tt=t0 if t0<28 else max(28,t0-15); L=level(tt+.01); c=P[b%4]; r=R[b%4]
-    if L is None: continue
-    for m in c: put(mus,pad(m,BAR),t0,.55*L[0],(m%5-2)*.2,.5)
-    if L[1]:
-        for bt in(0,1.5,2.5): [put(mus,keys(m,.9),t0+bt*B+.006*i,.5*L[1]*(1 if bt==0 else .7),-.25+.12*i,.35) for i,m in enumerate(c)]
-    if L[2]: [put(mus,bass(r+(12 if k==3 else 0),.55),t0+x*B,.75*L[2]) for k,x in enumerate((0,1.5,2,3.5))]
-    if L[3]:
-        g=L[3]
-        for x in(0,2,2.75): put(mus,kick(),t0+x*B,.7*g)
-        for x in(1,3): put(mus,snare(),t0+x*B,.8*g,0,.2)
-        for x in range(8): put(mus,hat(x==7),t0+(x+.08*(x%2))*B/2,(.9 if x%2 else .55)*g,.25)
-        if tt+BAR in(47.5,82.5,100,155): [put(mus,snare(),t0+3*B+j*B/4,.4+.12*j) for j in range(4)]
-    if L[4]:
-        for x in range(8): put(mus,pluck(c[(x*3+b)%4]+12),t0+x*B/2,.34*L[4],np.sin(x)*.6,.5)
-    if L[5]: [put(mus,bell(m,1.6),t0+x*B,.3*L[5],.15,.6) for m,x in MEL[b%4]]
 # ---- sfx voices ----
 def sweep(d,a,b,k=1): 
     t=T(d); n=noise(d); o=np.zeros_like(n); 
@@ -130,7 +97,7 @@ for i in range(3): raw(28.4+.3*i,'pop',.5)
 raw(29.7,'ding',.5)
 for i in range(5): raw(30.4+.35*i,'thud',.4); raw(30.65+.35*i,'tick',.5)
 for i in range(6): raw(39.8+.12*i,'pop',.3)
-for i in range(9): raw(40.6+.36*i,'tick',.7,(i-4)/6); put(fx,pluck((60,62,64,67,69,72,74,76,79)[i]),40.6+.36*i,.4,(i-4)/6,.5)
+for i in range(9): raw(40.6+.36*i,'tick',.7,(i-4)/6);
 raw(44.0,'ding',.6)
 for q in(54.2,92.1,115.9,124.4,126.9,130.9,133.1): s(q+.1,'pop',.4); s(q+.45,'ding',.5)
 # ambience: construction drill + café murmur
@@ -138,26 +105,34 @@ def drill(t0,d): t=T(d); put(fx,(lp(np.sign(np.sin(2*np.pi*118*t+3*np.sin(2*np.p
 for a,d in((58.6,.7),(59.6,.5),(62.0,.8),(63.1,.5),(66.9,.6),(68.0,.5),(70.1,.7),(83.4,.6),(84.3,.5),(117.4,.4)): drill(a,d)
 for a in(60.3,60.62,60.94,75.0,75.35,75.7,89.8,90.2,90.6,118.2,118.5): s(a,'clank',.35)
 t=T(18); m=sum(lp(hp(noise(18),q*.8),q*1.2)*(.6+.4*np.sin(2*np.pi*rng.uniform(.3,1.4)*t+q)) for q in(300,480,700,1050)); put(fx,m*np.minimum(1,t/2)*np.minimum(1,(18-t)/2),W(137.5),.11,0,.2)
-# ---- interactive logo sting: every page, letter and slogan word triggers its own note ----
-G=182; put(mus,sweep(1.0,3500,200)*.9,G-.35,.35,0,.4)
-for m in(36,48,55): put(mus,pad(m,3.2),G+.1,1.0,0,.6)
-for i,m in enumerate((67,72,76,79)): put(mus,bell(m,2.4),G+.52+.375*i,.75,(-.4,.4,-.2,.2)[i],.9); put(fx,_c['v_whoosh'],G+.25+.375*i,.16)
-for i,m in enumerate((72,74,76,79,81,83,84,88,91)): put(mus,pluck(m+0),G+2.28+.09*i,.75,(i-4)/6,.7); put(fx,_c['v_thud'],G+2.28+.09*i,.22)
-put(fx,sweep(.7,600,6000),G+3.0,.45,0,.4)
-for t0,ch,lo,top in((3.5,(65,69,72,76),41,84),(4.25,(67,71,74,79),43,86),(5.0,(60,64,67,72,76),36,91)):
-    last=t0==5.0; d=4.2 if last else 1.0
-    put(mus,kick(),G+t0,1.1,0,.3); put(mus,bass(lo,min(d,2.4)),G+t0,1.0); 
-    for i,m in enumerate(ch): put(mus,keys(m,d),G+t0,.75,-.4+.2*i,.6); put(mus,pad(m,d),G+t0,.9,.4-.2*i,.7)
-    put(mus,bell(top,3.),G+t0,.95,0,1.)
-for i,m in enumerate((79,84,88,91,96)): put(mus,bell(m,3),G+5.6+.13*i,.42,(-1)**i*.6,1.)
-t=T(2.6); put(mus,hp(noise(2.6),6000)*np.exp(-t*1.6)*.12,G+5.0,1,0,.6)
-# ---- reverb, ducking, master ----
-ir=np.stack([lp(noise(2.2),5200)*np.exp(-T(2.2)*2.6) for _ in range(2)],1); ir/=np.sqrt((ir**2).sum(0)); L=N+len(ir)
-wet=np.stack([np.fft.irfft(np.fft.rfft(send[:,i],L)*np.fft.rfft(ir[:,i],L),L)[:N] for i in(0,1)],1)
-env=np.abs(fx).max(1); w=int(.12*SR); env=np.convolve(env,np.ones(w)/w,'same'); duck=1/(1+1.6*env)
-mix=mus*.62*duck[:,None]+fx*.95+wet*.33
-mix*=.9/np.percentile(np.abs(mix),99.9); mix=np.tanh(mix*.95)
-tt=np.arange(N)/SR; mix*=(np.minimum(1,tt/.4)*np.clip((192.3-tt)/2.2,0,1))[:,None]
+# ---- logo sting: whooshes and thuds under the instruments played in music.py film() ----
+G=182; put(fx,sweep(1.0,3500,200),G-.35,.3,0,.4)
+for i in range(4): put(fx,_c['v_whoosh'],G+.25+.375*i,.14)
+for i in range(9): put(fx,_c['v_thud'],G+2.28+.09*i,.18)
+put(fx,sweep(.7,600,6000),G+3.0,.38,0,.4)
+# ---- music, narration, ducking, master: audio.py sfx.json out.wav film.wav VODIR ----
+import subprocess,os; from vo import LINES
+def rd(p,ch,af='anull'): return np.frombuffer(subprocess.run(['ffmpeg','-loglevel','error','-i',p,'-af',af,'-ar',str(SR),'-ac',str(ch),'-f','f32le','-'],capture_output=True,check=True).stdout,np.float32).reshape(-1,ch).astype(float)
+def fit(x): o=np.zeros((N,x.shape[1])); k=min(N,len(x)); o[:k]=x[:k]; return o
+mus=fit(rd(sys.argv[3],2)); mus*=.14/np.sqrt((mus**2).mean())
+vo=np.zeros(N)
+for i,(a,b,_) in enumerate(LINES):
+    p=f'{sys.argv[4]}/{i:02d}.wav'
+    if not os.path.exists(p): print('no line',i); continue
+    x=rd(p,1)[:,0]; e=np.convolve(np.abs(x),np.ones(882)/882,'same'); k=np.where(e>.012)[0]; q0,q1=max(0,k[0]-1300),min(len(x),k[-1]+6000); d=(q1-q0)/SR; r=max(1,d/(b-a))
+    af=f'atrim=start_sample={int(q0)}:end_sample={int(q1)},atempo={r:.4f},highpass=f=75,equalizer=f=3200:t=q:w=1.2:g=2,acompressor=threshold=-22dB:ratio=3:attack=6:release=120:makeup=2'
+    x=rd(p,1,f'aresample={SR},'+af)[:,0]; v=np.abs(x)>.02; x*=.17/np.sqrt((x[v]**2).mean()); x[:400]*=np.linspace(0,1,400); x[-2500:]*=np.linspace(1,0,2500)
+    i0=int(a*SR); x=x[:N-i0]; vo[i0:i0+len(x)]+=x; print(i,'speech %.1f / slot %.1f  tempo %.2f'%(d,b-a,r))
+def env(x,at,re): # smoothed level, looking slightly ahead
+    n=int(.02*SR); y=np.abs(x[:len(x)//n*n]).reshape(-1,n).max(1); o=np.zeros_like(y); c=0
+    for i,u in enumerate(np.maximum(y,np.roll(y,-6))): c+= (u-c)*(at if u>c else re); o[i]=c
+    return np.interp(np.arange(len(x)),np.arange(len(o))*n,o)
+E=np.clip(env(vo,.25,.035)/.12,0,1); F_=np.clip(env(np.abs(fx).max(1),.4,.1)/.6,0,1)
+ir=np.stack([lp(noise(1.1),4500)*np.exp(-T(1.1)*6) for _ in range(2)],1); ir/=np.sqrt((ir**2).sum(0)); L=N+len(ir)
+room=np.stack([np.fft.irfft(np.fft.rfft(send[:,i]*.5+vo*.10,L)*np.fft.rfft(ir[:,i],L),L)[:N] for i in(0,1)],1)
+mix=mus*((1-.68*E)*(1-.25*F_))[:,None]+fx*.42*(1-.55*E)[:,None]+vo[:,None]+room*.5
+mix*=.82/np.percentile(np.abs(mix),99.95); mix=np.where(np.abs(mix)>.8,np.sign(mix)*(.8+.17*np.tanh((np.abs(mix)-.8)/.17)),mix)
+tt=np.arange(N)/SR; mix*=(np.minimum(1,tt/.4)*np.clip((192.4-tt)/1.6,0,1))[:,None]
 with wave.open(sys.argv[2],'wb') as o: o.setnchannels(2);o.setsampwidth(2);o.setframerate(SR);o.writeframes((mix*32000).astype('<i2').tobytes())
-print('peak',abs(mix).max()); 
-for a in range(0,192,12): print(a,round(float(np.sqrt((mix[a*SR:(a+12)*SR]**2).mean())),3),end=' | ')
+v=E>.5; db=lambda x:round(20*np.log10(np.sqrt((x**2).mean())+1e-9),1)
+print('peak',round(abs(mix).max(),3),'| voice vs bed while speaking: %.1f dB'%(db(vo[v])-db((mix-vo[:,None]*(mix.std()/max(mix.std(),1e-9)))[v].mean(1)*0+(mus*((1-.68*E)*(1-.25*F_))[:,None]+fx*.42*(1-.55*E)[:,None])[v].mean(1))),'| level',db(mix))
