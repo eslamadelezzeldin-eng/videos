@@ -40,8 +40,10 @@ def add(o,mode,t,d=.55,out=None,sfx=None,gain=.4): return anim(o,mode,t,d,out,sf
 # ---------- ground / street ----------
 box((60,60,.2),(5,5,-.36),GROUND,parent=site,bev=0); box((15,10.6,.2),(5,2.6,-.19),PAVE,parent=site,bev=.03); box((60,3.4,.06),(5,-4.75,-.27),ROAD,parent=site,bev=0)
 for i in range(16): box((1.2,.1,.01),(-14+2.6*i,-4.75,-.235),WHITE,parent=site,bev=0)
+import mall; mall_g=mall.build(site)
 for x in(-1.7,11.7):
     for y in(-1.9,2.2,6.2):
+        if (x<0 and y>0) or (x>0 and y<0): continue   # the bookstore and the mall totem stand there
         g=empty((x,y,-.09),x+y,site); box((.9,.9,.12),(0,0,.05),CONC2,parent=g); cyl(.07,1.1,(0,0,.05),TRUNK,parent=g,r2=.05,seg=10)
         for i,(a,b,c,r) in enumerate([(0,0,1.55,.5),(.3,.1,1.35,.36),(-.25,.2,1.4,.36),(0,-.3,1.4,.34),(.05,.05,1.95,.34)]): ball(r,(a,b,c),LEAF if i%2 else LEAF2,g,seg=12)
 # ---------- raw shell ----------
