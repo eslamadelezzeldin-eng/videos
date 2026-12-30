@@ -102,7 +102,7 @@ for i in range(5): raw(30.4+.35*i,'thud',.4); raw(30.65+.35*i,'tick',.5)
 for i in range(6): raw(47.3+.12*i,'pop',.3)
 for i in range(9): raw(48.1+.5*i,'tick',.7,(i-4)/6);
 raw(53.9,'ding',.6)
-for q in(53.8,92.1,115.9,124.4,126.9,130.9,133.1): s(q+.1,'pop',.4); s(q+.45,'ding',.5)
+for q in(71.5,107.7,115.9,126.7): s(q+.1,'pop',.4); s(q+.45,'ding',.5)
 for p,d,n in INS: # the activity box lifts out of the diagram and drops onto the site
     if len(n)>2: continue
     a=W(p)-2.5; raw(a+.02,'pop',.35); raw(a+.5,'whoosh',.45); raw(a+1.53,'thud',1.3); raw(a+1.53,'clank',.3); raw(a+2.4,'whoosh',.3)

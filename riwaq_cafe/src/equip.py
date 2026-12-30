@@ -113,6 +113,7 @@ def pastry(kind,parent,loc):
     g=empty(loc,0,parent)
     if kind==0: # croissant
         for i in range(9): a=-1.25+2.5*i/8; r=.017+.021*math.cos(a*1.05); o=ball(r,(.062*math.sin(a),.062*math.cos(a)-.05,r*.9),CRUST if i%2 else PASTRY,g,(.62,1.05,.95),seg=12); o.rotation_euler=(0,0,-a)
+        g.scale=(.74,)*3; g.rotation_euler=(0,0,.5)
     elif kind==1: # glazed doughnut
         tor(.036,.02,(0,0,.02),CRUST,(0,0,0),g,28,10); o=tor(.036,.0195,(0,0,.026),PINK if loc[0]>9 else CHOC,(0,0,0),g,28,10); o.scale=(1,1,.8); r=random.Random(int(loc[0]*99)); [box((.009,.003,.003),(.036*math.cos(a),.036*math.sin(a),.0435),[YEL,PAPER,LBL][i%3],r.random()*3,g,bev=0) for i,a in enumerate([k*.7 for k in range(9)])]
     elif kind==2: # muffin

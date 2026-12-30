@@ -14,7 +14,7 @@ if sys.argv[4]=='plan': # plan CODE...: one clean wide still per inserted plan s
     from bpy_extras.object_utils import world_to_camera_view as wv
     S.cycles.samples=SP; LF=os.path.join(OUT,'..','land.json')
     for n in sys.argv[5:]:
-        T0,W3=PLAN[n]; apply(T0); plancam(n,.5); S.render.filepath=os.path.join(OUT,'plan_%s.jpg'%n); bpy.ops.render.render(write_still=True)
+        T0,W3=PLAN[n]; apply(T0); [setattr(q,'hide_render',True) for q in tree(fac)+tree(tr)] if n=='B5' else 0; plancam(n,.5); S.render.filepath=os.path.join(OUT,'plan_%s.jpg'%n); bpy.ops.render.render(write_still=True)
         c=wv(S,co,Vector(W3)); print('P',n,round(c.x*1920),round((1-c.y)*1080),flush=True)
     sys.exit()
 for f in fr:
