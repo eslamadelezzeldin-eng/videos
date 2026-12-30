@@ -592,3 +592,10 @@ S.render.engine='CYCLES'; S.render.use_persistent_data=True; c=S.cycles
 c.use_adaptive_sampling=False; c.use_light_tree=False; c.use_fast_gi=True; c.ao_bounces=1; c.ao_bounces_render=1; w.light_settings.distance=1.5; w.light_settings.ao_factor=.6; c.use_denoising=True; c.denoising_quality='FAST'; c.denoising_prefilter='FAST'
 c.max_bounces=4; c.diffuse_bounces=2; c.glossy_bounces=2; c.transmission_bounces=2; c.transparent_max_bounces=12; c.caustics_reflective=False; c.caustics_refractive=False; c.sample_clamp_indirect=3; c.sample_clamp_direct=12
 S.render.threads_mode='AUTO'
+
+# ================= plan shots: the whole site from above on the right, room for the network diagram on the left =================
+from timeline import PLAN,INS
+def plancam(k,u):
+    e=u*u*(3-2*u); p=V(1.5-.25*e,-9.6+.5*e,13.6-.9*e); q=V(1.75,2.2,0)
+    if k in('A1','E4'): p=V(-.6-.3*e,-15.2+.6*e,8.6-.4*e); q=V(1.2,.6,1.0)
+    co.location=p; co.rotation_euler=(q-p).to_track_quat('-Z','Y').to_euler(); cam.lens=27; cam.dof.use_dof=False
