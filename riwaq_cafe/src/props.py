@@ -90,9 +90,10 @@ def sofa(loc,rot,parent=None):
     for i in range(3): box((.72,.62,.16),(-.74+.74*i,-.06,.42),NAVY,parent=g,bev=.06)
     for i,(x,m) in enumerate([(-.95,NAVY),(-.62,YEL),(.25,WHITE),(.72,YEL),(.98,NAVY)]): box((.4,.13,.38),(x,.14,.68),m,(-.3,.12*(-1)**i,0),g,bev=.06)
     return g
-def person(loc,rot=0,shirt=NAVY,pants=JEAN,skin=0,hair=0,hat=None,vest=False,apron=None,sit=False,longhair=False,parent=None,s=.86):
+PS=[.86]
+def person(loc,rot=0,shirt=NAVY,pants=JEAN,skin=0,hair=0,hat=None,vest=False,apron=None,sit=False,longhair=False,parent=None,s=None):
     """friendly stylised figure; faces +x. returns dict of joints"""
-    g=empty(loc,rot,parent); g.scale=(s,)*3; hip=empty((0,0,.50 if sit else .84),0,g)
+    s=s or PS[0]; g=empty(loc,rot,parent); g.scale=(s,)*3; hip=empty((0,0,.50 if sit else .84),0,g)
     J={'root':g,'hip':hip}; b=empty((0,0,0),0,hip); J['body']=b
     k=ball(.17,(0,0,.30),shirt,b,(.82,1.08,1.75)); ball(.16,(0,0,.03),pants,hip,(.9,1.08,.75))
     if vest:

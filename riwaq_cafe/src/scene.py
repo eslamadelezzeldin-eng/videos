@@ -17,9 +17,10 @@ A=t_['rent']; END=t_['logo']
 site=empty((0,0,0),0,None,'site')
 alive(site,A-.3,END)
 # ---------- zones: furniture is scaled inside its own zone so the aisles stay generous ----------
-ZN={'silent':((.05,6.6),.84),'relax':((.05,.05),.84),'shared':((4.55,5.3),.82),'bench':((4.55,6.9),.88),'r1':((3.0,2.75),.8),'r2':((6.2,2.75),.8),'meet':((7.7,5.5),.84),'cafe':((9.92,3.9),.84)}
+ZN={'silent':((.05,6.65),.77),'relax':((.05,.05),.77),'shared':((4.5,5.5),.76),'bench':((4.55,6.9),.85),'r1':((3.75+.10/.24,2.75+.2/.24),.76),'r2':((5.95+.15/.24,2.75+.2/.24),.76),'meet':((7.7,5.5),.8),'cafe':((9.92,3.9),.8)}
 ZR={n:empty((c[0]*(1-k),c[1]*(1-k),Z*(1-k)),0,site) for n,(c,k) in ZN.items()}
 for n,(c,k) in ZN.items(): ZR[n].scale=(k,)*3
+ZR["none"]=empty((0,0,0),0,site)
 def zone(x,y):
     if math.hypot(x-3.75,y-2.75)<.95: return 'r1'
     if math.hypot(x-5.95,y-2.75)<.95: return 'r2'
@@ -85,7 +86,7 @@ r0=top(False); alive(r0,A-.3,A+8.2); lift(r0,A+6.2,A+8.2); SFX.append((A+6.2,'wh
 F=t_['fin']
 fac=top(True); topL=fac.location.copy(); alive(fac,F+13.6,END)
 def facf(t):
-    down=[(F+13.6,7.),(F+15.2,0.),(t_['furn']+4.0,0.),(t_['furn']+5.8,8.),(t_['launch']-.6,8),(t_['launch']-.5,0),(t_['hero']+1.2,0),(t_['hero']+3.4,9.)]
+    down=[(F+13.6,7.),(F+15.2,0.),(t_['furn']+4.0,0.),(t_['furn']+5.8,8.),(t_['launch']-.02,8),(t_['launch']-.01,0),(t_['hero']+1.2,0),(t_['hero']+3.4,9.)]
     p=path([(a,0,0,b) for a,b in down],t); fac.location=p; h=p.z>7.8
     for k in fac_k: 
         if k.hide_render!=h and t>=F+13.6: k.hide_render=h; lib._state[k]=h
@@ -181,7 +182,7 @@ pp=[([(10.0,6.75,.06),(9.0,6.75,.06),(9.0,4.0,.06),(9.2,2.9,.06),(7.4,2.9,.06)],
 for r,m,w,d in pp: pipe(r,w,m,Q+1.2+d,Q+1.2+d+1.9,pend,site); SFX.append((Q+1.2+d,'water' if m is BLUE else 'clank',.35))
 wc=empty((9.5,6.55,.0),0,site); box((.36,.18,.36),(0,.18,.4+.1),WHITE,parent=wc,origin='b',bev=.04); cyl(.13,.36,(0,-.05,.08),WHITE,parent=wc,r2=.19,seg=24); cyl(.2,.04,(0,-.07,.44),WHITE,parent=wc,seg=28).scale=(.9,1.2,1); add(wc,'drop',Q+4.6,.6,None,'thud',.6)
 gauge=empty((8.4,3.3,.0),0,site); cyl(.03,.55,(0,0,0),STEEL,parent=gauge); cyl(.2,.06,(0,.03,.7),STEEL,(R2,0,0),gauge,seg=28); cyl(.18,.02,(0,-.03,.7),WHITE,(R2,0,0),gauge,seg=28); nd=empty((0,-.06,.7),0,gauge); box((.02,.01,.15),(0,0,0),RED,parent=nd,origin='b'); add(gauge,'pop',Q+5.2,.5,Q+7.9,'pop'); FUNCS.append(lambda t: setattr(nd,'rotation_euler',(0,-2+3.4*ease((t-Q-5.6)/1.6)+.05*math.sin(t*20),0)) if Q+5<t<Q+8 else None)
-crew((8.55,5.6,0),0,'down',Q+.3,Q+7.9,skin=1); crew((7.0,3.6,0),-1.2,'down',Q+.5,Q+7.9,.9,skin=0); crew((9.1,6.0,0),.6,'up',Q+.7,Q+3.8,.3,skin=2)
+crew((8.15,6.2,0),0,'down',Q+.3,Q+7.9,skin=1); crew((7.0,3.6,0),-1.2,'down',Q+.5,Q+7.9,.9,skin=0); crew((9.1,6.0,0),.6,'up',Q+.7,Q+3.8,.3,skin=2)
 for i in range(5): o=cyl(.045,1.5,(5.0,4.2+.11*i,.05),[BLUE,RED,PV][i%3],(0,R2,0),site,seg=10); add(o,'pop',Q+.3+.06*i,.4,Q+7.9)
 # ================= A3 finishing =================
 # 1 partitions 0-3.5s
@@ -196,8 +197,22 @@ def gyp(x0,y0,x1,y1,h,t,th=.1):
     add(g,'growz',t,.5,F+7,'clank',.3)
     p=box((l,th,h),(x0,y0,0),PAINT,a,site,origin='l',bev=.005); add(p,'growx',t+1.0,1.1,None,'saw',.3)
     c=box((l+.1,th+.05,.05),(x0,y0,h),CAP,a,site,origin='l',bev=.005); add(c,'growx',t+2.0,.6)
-gyp(8.85,3.9,8.85,7,2.5,F+.5); gyp(7.0,3.9,8.85,3.9,2.1,F+.8); gyp(8.85,3.9,9.98,3.9,2.1,F+1.1)
-glasswall(6.55,4.1,6.55,6.98,2.45,F+2.3); glasswall(6.55,4.1,8.8,4.1,2.45,F+2.7)
+gyp(8.85,5.75,9.98,5.75,2.45,F+.5); gyp(7.0,3.9,8.85,3.9,1.82,F+.8); gyp(8.85,3.9,9.98,3.9,1.82,F+1.1)
+GLM=mat('glm','#cfe9f7',kind='glass'); next(x for x in GLM.node_tree.nodes if x.type=='MIX_SHADER').inputs[0].default_value=.2
+FROST=mat('frost','#ffffff',kind='glass'); _n=FROST.node_tree; _d=_n.nodes.new('ShaderNodeBsdfDiffuse'); _d.inputs[0].default_value=srgb('#eef6fb'); _m=next(x for x in _n.nodes if x.type=='MIX_SHADER'); _m.inputs[0].default_value=.38; _n.links.new(_d.outputs[0],_m.inputs[2])
+def glassside(x0,y0,x1,y1,h,t,door=None):
+    d=Vector((x1-x0,y1-y0,0)); l=d.length; g=empty((x0,y0,0),math.atan2(d.y,d.x),site); n=max(1,round(l/.95))
+    for i in range(n+1): box((.06,.08,h),(l*i/n,0,0),CAP,parent=g,origin='b',bev=0)
+    for z in(0,h-.08): box((l,.09,.08),(0,0,z),CAP,parent=g,origin='l',bev=0)
+    box((l,.015,h-.1),(0,0,.05),GLM,parent=g,origin='l',bev=0)
+    for z,q in((1.0,.3),(1.36,.04)): box((l,.02,q),(0,0,z),FROST,parent=g,origin='l',bev=0)
+    if door is not None:
+        w_=l/n; x=door*w_; box((w_-.06,.03,.05),(x+.03,.0,2.08),CAP,parent=g,origin='l',bev=0)
+        for sd in(-1,1): cyl(.018,.75,(x+w_-.14,sd*.06,.72),STEEL,parent=g,seg=10); [cyl(.011,.06,(x+w_-.14,0,z),STEEL,(sd*-R2,0,0),g,seg=8) for z in(.8,1.38)]
+    add(g,'growz',t,.9,None,'glass',.5)
+glassside(6.55,4.1,6.55,6.98,2.45,F+1.5,0); glassside(6.55,4.1,8.85,4.1,2.45,F+2.0); glassside(8.85,4.1,8.85,6.98,2.45,F+2.4)
+lid=empty((7.7,5.54,2.45),0,site); [box((.05,2.9,.06),(x,0,0),CAP,parent=lid,bev=0) for x in(-.4,.4)]; add(lid,'pop',F+2.8,.5,None,'glass',.4)
+o=text('Meeting Room',(7.7,4.04,2.12),.27,NEON,parent=site,ext=.012); add(o,'pop',F+12.6,.5,None,'ding',.3)
 # 2 plaster & paint 3-7.5
 def panel(x,y,l,h,rot,t,d): 
     p=box((l,.06,h),(x,y,0),GYP,rot,site,origin='l',bev=0); add(p,'growx',t,d); q=box((l,.075,h),(x,y,0),PAINT,rot,site,origin='l',bev=0); add(q,'growx',t+1.5,d,None,'roller',.4)
@@ -224,8 +239,8 @@ for a in((3.42,.03,.03,0,2.47),(.03,.03,2.5,-1.7,1.23),(.03,.03,2.5,1.7,1.23)): 
 add(fw,'growz',F+9.6,.7,None,'whoosh',.3)
 for s in(-1,1):
     for i in range(7): o=box((.05,.07,2.5),(4.55+s*(1.83+.11*i),6.87,Z),WOODD,parent=site,origin='b',bev=0); add(o,'growz',F+9.9+.07*i,.4,None,'tick',.25)
-o,pg=book_logo((4.55,6.84,1.72),.7,LOGOB,LOGON,site,.04); add(o,'pop',F+11.0,.6,None,'ding',.4)
-o=text('Work & Study Space',(4.55,6.82,1.42),.32,LOGON,parent=site); add(o,'pop',F+11.2,.5); o=text('Learn · Work · Enjoy',(4.55,6.82,1.06),.21,LOGOB,font='pop5i',parent=site); add(o,'pop',F+11.4,.5)
+o,pg=book_logo((4.55,6.84,1.72),.7,LOGOB,LOGON,site,.04); add(o,'pop',F+10.2,.5,None,'ding',.4)
+o=text('Work & Study Space',(4.55,6.82,1.42),.32,LOGON,parent=site); add(o,'pop',F+10.4,.5); o=text('Learn · Work · Enjoy',(4.55,6.82,1.06),.21,LOGOB,font='pop5i',parent=site); add(o,'pop',F+10.6,.5)
 # ceiling comes down, hides MEP, then is cut away for the view
 ceil=empty((0,0,0),0,site); alive(ceil,F+11.0,F+13.6)
 def cf(t): ceil.location=(0,0,path([(F+11.0,7,0),(F+12.1,0,0),(F+12.5,0,0),(F+13.6,8,0)],t).x)
@@ -249,24 +264,25 @@ def df(t):
         if a-1<t<b+1: o=max(o,ease((t-a)/.8)*(1-ease((t-b)/.8)))
     for h,s in doors: h.rotation_euler=(0,0,s*1.35*-o*-1 if s>0 else -1.35*-o*-1)
 FUNCS.append(df)
-wd=empty((8.8,4.9,Z),0,site); box((.06,.85,2.05),(0,0,0),DARK,parent=wd,origin='b'); picture(.5,.5,(.05,0,1.5),img_mat('wcsign','wc.png',.8),(R2,0,R2),wd); ball(.03,(.05,-.32,1),STEEL,wd,seg=10); wd.location.x=8.93; add(wd,'pop',F+12.4,.5)
+wd=empty((9.38,5.67,Z),-R2,site); box((.06,.85,2.05),(0,0,0),DARK,parent=wd,origin='b'); picture(.5,.5,(.05,0,1.5),img_mat('wcsign','wc.png',.8),(R2,0,R2),wd); ball(.03,(.05,-.32,1),STEEL,wd,seg=10); add(wd,'pop',F+12.4,.5)
+props.PS[0]=.8
 # ================= B4/B5 furniture =================
 U=t_['furn']
 tr=truck((0,0,-.24),site); alive(tr,U,U+5.2); FUNCS.append(lambda t: setattr(tr,'location',path([(U-.1,-13,-3.9,-.24),(U+1.6,3.6,-3.9,-.24),(U+3.4,3.6,-3.9,-.24),(U+5.2,22,-3.9,-.24)],t)) if U-.2<t<U+5.4 else None); SFX+=[(U,'truck',.6),(U+3.4,'truck',.5)]
 for i,(x,y,z,s) in enumerate([(3.3,-1.7,-.09,.75),(4.1,-1.6,-.09,.6),(3.7,-1.65,.44,.55),(6.6,-1.6,-.09,.7),(7.3,-1.5,-.09,.5),(6.8,-1.6,.40,.5)]): add(carton((x,y,z),s,.2*i,site),'drop',U+1.7+.18*i,.5,U+6.4+.15*i,'thud',.35)
 for i,(x,y) in enumerate([(2.4,-2.2),(5.4,-2.0),(7.9,-2.2)]): J=crew((x,y,-.09),.6*i,'front',U+1.4,U+6.2,i,skin=i)
-C=U+5.6   # cascade start
-def fur(o,dt,snd='thud',g=.4,mode='drop'): zput(o); add(o,mode,C+dt,.5,None,snd,g)
+C=U+4.4   # cascade start
+def fur(o,dt,snd='thud',g=.4,mode='drop',z=None): o=zput(o) if z is None else (setattr(o,'parent',ZR[z]) or o); add(o,mode,C+dt,.5,None,snd,g)
 for i in range(4): fur(booth((.08,2.75+1.0*i,Z),site),.0+.22*i); fur(officechair((1.35,2.72+1.0*i,Z),P+.25*(-1)**i,site),.3+.22*i,'pop')
 def sign(w,h,loc,file,t,rot=(R2,0,0),m=DARK):
-    g=empty(loc,rot,site); g=zput(g) if file=='relax' else g; box((w,h,.05),(0,0,-.03),m,parent=g); picture(w*.98,h*.96,(0,0,.002),img_mat(file,file+'.png',1.1),(0,0,0),g); add(g,'pop',t,.45,None,'switch',.4)
+    g=empty(loc,rot,site); g=(setattr(g,'parent',ZR['relax']) or g) if file=='relax' else g; box((w,h,.05),(0,0,-.03),m,parent=g); picture(w*.98,h*.96,(0,0,.002),img_mat(file,file+'.png',1.1),(0,0,0),g); add(g,'pop',t,.45,None,'switch',.4)
 gyp2=box((1.7,.08,2.3),(1.0,6.75,Z),PAINT,parent=site,origin='b')
 add(gyp2,'pop',C+.1,.4); sign(1.6,.55,(1.0,6.69,1.95),'silent',C+.8)
-part=box((1.75,.09,1.1),(1.0,2.02,Z),WOODD,parent=site,origin='b'); fur(part,1.0); sign(1.55,.6,(1.0,1.96,.85),'relax',C+1.5,m=WOODD)
-fur(box((3.6,2.0,.02),(2.0,1.05,Z),WOOD,parent=site,origin='b'),1.0,None,mode='pop'); fur(box((2.5,1.5,.015),(2.1,.95,Z+.02),RUG,parent=site,origin='b'),1.15,None,mode='pop')
-fur(sofa((1.95,1.52,Z+.02),0,site),1.3,'thud',.6); 
-g=roundtable((2.25,.72,Z+.02),.45,.36,site); plant((.1,.1,.4),.42,g,2); cup((-.15,-.1,.41),g); box((.2,.15,.04),(.05,-.2,.4),NAVY,.3,g); fur(g,1.6)
-bb=ball(.42,(.72,.62,Z+.24),YEL,site,(1,1,.68)); fur(bb,1.8,'pop'); 
+part=box((2.3,.09,1.55),(1.35,3.08,Z),WOODD,parent=site,origin='b'); fur(part,1.0,z='relax'); sign(1.7,.62,(1.35,3.02,1.28),'relax',C+1.5,m=WOODD)
+fur(box((4.5,3.1,.02),(2.3,1.6,Z),WOOD,parent=site,origin='b'),1.0,None,mode='pop',z='relax'); fur(box((3.0,2.1,.015),(2.15,1.3,Z+.02),RUG,parent=site,origin='b'),1.15,None,mode='pop',z='relax')
+fur(sofa((1.95,2.55,Z+.02),0,site),1.3,'thud',.6,z='relax'); fur(sofa((3.98,1.38,Z+.02),-R2,site),1.5,'thud',.6,z='relax')
+g=roundtable((2.3,1.2,Z+.02),.5,.36,site); plant((.1,.1,.4),.42,g,2); cup((-.2,-.15,.41),g); cup((.28,-.12,.41),g); box((.2,.15,.04),(.02,-.28,.4),NAVY,.3,g); fur(g,1.7,z='relax')
+bb=ball(.42,(.9,.6,Z+.24),YEL,site,(1,1,.68)); fur(bb,1.85,'pop',z='relax')
 bs=empty((.14,1.1,Z),0,site); box((.26,1.5,1.7),(0,0,0),WOOD,parent=bs,origin='b')
 BK=[NAVY,YEL,mat('bk1','#b8453c',.7),mat('bk2','#3c8a72',.7),WHITE]
 def books(par,x,y,z,n,seed,axis='y',h=.2):
@@ -274,24 +290,24 @@ def books(par,x,y,z,n,seed,axis='y',h=.2):
     for i in range(n):
         w=r.uniform(.022,.045); hh=h*r.uniform(.75,1.1); box((.13,w,hh) if axis=='y' else (w,.13,hh),(x,y+d+w/2,z) if axis=='y' else (x+d+w/2,y,z),BK[r.randrange(5)],parent=par,origin='b',bev=0); d+=w+.003
 for z in(.15,.55,.95,1.35): box((.05,1.38,.33),(.12,0,z),CREAM,parent=bs,origin='b',bev=0); box((.02,1.38,.015),(.145,0,z+.32),LED,parent=bs,bev=0); books(bs,.15,-.65,z,14,int(z*20)); books(bs,.15,.15,z,10,int(z*31))
-fur(bs,1.9)
+fur(bs,1.9,z='relax')
 # communal table
 fur(box((4.0,2.0,.015),(4.75,4.95,Z),RUG,parent=site,origin='b'),2.0,None,mode='pop'); g=longtable((4.6,4.95,Z),3.1,.85,site)
 box((.34,.12,.07),(0,0,.76),BLACK,parent=g,origin='b'); [plant((x,0,.76),.4,g,i) for i,x in enumerate((-.9,-.5,.5,.9))]; [laptop((x,y,.77),r,g) for x,y,r in((-1.1,-.22,-R2),(.75,.22,R2))]; fur(g,2.1,'thud',.6)
-for i in range(4): fur(simplechair((3.45+.77*i,4.22,Z),R2,[NAVY,YEL][i%2],site),2.3+.09*i,'pop',.3)
-for i in range(4): fur(simplechair((3.45+.77*i,5.68,Z),-R2,[YEL,NAVY][i%2],site),2.6+.09*i,'pop',.3)
+for i in range(3): fur(simplechair((3.55+1.05*i,4.22,Z),R2,[NAVY,YEL][i%2],site),2.3+.09*i,'pop',.3)
+for i in range(3): fur(simplechair((3.55+1.05*i,5.68,Z),-R2,[YEL,NAVY][i%2],site),2.6+.09*i,'pop',.3)
 bn=empty((4.55,6.62,Z),0,site); box((3.1,.45,.38),(0,0,0),WOOD,parent=bn,origin='b'); box((3.0,.44,.1),(0,0,.38),NAVY,parent=bn,origin='b',bev=.04); box((3.0,.1,.32),(0,.18,.48),NAVY,parent=bn,origin='b',bev=.04); fur(bn,2.4)
 for k,(x,y) in enumerate([(3.75,2.75),(5.95,2.75)]):
     g=roundtable((x,y,Z),parent=site); plant((.05,.08,.765),.45,g,7+k); cup((-.2,-.15,.77),g); fur(g,3.0+.2*k)
-    for i in range(4): a=.6+R2*i; fur(tubchair((x+.82*math.cos(a),y+.82*math.sin(a),Z),a+P,[NAVY,YEL][(i+k)%2],site),3.2+.2*k+.08*i,'pop',.3)
+    for i in ((0,1,3) if k==0 else (1,2,3)): a=.6+R2*i; fur(tubchair((x+.82*math.cos(a),y+.82*math.sin(a),Z),a+P,[NAVY,YEL][(i+k)%2],site),3.2+.2*k+.08*i,'pop',.3)
 # meeting room
 g=longtable((7.7,5.3,Z),1.5,.8,site,R2); plant((0,0,.76),.45,g,9); fur(g,3.7)
 for i,(x,y,r) in enumerate([(7.05,4.95,0),(7.05,5.65,0),(8.35,4.95,P),(8.35,5.65,P)]): fur(simplechair((x,y,Z),r,NAVY,site),3.9+.08*i,'pop',.3)
-for i,(x,y,s) in enumerate([(2.45,6.55,1.2),(6.2,6.5,1.2),(2.85,6.35,.95),(8.45,6.6,1.15),(3.65,.45,1.0),(6.4,.5,1.2),(3.65,1.75,1.1),(.5,2.3,.9),(6.75,3.6,.95)]): fur(plant((x,y,Z),s,site,i),4.3+.13*i,'pop',.35)
+for i,(x,y,s) in enumerate([(2.45,6.55,1.2),(6.2,6.5,1.2),(2.85,6.35,.95),(8.45,6.6,1.15),(3.72,.42,.9),(6.4,.45,1.1),(.35,2.75,.9),(6.25,3.95,.9)]): fur(plant((x,y,Z),s,site,i),4.3+.13*i,'pop',.35,z='none')
 for x in(4.35-.35,6.0): fur(plant((x,-.62,-.09),1.25,site,int(x)),5.4,'pop')
 mt=empty((5,-.75,-.085),0,site); box((1.6,.8,.02),(0,0,0),BLACK,parent=mt,origin='b'); text('Welcome',(0,0,.025),.32,GOLD,(0,0,0),'pac',.002,mt); fur(mt,5.6,'pop')
 crew((6.3,4.5,Z),2.9,'clip',U+6.2,t_['equip'],hat=HATW,vest=False,shirt=NAVY,pants=SUIT)
-crew((2.3,3.2,Z),-.6,'front',U+6.5,t_['equip'],skin=1); crew((6.4,1.6,Z),1.2,'front',U+6.9,t_['equip'],skin=3)
+crew((2.3,3.4,Z),-.6,'front',U+6.5,t_['equip'],skin=1); crew((6.4,1.6,Z),1.2,'front',U+6.9,t_['equip'],skin=3)
 # ================= C1 equipment =================
 K=t_['equip']
 def eq(o,dt,s='thud',g=.5,mode='drop'): zput(o); add(o,mode,K+dt,.55,None,s,g)
@@ -320,8 +336,8 @@ for i in range(3):
     bpy.ops.mesh.primitive_torus_add(major_radius=.3+.24*i,minor_radius=.014,major_segments=40,minor_segments=6); o=bpy.context.object; o.data.materials.append(WIFI); o.parent=site; o.location=(2.75,6.5,2.15+.0); o.rotation_euler=(R2,0,0); add(o,'pop',K+5.7+.25*i,.4,K+8.4)
 pr=empty((9.55,4.35,Z),0,site); box((.6,.5,.7),(0,0,0),WOOD,parent=pr,origin='b'); box((.45,.38,.25),(0,0,.7),WHITE,parent=pr,origin='b',bev=.03); eq(pr,4.7)
 for i,x in enumerate((7.4,8.3,9.2)): g=empty((x,2.0,2.62),0,site); cyl(.006,.5,(0,0,-.35),BLACK,parent=g,seg=6); cyl(.13,.16,(0,0,-.5),BLACK,parent=g,r2=.03); ball(.05,(0,0,-.5),bulb,g,seg=10); eq(g,4.4+.12*i,'switch',.4,'pop')
-g=empty((9.7,5.7,Z),0,site); box((.45,.9,.8),(0,0,0),WOOD,parent=g,origin='b'); box((.47,.92,.04),(0,0,.8),MARBLE,parent=g,origin='b'); cyl(.1,.1,(0,0,.84),WHITE,parent=g,r2=.19,seg=28); cyl(.015,.25,(.16,0,.84),STEEL,parent=g); eq(g,3.6)
-crew((9.75,2.8,Z),2.2,'front',K+1.0,K+8.9,skin=2,vest=False,shirt=GRN,hat=HATW); crew((7.45,2.8,Z),-R2,'type',K+4.7,K+8.9,.4,skin=0,hat=None,vest=False,shirt=SUIT,hair=1)
+g=empty((9.72,5.05,Z),0,site); box((.45,.9,.8),(0,0,0),WOOD,parent=g,origin='b'); box((.47,.92,.04),(0,0,.8),MARBLE,parent=g,origin='b'); cyl(.1,.1,(0,0,.84),WHITE,parent=g,r2=.19,seg=28); cyl(.015,.25,(.16,0,.84),STEEL,parent=g); eq(g,3.6)
+crew((9.75,2.8,Z),2.2,'front',K+1.0,K+8.9,skin=2,vest=False,shirt=GRN,hat=HATW); crew((7.98,2.95,Z),-R2,'type',K+4.7,K+8.9,.4,skin=0,hat=None,vest=False,shirt=SUIT,hair=1)
 # ================= C4 stock + D4 training =================
 M_=t_['stock']
 def st(o,dt,s='pop',g=.35,mode='pop'): zput(o); add(o,mode,M_+dt,.4,None,s,g)
@@ -334,22 +350,23 @@ bk=empty((8.65,3.74,Z+1.47),0,site); books(bk,0,0,0,9,5,'x',.24); st(bk,3.0); [s
 g=empty((8.1,3.6,Z+.95),0,site); [cyl(.03,.2,(-.1+.075*i,0,0),[ORG,COFFEE,RED,LEAF][i],parent=g,seg=10) for i in range(4)]; st(g,3.4)
 g=plant((7.05,2.2,Z+1.05),.7,site,33); st(g,3.7)
 AP=mat('apron','#1b335f',.8)
-bar=person((8.35,2.85,Z),-R2,WHITE,SUIT,1,0,apron=AP); rec=person((7.45,2.8,Z),-R2,YEL,SUIT,2,1,longhair=True); cln=person((6.35,1.5,Z),.5,GRN,SUIT,3,2)
+bar=person((8.35,2.85,Z),-R2,WHITE,SUIT,1,0,apron=AP); rec=person((7.45,2.8,Z),-R2,YEL,SUIT,2,1,longhair=True); cln=person((6.75,1.25,Z),.5,GRN,SUIT,3,2)
 for q_ in (bar,rec): q_['root'].scale=(1,)*3
 for i,J in enumerate((bar,rec,cln)): J['root'].parent=site if J is cln else ZR['cafe']; add(J['root'],'pop',M_+3.6+.3*i,.45,None if i<2 else t_['launch'],'pop',.5)
 work(bar,'front',M_+4,t_['launch']+4,0,3.5); work(bar,'front',t_['hero'],END,0,3); work(rec,'type',M_+4,t_['launch'],.5); work(rec,'type',t_['hero'],END,.5); work(cln,'clip',M_+4,t_['soft']+9,.3,3)
 trn=person((9.45,2.85,Z),P+.4,PNK,JEAN,0,3); trn['root'].scale=(1,)*3; trn['root'].parent=ZR['cafe']; add(trn['root'],'pop',M_+3.4,.4,t_['soft']); work(trn,'talk',M_+3.4,t_['soft'])
 # ================= E3 soft opening: guests =================
 O=t_['soft']
-def guest(loc,rot,sh,t,kind='talk',out=None,**k): J=person(loc,rot,sh,s=1,**k); J['root'].parent=site; zput(J['root']); add(J['root'],'pop',t,.4,out,'pop',.25); work(J,kind,t,END,loc[0]+loc[1],2.5 if kind in('talk',) else 4); return J
+def guest(loc,rot,sh,t,kind='talk',out=None,z=None,**k): J=person(loc,rot,sh,s=1,**k); J['root'].parent=site; J['root'].parent=ZR[z] if z else zput(J['root']).parent; add(J['root'],'pop',t,.4,out,'pop',.25); work(J,kind,t,END,loc[0]+loc[1],2.5 if kind in('talk',) else 4); return J
 sz=Z
 g1=[((3.75+.72*math.cos(a),2.75+.72*math.sin(a),sz),a+P) for a in(.6,.6+R2,.6+3*R2)]; g2=[((5.95+.72*math.cos(a),2.75+.72*math.sin(a),sz),a+P) for a in(.6+R2,.6+P,.6+3*R2)]
 cols=[PNK,BEI,GRN,TAN,WHITE,ORG and TAN]
 for i,(l,r) in enumerate(g1+g2): guest(l,r,cols[i],O+.8+.35*i,['talk','sip','talk','talk','sip','talk'][i],sit=True,skin=i%4,hair=(i*3)%4,longhair=i%2==0)
 for i in(0,1,3): guest((1.32,2.72+1.0*i,Z),P,[GRN,PNK,BEI][i%3],O+1.2+.4*i,'type',sit=True,skin=(i+1)%4,hair=i,longhair=i==1)
-for i,(x,y,r) in enumerate([(3.45,4.32,R2),(5.76,5.58,-R2),(4.99,4.32,R2),(4.22,5.58,-R2)]): guest((x,y,Z),r,[TAN,WHITE,PNK,GRN][i],O+2+.3*i,'type',sit=True,skin=i,hair=3-i,longhair=i%2==1)
+for i,(x,y,r) in enumerate([(3.55,4.32,R2),(5.65,5.58,-R2),(5.65,4.32,R2),(4.6,5.58,-R2)]): guest((x,y,Z),r,[TAN,WHITE,PNK,GRN][i],O+2+.3*i,'type',sit=True,skin=i,hair=3-i,longhair=i%2==1)
 for i,(x,y,r) in enumerate([(7.13,4.95,0),(8.27,5.65,P),(7.13,5.65,0)]): guest((x,y,Z),r,[SUIT,BEI,WHITE][i],O+3+.3*i,'talk',sit=True,skin=i,hair=i)
-guest((1.5,1.5,Z+.03),-R2,PNK,O+3.6,'sip',sit=True,skin=2,hair=1,longhair=True)
+guest((3.95,1.75,Z+.03),P,TAN,O+4.0,'talk',z='relax',sit=True,skin=1,hair=2)
+guest((1.45,2.5,Z+.03),-R2,PNK,O+3.6,'sip',z='relax',sit=True,skin=2,hair=1,longhair=True)
 w1=person((0,0,0),0,GRN,JEAN,0,1); w2=person((0,0,0),0,PNK,SUIT,2,0,longhair=True)
 for i,J in enumerate((w1,w2)):
     J['root'].parent=site; alive(J['root'],O,t_['launch']); walk(J,[(O+.8+.9*i,4.6+.8*i,-3.2),(O+3.6+.9*i,5.0,.6),(O+6.2+.9*i,7.5+.6*i,1.2)],.04)
@@ -465,7 +482,7 @@ cut(B,(4.4,0,(0,(9.4,-5.4,6.4),(5.2,3.0,1.1),32),(4.4,(6.6,-4.6,5.4),(4.8,3.3,1.
 cut(E_,(3.0,3,(0,(7.0,.9,2.5),(9.9,3.2,1.5),32),(3.0,(7.6,1.4,2.2),(9.9,3.2,1.6),36)),
       (2.6,3,(0,(2.6,2.4,1.7),(.4,4.3,1.3),30),(2.6,(3.0,3.4,1.9),(.4,4.6,1.4),30)),
       (2.4,0,(0,(4.2,-4.6,5.6),(4.8,3.9,1.2),30),(2.4,(5.8,-5.0,5.8),(4.9,3.9,1.2),31)))
-cut(Q,(3.4,2,(0,(4.4,1.0,2.0),(8.3,4.4,.5),29),(3.4,(5.4,1.6,1.9),(8.6,4.7,.6),30)),
+cut(Q,(3.4,2,(0,(3.9,1.95,1.95),(8.3,4.4,.5),29),(3.4,(4.9,2.2,1.85),(8.6,4.7,.6),30)),
       (2.2,3,(0,(7.5,4.4,1.7),(9.6,6.4,.75),32),(2.2,(7.9,4.5,1.6),(9.6,6.4,.8),34)),
       (2.4,3,(0,(6.6,.7,1.15),(8.2,3.4,.5),34),(2.4,(7.2,1.2,1.0),(8.3,3.5,.5),36)))
 cut(F,(3.2,0,(0,(4.6,-1.8,5.2),(7.6,4.8,1.1),31),(3.2,(5.4,-1.2,4.4),(7.6,5.0,1.1),31)),
@@ -477,7 +494,7 @@ cut(F,(3.2,0,(0,(4.6,-1.8,5.2),(7.6,4.8,1.1),31),(3.2,(5.4,-1.2,4.4),(7.6,5.0,1.
       (4.4,0,(0,(.6,-8.8,2.4),(4.8,0,1.7),29),(4.4,(3.2,-7.4,1.6),(5.0,0,1.95),30)))
 cut(U,(4.2,0,(0,(-.6,-10.6,3.2),(3.8,-2.2,1.0),29),(4.2,(1.8,-9.4,3.0),(4.6,-1.6,1.0),31)),
       (2.0,0,(0,(3.0,-7.6,5.4),(4.0,1.2,.6),31),(2.0,(2.6,-3.6,4.4),(1.9,3.6,.5),32)),
-      (1.6,3,'relax',(0,(4.4,.2,1.95),(1.8,1.25,.45),26),(1.6,(4.0,.15,1.75),(1.6,1.25,.5),27)),
+      (1.6,3,'relax',(0,(4.9,.3,2.6),(2.0,1.75,.4),24),(1.6,(4.5,.25,2.35),(1.95,1.75,.45),25)),
       (1.7,3,'shared',(0,(3.0,1.3,2.6),(4.6,5.2,.7),30),(1.7,(4.6,1.0,2.5),(4.8,5.2,.7),30)),
       (4.5,0,(0,(6.4,-4.2,5.2),(5.4,3.6,.4),32),(4.5,(4.8,-6.4,7.8),(5,3.0,.2),32)))
 cut(K,(2.7,2,'cafe',(0,(5.7,-1.6,2.9),(8.2,2.7,.9),32),(2.7,(6.4,-1.0,2.5),(8.4,2.8,1.0),33)),
@@ -529,7 +546,7 @@ inn=[light('AREA',(x,y,2.6),0,'#ffc98a',1.6) for x,y in((2.0,1.6),(4.6,3.4),(8.0
 front=light('AREA',(5,-5,4.6),0,'#ffd9a6',4,rot=(.75,0,0))
 bulbL=light('POINT',(101.45,1.0,2.35),0,'#ffc879',.12); deskL=light('AREA',(98,-2,5),0,'#7ea6ff',3,rot=(.3,-.4,0))
 lk=[light('AREA',(200-3.5,-4,5),0,'#ffd9a0',2.5,rot=(.7,-.5,0)),light('AREA',(204,2.5,4),0,'#4f86ff',3,rot=(-.6,.9,0)),light('AREA',(200,3.0,2.5),0,'#ffb84a',3,rot=(-1.4,0,0))]
-for l in lk: l.visible_glossy=False
+for l in lk+inn: l.visible_glossy=False
 def mix(a,b,x): return tuple(p+(q-p)*x for p,q in zip(a,b))
 def lights(t):
     bulbL.data.energy=0; deskL.data.energy=0
