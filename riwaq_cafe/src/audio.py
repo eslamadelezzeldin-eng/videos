@@ -145,6 +145,17 @@ KIND=os.environ.get('INTRO','a'); TE={'a':[(1.22,'switch',.9,0),(1.35,'spark',.7
 for t0,k,g,p in TE\
  +[(C-.4,'whoosh',.7,0)]+[(C+1.6+4.2/29*j,'tick',.35,j/20-.7) for j in range(29)]+[(C+t,k,g,p) for t,k,g,p in((5.8,'whoosh',.45,0),(6.2,'pop',.4,0),(7.4,'ding',.4,.3),(11.4,'pop',.4,0),(12.6,'ding',.4,.3),(13.0,'whoosh',.35,0),(13.4,'pop',.35,0),(14.5,'ding',.35,.3),(17.0,'whoosh',.45,0),(19.3,'pop',.4,0),(20.7,'ding',.7,0),(22.8,'whoosh',.7,0))]\
  +[(C+23+t,k,g,0) for r in((2.4,3.2,4.3,6.2,7.9,8.2,8.6,9.3,13),(14.1,14.9,15.5,16.1,16.4,16.7,17,17.4,19.8)) for t,k,g in zip(r,('pop','tick','tick','pop','pop','pop','ding','tick','thud'),(.4,.4,.4,.3,.35,.35,.45,.4,.4))]+[(C+44.2,'ding',.5,-.2),(C+44.45,'ding',.5,.2)]: put(fx,_c['v_'+k],t0,g*.5,p,.15)
+if os.environ.get('CLOSE')=='city': # sounds of city.py / nightfx.py: a district switches on per note, rockets, shells, crackle (seconds from the logo scene)
+    G2=287.; d=lambda x,k:x*np.exp(-T(len(x)/SR)*k)
+    shell=lambda:(lambda n_:np.sin(2*np.pi*(46*T(1.6)+26*(1-np.exp(-T(1.6)*16))/16))*np.exp(-T(1.6)*4)*1.1+lp(noise(1.6),520)*np.exp(-T(1.6)*5)*1.5+hp(noise(1.6),1800)*np.exp(-T(1.6)*30)*.35)(0)
+    def crackle(): x=np.zeros(int(1.7*SR)); [x.__setitem__(slice(j,j+260),x[j:j+260]+rng.standard_normal(260)*np.exp(-np.arange(260)/45)*rng.uniform(.2,1)) for j in rng.integers(int(.3*SR),int(1.55*SR),130)]; return hp(x,2200)
+    lift=lambda d_:hp(lp(noise(d_),5200),900)*np.linspace(0,1,int(d_*SR))**1.6*.5
+    for i,s_ in enumerate((.52,.895,1.27,1.645)): put(fx,_c['v_switch'],G2+s_,.55,(-.4,.4,-.6,.6)[i],.3)
+    put(fx,_c['v_whoosh'],G2+.35,.5,0,.2)
+    SH=[(2.55,-.3,.45),(2.75,.35,.45),(3.0,0,.5)]+[(s_-.30,p,.4) for s_,p in((4.6,-.3),(5.73,0),(6.83,.3))]+[(8.,-.5,1.3),(8.,.5,1.3),(8.16,0,.9),(8.625,-.7,.9),(8.625,.7,.9),(9.25,-.4,1.),(9.25,.4,1.),(9.25,0,.9),(9.875,-.7,.8),(9.875,.7,.8),(10.5,-.5,1.),(10.5,.5,1.),(11.125,-.7,.8),(11.125,.7,.8),(11.75,-.4,.75),(11.75,.4,.75),(12.375,-.5,.85),(12.375,.5,.85),(13.,-.7,.5),(13.,.7,.5)]
+    for t0,p,g in SH:
+        put(fx,shell(),G2+t0+.03,g*.46,p,.5); put(fx,lift(.5),G2+t0-.5,g*.30,p,.2)
+        if t0>7.9: put(fx,crackle(),G2+t0+.35,g*.30,p,.35)
 E=np.clip(env(vo,.25,.035)/.12,0,1); F_=np.clip(env(np.abs(fx).max(1),.4,.1)/.6,0,1)
 Q=np.clip(env(vo,.12,.04)/.10,0,1); Q=Q*Q*(3-2*Q) # the music steps back for the narration and stays back between words
 mus=fit(rd(sys.argv[3],2)); mus*=.14/np.sqrt((mus**2).mean())
