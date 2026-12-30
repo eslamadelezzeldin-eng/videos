@@ -52,19 +52,7 @@ W=2.8
 box((10.4,.2,W),(5,7.1,0),RAW,parent=site,origin='b',bev=0); box((.2,7,W),(-.1,3.5,0),RAW,parent=site,origin='b',bev=0); box((.2,7,W),(10.1,3.5,0),RAW,parent=site,origin='b',bev=0)
 CUT=.42
 for x0,x1 in((0,3.9),(6.1,10)): box((x1-x0+.4 if 0 else x1-x0,.2,CUT),((x0+x1)/2,-.1,0),CONC2,parent=site,origin='b',bev=.01)
-SGB=mat('sgb','#101d38',.35); SGG=mat('sgg','#d9a441',.28,metal=.85); SGL=mat('sgl','#fff3da',.4,emit=2.4); SGO=mat('sgo','#ffbf4d',.4,emit=2.0); SGH=mat('sgh','#ffcf86',emit=5)
-def shopsign(g):
-    """main fascia sign: tall navy board, gold frame, light line, raised gold-edged letters, logo and slogan"""
-    z0,h,w=W+.02,1.72,7.0; zc=z0+h/2
-    box((w+.16,.10,h+.16),(5,-.30,zc),SGG,parent=g,bev=.04); box((w,.12,h),(5,-.33,zc),SGB,parent=g,bev=.03)
-    iw,ih=w-.26,h-.24
-    for s in(-1,1): box((iw,.02,.028),(5,-.40,zc+s*ih/2),SGH,parent=g,bev=0); box((.028,.02,ih),(5+s*iw/2,-.40,zc),SGH,parent=g,bev=0)
-    tx,tz=6.0,zc+.19
-    text('Riwaq Café',(tx,-.43,tz),1.2,SGG,parent=g,ext=.05); text('Riwaq Café',(tx,-.50,tz),1.2,SGL,parent=g,ext=.012)
-    text('Study.  Work.  Connect.',(tx,-.42,zc-.52),.33,SGO,parent=g,ext=.012)
-    book_logo((2.72,-.44,zc-.45),.8,SGL,SGO,g,.06)
-    for x in(2.3,5,7.7): # brass picture lamps over the board
-        cyl(.022,.42,(x,-.34,z0+h+.04),SGG,(1.15,0,0),g,seg=8); cyl(.05,.95,(x-.475,-.74,z0+h+.2),SGG,(0,R2,0),g,seg=12); box((.86,.05,.02),(x,-.74,z0+h+.145),SGH,parent=g,bev=0)
+import sign as msign
 def top(finished):
     g=empty((0,0,0),0,site)
     m=FACW if finished else CONC2
@@ -74,8 +62,7 @@ def top(finished):
     box((10.5,.2,.85),(5,-.12,W+.0),(DARK if finished else m),parent=g,origin='b'); box((10.5,.2,.55),(5,7.1,W+.2),m,parent=g,origin='b')
     for x in(-.12,10.12): box((.2,7.4,.55),(x,3.5,W+.2),m,parent=g,origin='b')
     if finished:
-        for i in range(34): box((.05,.05,.62),(.15+.294*i,-.25,W+.12),WOOD,parent=g,origin='b',bev=0)
-        shopsign(g)
+        msign.build(g,W)
         box((10.3,.04,.03),(5,-.93,W-.1),LED,parent=g,bev=0)
         for x in(1,2.9,5,7.1,9): cyl(.05,.03,(x,-.5,W-.15),LEDW,parent=g)
         for x0,x1 in((.2,3.7),(6.3,9.8)):
@@ -407,7 +394,7 @@ rl=empty((4.0,-1.35,.95),0,site); box((1.0,.02,.11),(0,0,0),rb,parent=rl,origin=
 bow=empty((5,-1.4,1.0),0,site); [ball(.11,(s*.12,0,.03),rb,bow,(1.2,.4,.7),seg=12) for s in(-1,1)]; ball(.05,(0,-.02,.03),rb,bow,seg=10); alive(bow,L_,L_+3.1)
 for x in(4.0,6.0): g=empty((x,-1.35,-.09),0,site); cyl(.14,.03,(0,0,0),GOLD,parent=g); cyl(.025,1.1,(0,0,0),GOLD,parent=g); ball(.05,(0,0,1.13),GOLD,g,seg=12); alive(g,L_,t_['hero'])
 def rib(t): a=1.5*ease((t-L_-3.0)/.6); rl.rotation_euler=(0,a,0); rr_.rotation_euler=(0,a,P)
-FUNCS.append(rib); SFX+=[(L_+2.95,'snip',.9),(L_+3.05,'cheer',.9),(L_+3.1,'burst',.8),(L_+3.7,'burst',.6)]
+FUNCS.append(rib); SFX+=[(L_+2.95,'snip',.9),(L_+3.05,'cheer',.9),(L_+3.1,'burst',.8),(L_+5.2,'burst',.6)]
 for i,(x,y,r,sh,k) in enumerate([(5.0,-1.75,R2,NAVY,'front'),(3.3,-1.7,.5,YEL,'clap'),(6.8,-1.7,2.6,GRN,'clap'),(2.4,-1.3,.1,PNK,'wave'),(7.7,-1.35,3.0,BEI,'clap'),(1.4,-1.9,.3,TAN,'clap'),(8.7,-1.9,2.8,WHITE,'wave'),(2.0,-2.4,.7,SUIT,'clap'),(8.0,-2.5,2.4,PNK,'clap')]):
     J=person((x,y,-.09),r,sh,[SUIT,JEAN][i%2],i%4,(i*2)%4,longhair=i%3==1,apron=AP if i==1 else None); J['root'].parent=site; alive(J['root'],L_,t_['hero']+1.4); work(J,k,L_ if k=='front' else L_+3,END,i*.7,9)
     if i==0: sc_=empty((.02,0,-.28),0,J['eR']); [box((.02,.012,.22),(s*.03,0,-.1),GOLD,(0,s*.25,0),sc_) for s in(-1,1)]
@@ -521,8 +508,8 @@ cut(F,(3.2,0,(0,(4.6,-1.8,5.2),(7.6,4.8,1.1),31),(3.2,(5.4,-1.2,4.4),(7.6,5.0,1.
       (2.4,3,(0,(3.0,-1.7,1.9),(4.4,2.0,.1),30),(2.4,(5.4,-1.4,2.0),(6.2,2.6,.1),31)),
       (1.7,3,(0,(3.2,3.1,1.5),(4.4,6.9,1.5),30),(1.7,(4.0,2.9,1.6),(4.5,6.9,1.5),32)),
       (2.1,0,(0,(4.4,-6.8,6.6),(5,3.2,1.2),30),(2.1,(4.0,-8.0,5.6),(5,2.0,1.6),30)),
-      (4.4,0,(0,(.4,-10.0,2.4),(4.9,0,2.05),29),(4.4,(3.0,-9.0,1.7),(5.1,0,2.35),30)))
-cut(U,(4.2,0,(0,(-.6,-11.4,3.3),(3.9,-2.2,1.5),29),(4.2,(1.8,-10.4,3.1),(4.7,-1.6,1.5),30)),
+      (4.4,0,(0,(.4,-10.4,2.4),(4.9,0,2.2),29),(4.4,(3.0,-9.7,1.7),(4.9,0,2.5),29.5)))
+cut(U,(4.2,0,(0,(-.6,-11.6,3.3),(3.9,-2.2,1.8),29),(4.2,(1.8,-10.8,3.1),(4.6,-1.6,1.9),30)),
       (2.0,0,(0,(3.0,-7.6,5.4),(4.0,1.2,.6),31),(2.0,(2.6,-3.6,4.4),(1.9,3.6,.5),32)),
       (1.6,3,'relax',(0,(4.9,.3,2.6),(2.0,1.75,.4),24),(1.6,(4.5,.25,2.35),(1.95,1.75,.45),25)),
       (1.7,3,'shared',(0,(3.0,1.3,2.6),(4.6,5.2,.7),30),(1.7,(4.6,1.0,2.5),(4.8,5.2,.7),30)),
@@ -539,9 +526,9 @@ cut(O,(3.4,0,(0,(3.4,-5.6,3.6),(4.8,1.8,.6),31),(3.4,(3.2,-3.8,3.3),(4.4,3.0,.6)
       (2.3,3,(0,(2.4,-.2,1.75),(3.9,3.0,.85),32),(2.3,(3.4,-.3,1.7),(4.7,3.0,.85),32)),
       (3.3,2,(0,(4.9,3.35,1.95),(7.6,5.3,1.05),25),(3.3,(5.5,3.75,1.8),(7.75,5.5,.95),25)))
 cut(L_,(2.5,3,(0,(7.9,-5.6,1.4),(5.2,-1.2,1.15),32),(2.5,(6.6,-4.5,1.35),(5.0,-1.2,1.1),35)),
-      (6.5,0,(0,(5.0,-6.4,1.4),(5.0,-.6,1.5),30),(2.2,(5.0,-8.2,1.9),(5.0,0,1.75),29),(6.5,(4.0,-9.8,2.6),(5.0,0,1.8),29)))
+      (6.5,0,(0,(5.0,-6.4,1.4),(5.0,-.6,1.5),30),(2.2,(5.0,-9.6,1.9),(5.0,0,2.2),29),(6.5,(4.0,-10.4,2.6),(5.0,0,2.25),29)))
 HERO=(V(5.05,-5.3,12.4),V(5.05,3.45,.2),36.5)
-a=t_['hero']; shot(a,a+12,(a,V(4.0,-9.8,2.6),V(5.0,0,1.8),29),(a+2.8,V(3.4,-7.0,6.4),V(4.6,2.2,.5),31),(a+5.6,V(7.0,-5.2,5.8),V(5.4,3.2,.3),31),(a+8.2,*HERO),(a+12,*HERO))
+a=t_['hero']; shot(a,a+12,(a,V(4.0,-10.4,2.6),V(5.0,0,2.25),29),(a+2.8,V(3.4,-7.0,6.4),V(4.6,2.2,.5),31),(a+5.6,V(7.0,-5.2,5.8),V(5.4,3.2,.3),31),(a+8.2,*HERO),(a+12,*HERO))
 g_=V(200,0,0); shot(G,G+12,(G,g_+V(-1.6,-5.4,1.3),g_+V(0,0,2.0),36),(G+2.2,g_+V(-.8,-6.4,1.4),g_+V(0,0,1.75),36),(G+6,g_+V(0,-7.4,1.55),g_+V(0,0,1.45),36),(G+12,g_+V(.0,-7.0,1.5),g_+V(0,0,1.45),36))
 def camset(t):
     s=next((s for s in SHOTS if s[0]<=t<s[1]),None)
@@ -603,7 +590,7 @@ def lights(t):
     if t>U+5: lit=.45+.55*e
     for l in inn: l.data.energy=85*lit
     front.data.energy=(260 if L_<=t<t_['hero']+3 else 0)*(1-ease((t-t_['hero']-1)/2) if t>t_['hero']+1 else 1)
-FUNCS.append(lights)
+FUNCS.append(lights); FUNCS.append(lambda t: msign.power(t,L_+5.2,t_['soft'])); SFX+=[(L_+5.2,'switch',.9),(L_+5.4,'spark',.8)]
 compile_anim(); fac_k+=tree(fac); FUNCS.append(facf)
 S.view_settings.view_transform='AgX'; S.view_settings.look='AgX - Medium High Contrast'; S.view_settings.exposure=.45
 S.render.engine='CYCLES'; S.render.use_persistent_data=True; c=S.cycles
