@@ -197,21 +197,23 @@ def gyp(x0,y0,x1,y1,h,t,th=.1):
     add(g,'growz',t,.5,F+7,'clank',.3)
     p=box((l,th,h),(x0,y0,0),PAINT,a,site,origin='l',bev=.005); add(p,'growx',t+1.0,1.1,None,'saw',.3)
     c=box((l+.1,th+.05,.05),(x0,y0,h),CAP,a,site,origin='l',bev=.005); add(c,'growx',t+2.0,.6)
-gyp(8.85,5.75,9.98,5.75,2.45,F+.5); gyp(7.0,3.9,8.85,3.9,1.82,F+.8); gyp(8.85,3.9,9.98,3.9,1.82,F+1.1)
-GLM=mat('glm','#cfe9f7',kind='glass'); next(x for x in GLM.node_tree.nodes if x.type=='MIX_SHADER').inputs[0].default_value=.2
+gyp(8.85,5.75,9.98,5.75,2.45,F+.5); gyp(8.85,3.9,9.98,3.9,1.82,F+1.1)
+GLM=mat('glm','#cfe9f7',kind='glass'); next(x for x in GLM.node_tree.nodes if x.type=='MIX_SHADER').inputs[0].default_value=.09
 FROST=mat('frost','#ffffff',kind='glass'); _n=FROST.node_tree; _d=_n.nodes.new('ShaderNodeBsdfDiffuse'); _d.inputs[0].default_value=srgb('#eef6fb'); _m=next(x for x in _n.nodes if x.type=='MIX_SHADER'); _m.inputs[0].default_value=.38; _n.links.new(_d.outputs[0],_m.inputs[2])
 def glassside(x0,y0,x1,y1,h,t,door=None):
     d=Vector((x1-x0,y1-y0,0)); l=d.length; g=empty((x0,y0,0),math.atan2(d.y,d.x),site); n=max(1,round(l/.95))
     for i in range(n+1): box((.06,.08,h),(l*i/n,0,0),CAP,parent=g,origin='b',bev=0)
     for z in(0,h-.08): box((l,.09,.08),(0,0,z),CAP,parent=g,origin='l',bev=0)
     box((l,.015,h-.1),(0,0,.05),GLM,parent=g,origin='l',bev=0)
-    for z,q in((1.0,.3),(1.36,.04)): box((l,.02,q),(0,0,z),FROST,parent=g,origin='l',bev=0)
+    for z,q in((.42,.2),(.68,.03)): box((l,.02,q),(0,0,z),FROST,parent=g,origin='l',bev=0)
     if door is not None:
         w_=l/n; x=door*w_; box((w_-.06,.03,.05),(x+.03,.0,2.08),CAP,parent=g,origin='l',bev=0)
         for sd in(-1,1): cyl(.018,.75,(x+w_-.14,sd*.06,.72),STEEL,parent=g,seg=10); [cyl(.011,.06,(x+w_-.14,0,z),STEEL,(sd*-R2,0,0),g,seg=8) for z in(.8,1.38)]
     add(g,'growz',t,.9,None,'glass',.5)
 glassside(6.55,4.1,6.55,6.98,2.45,F+1.5,0); glassside(6.55,4.1,8.85,4.1,2.45,F+2.0); glassside(8.85,4.1,8.85,6.98,2.45,F+2.4)
 lid=empty((7.7,5.54,2.45),0,site); [box((.05,2.9,.06),(x,0,0),CAP,parent=lid,bev=0) for x in(-.4,.4)]; add(lid,'pop',F+2.8,.5,None,'glass',.4)
+for a_ in((2.3,.03,.03,7.7,4.16),(2.3,.03,.03,7.7,6.92)): o=box(a_[:3],(a_[3],a_[4],2.36),LED,parent=site,bev=0); add(o,'pop',F+12.4,.4)
+for x_ in(6.62,8.78): o=box((.03,2.75,.03),(x_,5.54,2.36),LED,parent=site,bev=0); add(o,'pop',F+12.4,.4)
 o=text('Meeting Room',(7.7,4.04,2.12),.27,NEON,parent=site,ext=.012); add(o,'pop',F+12.6,.5,None,'ding',.3)
 # 2 plaster & paint 3-7.5
 def panel(x,y,l,h,rot,t,d): 
@@ -303,7 +305,7 @@ for k,(x,y) in enumerate([(3.75,2.75),(5.95,2.75)]):
 # meeting room
 g=longtable((7.7,5.3,Z),1.5,.8,site,R2); plant((0,0,.76),.45,g,9); fur(g,3.7)
 for i,(x,y,r) in enumerate([(7.05,4.95,0),(7.05,5.65,0),(8.35,4.95,P),(8.35,5.65,P)]): fur(simplechair((x,y,Z),r,NAVY,site),3.9+.08*i,'pop',.3)
-for i,(x,y,s) in enumerate([(2.45,6.55,1.2),(6.2,6.5,1.2),(2.85,6.35,.95),(8.45,6.6,1.15),(3.72,.42,.9),(6.4,.45,1.1),(.35,2.75,.9),(6.25,3.95,.9)]): fur(plant((x,y,Z),s,site,i),4.3+.13*i,'pop',.35,z='none')
+for i,(x,y,s) in enumerate([(2.45,6.55,1.2),(6.2,6.5,1.2),(2.85,6.35,.95),(8.45,6.6,1.15),(3.72,.42,.9),(6.4,.45,1.1),(.35,2.75,.9)]): fur(plant((x,y,Z),s,site,i),4.3+.13*i,'pop',.35,z='none')
 for x in(4.35-.35,6.0): fur(plant((x,-.62,-.09),1.25,site,int(x)),5.4,'pop')
 mt=empty((5,-.75,-.085),0,site); box((1.6,.8,.02),(0,0,0),BLACK,parent=mt,origin='b'); text('Welcome',(0,0,.025),.32,GOLD,(0,0,0),'pac',.002,mt); fur(mt,5.6,'pop')
 crew((6.3,4.5,Z),2.9,'clip',U+6.2,t_['equip'],hat=HATW,vest=False,shirt=NAVY,pants=SUIT)
@@ -506,7 +508,7 @@ cut(M_,(1.5,4,'cafe',(0,(5.6,-.8,1.35),(7.2,.9,.4),32),(1.5,(6.1,-.9,1.3),(7.3,.
       (4.5,2,'cafe',(0,(6.9,-1.5,1.9),(8.1,2.6,1.2),33),(4.5,(6.0,-1.5,1.95),(7.9,2.6,1.15),33)))
 cut(O,(3.4,0,(0,(3.4,-5.6,3.6),(4.8,1.8,.6),31),(3.4,(3.2,-3.8,3.3),(4.4,3.0,.6),32)),
       (2.3,3,(0,(2.4,-.2,1.75),(3.9,3.0,.85),32),(2.3,(3.4,-.3,1.7),(4.7,3.0,.85),32)),
-      (3.3,2,(0,(4.4,3.0,2.1),(1.4,4.2,.8),29),(3.3,(4.9,-1.0,3.3),(6.0,4.0,.7),30)))
+      (3.3,2,(0,(4.9,3.35,1.95),(7.6,5.3,1.05),25),(3.3,(5.5,3.75,1.8),(7.75,5.5,.95),25)))
 cut(L_,(2.5,3,(0,(7.9,-5.6,1.4),(5.2,-1.2,1.15),32),(2.5,(6.6,-4.5,1.35),(5.0,-1.2,1.1),35)),
       (6.5,0,(0,(5.0,-6.4,1.4),(5.0,-.6,1.5),30),(2.2,(5.0,-8.2,1.9),(5.0,0,1.75),29),(6.5,(4.0,-9.8,2.6),(5.0,0,1.8),29)))
 HERO=(V(5.05,-5.3,12.4),V(5.05,3.45,.2),36.5)
@@ -543,6 +545,7 @@ def light(kind,loc,e,col,size=1,parent=None,rot=(0,0,0)):
     return o
 sun=light('SUN',(0,0,9),3,'#fff0dc',.12); 
 inn=[light('AREA',(x,y,2.6),0,'#ffc98a',1.6) for x,y in((2.0,1.6),(4.6,3.4),(8.0,1.4),(1.6,4.8),(4.6,5.9),(7.6,5.4))]
+meetL=light('AREA',(7.7,5.5,2.4),0,'#ffe3bd',1.4); inn.append(meetL)
 front=light('AREA',(5,-5,4.6),0,'#ffd9a6',4,rot=(.75,0,0))
 bulbL=light('POINT',(101.45,1.0,2.35),0,'#ffc879',.12); deskL=light('AREA',(98,-2,5),0,'#7ea6ff',3,rot=(.3,-.4,0))
 lk=[light('AREA',(200-3.5,-4,5),0,'#ffd9a0',2.5,rot=(.7,-.5,0)),light('AREA',(204,2.5,4),0,'#4f86ff',3,rot=(-.6,.9,0)),light('AREA',(200,3.0,2.5),0,'#ffb84a',3,rot=(-1.4,0,0))]
