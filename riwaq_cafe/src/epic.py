@@ -3,7 +3,7 @@
 import sys,os,subprocess,tempfile,wave,numpy as np
 from concurrent.futures import ThreadPoolExecutor
 from music import Score
-SF='/usr/share/sounds/sf2/MuseScore_General_Full.sf2'; SR=44100; N=int(245.5*SR); BAR=2.5
+SF='/usr/share/sounds/sf2/MuseScore_General_Full.sf2'; SR=44100; PRE,CUT,GAP=10.,60.,22.5; END=277.; N=int(END*SR); BAR=2.5 # a 10 s teaser first, and 22.5 s of cost and risk screens after second 60 of the first cut
 # name: (GM program, pan, dry gain, hall send)
 INS=dict(vln=(48,40,1.35,.5),vla=(48,56,2.1,.5),vlc=(48,84,2.4,.45),cb=(43,92,1.9,.35),slow=(49,60,.9,.7),trem=(44,50,.7,.7),horn=(60,46,1.05,.8),tpt=(56,74,.75,.7),tbn=(57,80,.75,.6),tuba=(58,86,.9,.5),brs=(61,70,.65,.7),choir=(52,64,.95,1.),bell=(14,30,1.1,.9),harp=(46,36,2.,.7),pno=(0,58,1.,.6),glk=(9,34,.6,.9),timp=(47,64,1.9,.7),taiko=(116,64,1.7,.6),solo=(42,72,1.1,.8))
 S={}
@@ -19,15 +19,22 @@ TA=[(69,0,1.5),(72,1.5,.5),(76,2,2)],[(77,0,1.5),(76,1.5,.5),(72,2,2)],[(76,0,1.
 TZ=[(76,0,1.5),(79,1.5,.5),(84,2,2)],[(83,0,1.5),(81,1.5,.5),(79,2,2)],[(81,0,1.5),(84,1.5,.5),(83,2,1),(81,3,1)],[(81,0,1.5),(79,1.5,.5),(77,2,2)],[(76,0,1.5),(79,1.5,.5),(84,2,2)],[(83,0,1.5),(84,1.5,.5),(86,2,2)],[(84,0,2),(81,2,2)],[(83,0,4)]
 # until(s): ostinato, bass, pad, choir, brass chords, melody, trumpets, drums, key
 LEV=[(5,(0,.3,.45,0,0,0,0,0,A)),(10,(0,.5,.6,.5,0,.5,0,.15,A)),(20,(.5,.5,.4,.2,0,0,0,.25,A)),(27.5,(.6,.6,.5,.3,0,.45,0,.35,A)),(35,(.6,.7,.5,.4,.25,0,0,.45,A)),(47.5,(.7,.8,.5,.4,.3,.6,0,.55,A)),(60,(.85,.9,.6,.6,.5,.7,0,.7,A)),(77.5,(.55,.6,.7,.5,.2,.6,0,.35,A)),(97.5,(.8,.8,.5,.4,.3,.55,0,.6,A)),(110,(.9,1,.6,.5,.6,.7,0,.85,A)),(130,(.95,1,.6,.6,.65,.8,.3,.9,A)),(145,(1,1,.8,.85,.8,.95,.6,1,A)),(150,(.9,1,1,1,1,1,.9,1,Z)),(157.5,(.7,.7,.6,.4,.3,.6,0,.5,A)),(172.5,(.95,1,.7,.7,.7,.9,.4,.9,A)),(185,(1,1,.8,.8,.8,.9,.5,1,A)),(197.5,(.85,.9,.8,.6,.5,.7,.2,.7,A)),(207.5,(.7,.7,.9,.7,.4,.7,.2,.6,A)),(217.5,(1.05,1.1,1,1.1,1.1,1.1,1.1,1.15,Z)),(230,(.9,1.1,1.1,1.2,1.05,1.1,1.1,1,Z))]
-def lev(t): return next(l for e,l in LEV if t<e)
+def lev(t): # level of the score at a second of the final film
+    t-=PRE
+    if t<0: return None
+    if t<CUT: return next(l for e,l in LEV if t<e)
+    if t<CUT+12.5: return (.9,.95,.6,.55,.55,.75,0,.8,A)
+    if t<CUT+GAP: return (.6,.9,.8,.75,.5,.6,0,.55,A)
+    return next(l for e,l in LEV if t-GAP<e)
 st=0; prev=None
-for b in range(92):
+NB=105
+for b in range(4,NB):
     z=b*BAR; L=lev(z+.01); O,B,P,H,R,M,T,D,K=L; t=b*4; new=L is not prev
-    if K is not (prev[8] if prev else A) : st=b
+    if prev is None or K is not prev[8]: st=b
     if prev is not None and new and D-prev[7]>.12: boom.append((z,1.2)); crash.append((z,min(1,D)))
-    k=(b-st)%8; c,r=K[k]; prev=L; last=b==91
-    nx=lev(min(z+BAR,229.9))
-    if nx[7]-D>.12 and b<91: swell.append((z+BAR,.9*nx[7])); [n('timp',r if r<48 else r-12,t+2+.125*i,.12,46+4.5*i,0) for i in range(16)]
+    k=(b-st)%8; c,r=K[k]; prev=L; last=b==NB-1
+    nx=lev(min(z+BAR,(NB-1)*BAR+.1))
+    if nx[7]-D>.12 and b<NB-1: swell.append((z+BAR,.9*nx[7])); [n('timp',r if r<48 else r-12,t+2+.125*i,.12,46+4.5*i,0) for i in range(16)]
     if last: t_end=1.1
     if O and not last: # driving strings: low eighths with accents, sixteenths on top
         for i in range(8): a=i in(0,3,6); n('vlc',r+(12 if i in(3,6) else 0),t+i*.5,.3,(92 if a else 66)*O)
@@ -56,23 +63,41 @@ for b in range(92):
         if D>=.85: snare+=[(z+(i*.25)*.625,(.5 if i in(0,6,12) else .16)*D*(1+.5*(i/16)*(k%4==3))) for i in range(16)]; [n('taiko',52,t+3+.25*i,.25,64+10*i) for i in range(4)] if k%4==3 else None
         if D>=1 and k%4==0: crash.append((z,.8))
     if K is Z and not last: n('bell',c[0]+12,t,4,92); [n('harp',m+24,t+.25*i,1.5,66) for i,m in enumerate(c+tuple(x+12 for x in c))]
-# first ten seconds: one piano note, one idea
-for m,x in((69,0),(76,1.5),(72,2),(81,4),(76,5.5),(79,6),(76,8),(74,10),(72,12)): n('pno',m,x+.4,3.5,74,0); n('glk',m+12,x+.4,2,34,0)
-n('pno',33,.4,8,80); n('pno',45,.4,8,70); boom.append((.25,.8))
-# logo: every page, letter and slogan word has its own note, then the full orchestra (seconds from 229.5)
-q=lambda s:(229.5+s)/.625
-# a simple close: piano, harp and quiet strings, no drums and no brass
-[n('slow',m,q(.1),7.3,44,0) for m in(48,55,64)]
-for i,m in enumerate((67,72,76,79)): n('pno',m,q(.52+.375*i),2.5,66,0)
-for i,m in enumerate((84,86,88,91)): n('glk',m,q(2.28+.2*i),1.5,34,0)
-for s,c,lo in((4.6,(65,69,72),41),(5.73,(62,67,71),43),(6.83,(65,67,71),43)): # one soft chord under each spoken word
-    for m in c: n('pno',m,q(s),1.9,60,0); n('slow',m,q(s),1.8,50,0)
-    n('pno',lo,q(s),1.9,58,0); n('slow',lo,q(s),1.8,46,0)
-HIT=8.0
-for i,m in enumerate((48,55,60,64,67,72,76)): n('harp',m,q(HIT+.07*i),6,74,0)
-for m,v in((36,66),(48,62),(60,66),(64,66),(67,70),(72,76)): n('pno',m,q(HIT),7.5,v,0)
-for m in(48,55,60,64,67): n('slow',m,q(HIT),7.6,54,0)
-for i,m in enumerate((79,76,84)): n('pno',m,q(HIT+1.25+.625*i),4,58-4*i,0); n('glk',m+12,q(HIT+1.25+.625*i),2,28,0)
+# teaser: a breath, the sign strikes on, four shots, time runs backwards, the title
+w=lambda s:s/.625
+[n('trem',m,0,1.95,30+8*i,0) for i,m in enumerate((57,64,69,76))]; [n('timp',45,w(.55)+.09*i,.1,30+7*i,0) for i in range(12)]; swell.append((1.25,1.5))
+def hit(s,c,lo,d,g):
+    for m in c: [n(i,m+o,w(s),d,v*g,0) for i,o,v in(('horn',-12,116),('tbn',-12,106 if m<74 else 0),('choir',0,118),('slow',0,110),('vln',12,104),('tpt',0,100 if m>66 else 0))]
+    [n(i,lo+o,w(s),d,118*g,0) for i,o in(('cb',0),('vlc',12),('tuba',0),('slow',0))]; n('timp',lo if lo>36 else lo+12,w(s),1,118*g,0); n('taiko',40,w(s),1,120*g,0); boom.append((s,1.3*g))
+hit(1.25,(57,60,64,69,76),33,1.95,1.); crash.append((1.25,1.3)); [n('vla',(57,64,69,64)[i%4]+12*(i%8>3),2+.25*i,.2,70+3*i,0) for i in range(8)]
+for j,(c,lo) in enumerate((((57,60,64,69),45),((53,57,60,72),41),((55,60,64,76),48),((55,59,62,79),43))): # one stab per shot
+    s=2.5+.625*j; hit(s,c,lo-12 if lo>44 else lo,.5,.95); crash.append((s,.35)); [n(i,c[k%4]+o,4+j+.25*k,.2,88,0) for k in range(4) for i,o in(('vla',0),('vln',12))]; n('taiko',45,4+j+.5,.4,90,0); n('taiko',52,4+j+.75,.3,80,0)
+for k in range(20): n('vln',93-k,8+.25*k,.22,104-2*k,0); n('vla',81-k,8+.25*k,.22,98-2*k,0); n('harp',96-k-(k%2)*5,8+.25*k,.6,84-2*k,0) # the rewind slides down twenty steps
+[n('trem',m,8,4.9,74,0) for m in(57,60,63,66)]; [n('timp',45,8+.625*k,.4,92,0) for k in range(8)]; [n('taiko',45,8+.625*k,.4,84,0) for k in range(8)]; swell+=[(5.0,.7),(8.12,1.7)]
+hit(8.125,(60,64,67,72,79),36,2.5,1.05); crash.append((8.125,1.5)); n('bell',72,13,4,110,0); n('bell',79,14,4,84,0); [n('harp',m,13.2+.09*i,3,96,0) for i,m in enumerate((60,64,67,72,76,79,84,88,91,96))]
+# first ten seconds of the story: one piano note, one idea
+for m,x in((69,0),(76,1.5),(72,2),(81,4),(76,5.5),(79,6),(76,8),(74,10),(72,12)): n('pno',m,x+16.4,3.5,74,0); n('glk',m+12,x+16.4,2,34,0)
+n('pno',33,16.4,8,80); n('pno',45,16.4,8,70); boom.append((10.25,.6))
+LG=262. # second the logo scene starts
+# logo: every page, letter and slogan word has its own note, then the full orchestra (seconds from LG)
+q=lambda s:(LG+s)/.625
+[n('trem',m,q(.1),7.1,62,0) for m in(55,60,64)]; [n('choir',m,q(.1),7.1,74,0) for m in(48,55,60,64)]
+for i,m in enumerate((67,72,76,79)): n('horn',m-12,q(.52+.375*i),1.2,96,0); n('bell',m,q(.52+.375*i),2,74,0); n('harp',m,q(.52+.375*i),2,96,0); boom.append((LG+.52+.375*i,.35))
+for i,m in enumerate((72,74,76,79,81,83,84,88,91)): n('harp',m,q(2.28+.09*i),1.5,82+3*i,0); n('glk',m,q(2.28+.09*i),1,60,0)
+# the narrator says the three words over three rising chords ...
+for s,c,lo,g in((4.6,(60,65,69,72),41,.62),(5.73,(62,67,71,74),43,.74),(6.83,(62,65,67,71,77),43,.86)):
+    for m in c: [n(i,m+o,q(s),1.05 if s<6 else 1.0,v*g,0) for i,o,v in(('horn',-12,108),('tbn',-12,96),('choir',0,112),('slow',0,104),('vln',12,86))]
+    [n(i,lo+o,q(s),1.1,108*g,0) for i,o in(('cb',0),('vlc',12),('slow',0))]; n('timp',lo,q(s),1.2,112*g,0); n('bell',c[-1],q(s),3,92*g,0); boom.append((LG+s,.7*g))
+# ... then silence for a blink and the whole orchestra on the last chord
+HIT=8.0; swell.append((LG+HIT-.05,1.7)); [n('timp',43,q(6.95+.075*i),.11,34+6*i,0) for i in range(13)]; [n('trem',m,q(6.83),1.7,96,0) for m in(67,71,74,79)]
+for d0,dur,g in((0,8.6,1.),):
+    for m in(60,64,67,72,76,79): [n(i,m+o,q(HIT+d0),dur,v*g,0) for i,o,v in(('horn',-12,118 if m<77 else 0),('tbn',-12,108 if m<73 else 0),('choir',0,122),('choir',12,100 if m in(67,72) else 0),('tpt',0,112 if m in(67,72,76,79) else 0),('slow',0,114),('vln',12,110),('trem',12,70))]
+    for i,m in(('cb',24),('cb',36),('tuba',36),('tuba',24),('vlc',36),('vlc',48),('slow',36),('slow',48),('tbn',36)): n(i,m,q(HIT+d0),dur,120*g,0)
+n('timp',36,q(HIT),2,122,0); n('timp',48,q(HIT),2,122,0); [n('timp',36,q(HIT+.45+.07*i),.1,max(14,78-1.6*i),0) for i in range(38)]
+n('taiko',40,q(HIT),1,122,0); n('taiko',45,q(HIT),1,122,0); boom+=[(LG+HIT,2.),(LG+HIT+.62,.8),(LG+HIT+1.25,.9)]; crash+=[(LG+HIT,1.7),(LG+HIT+1.25,.7)]
+n('taiko',40,q(HIT+.625),1,104,0); n('taiko',40,q(HIT+1.25),1,114,0); n('timp',36,q(HIT+1.25),1,112,0)
+for i,m in enumerate((84,79,76,72,79,76,72,67)): n('bell',m,q(HIT+.3125*i),3,104-5*i,0)
+[n('harp',m,q(HIT+.2+.055*i),2.5,104,0) for i,m in enumerate((48,52,55,60,64,67,72,76,79,84,88,91,96))]
 # ---------------- render + hall ----------------
 rng=np.random.default_rng(5); tt=lambda d:np.arange(int(d*SR))/SR
 def band(x,a,b): X=np.fft.rfft(x); f=np.fft.rfftfreq(len(x),1/SR); return np.fft.irfft(X/(1+(f/b)**4)*(f/a)**2/(1+(f/a)**2),len(x))
@@ -106,7 +131,6 @@ def eq(x): # clear the crowded middle, more floor and more air
 for c in(0,1): out[:,c]=eq(band(out[:,c],28,17000))
 # glue: slow level rider, then a soft ceiling
 e=np.sqrt(np.convolve((out**2).mean(1)[::441],np.hanning(150)/np.hanning(150).sum(),'same')); e=np.interp(np.arange(N),np.arange(len(e))*441,e); ref=np.percentile(e,80); out*=((np.maximum(e,ref*.12)/ref)**-.3)[:,None]
-out/=np.percentile(np.abs(out),99.9); out=np.tanh(out*.95)*.88; out*=np.clip((244.6-np.arange(N)/SR)/1.2,0,1)[:,None]
-out*=np.interp(np.arange(N)/SR,(229.2,229.6),(1,1.8))[:,None] # the quiet close sits a little nearer
+out/=np.percentile(np.abs(out),99.9); out=np.tanh(out*.95)*.88; out*=np.clip((END-.4-np.arange(N)/SR)/1.2,0,1)[:,None]
 with wave.open(sys.argv[1],'wb') as o: o.setnchannels(2);o.setsampwidth(2);o.setframerate(SR);o.writeframes((out*32000).astype('<i2').tobytes())
-print('stems',len(S),'peak',abs(out).max().round(2),'rms per 10 s',[round(20*np.log10(np.sqrt((out[i*SR:(i+10)*SR]**2).mean())+1e-9),1) for i in range(0,240,10)])
+print('stems',len(S),'peak',abs(out).max().round(2),'rms per 10 s',[round(20*np.log10(np.sqrt((out[i*SR:(i+10)*SR]**2).mean())+1e-9),1) for i in range(0,270,10)])

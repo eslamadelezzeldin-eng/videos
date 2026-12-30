@@ -120,7 +120,6 @@ put(fx,sweep(.7,600,6000),G+3.9,.08,0,.4); put(fx,sweep(1.0,400,7000),G+7.05,.09
 import subprocess,os; from vo import LINES
 def rd(p,ch,af='anull'): return np.frombuffer(subprocess.run(['ffmpeg','-loglevel','error','-i',p,'-af',af,'-ar',str(SR),'-ac',str(ch),'-f','f32le','-'],capture_output=True,check=True).stdout,np.float32).reshape(-1,ch).astype(float)
 def fit(x): o=np.zeros((N,x.shape[1])); k=min(N,len(x)); o[:k]=x[:k]; return o
-mus=fit(rd(sys.argv[3],2)); mus*=.14/np.sqrt((mus**2).mean())
 vo=np.zeros(N)
 for i,(a,b,_) in enumerate(LINES):
     p=f'{sys.argv[4]}/{i:02d}.wav'
@@ -133,14 +132,22 @@ def env(x,at,re): # smoothed level, looking slightly ahead
     n=int(.02*SR); y=np.abs(x[:len(x)//n*n]).reshape(-1,n).max(1); o=np.zeros_like(y); c=0
     for i,u in enumerate(np.maximum(y,np.roll(y,-6))): c+= (u-c)*(at if u>c else re); o[i]=c
     return np.interp(np.arange(len(x)),np.arange(len(o))*n,o)
+# the teaser goes in front and the cost and risk screens go in at 60.75: effects and narration keep their places around them
+PRE,AT,GAP=10.,60.75,22.5; M=int((PRE+GAP)*SR)
+def spread(x): i=int(AT*SR); z=lambda s:np.zeros((int(s*SR),)+x.shape[1:]); return np.concatenate([z(PRE),x[:i],z(GAP),x[i:]])[:N+M]
+fx,send,vo=spread(fx),spread(send),spread(vo); N=N+M; n0=N; C=PRE+AT
+for t0,k,g,p in [(1.22,'switch',.9,0),(1.35,'spark',.7,.3)]+[(2.42+.625*j,'whoosh',.5,(-.6,.6)[j%2]) for j in range(4)]+[(5+.39*j,'whoosh',.55,(.7,-.7)[j%2]) for j in range(8)]+[(5+.1*j,'tick',.45,0) for j in range(30)]+[(9.0+.12*j,'ding',.12,.2*j-.5) for j in range(4)]\
+ +[(C-.15,'whoosh',.7,0)]+[(C+.9+4.6/29*j,'tick',.4,j/20-.7) for j in range(29)]+[(C+5.55,'ding',.7,0),(C+5.6,'whoosh',.5,0),(C+7.7,'whoosh',.5,.5),(C+12.6,'whoosh',.75,0)]\
+ +[(C+13.6+4*r+q,k,g,0) for r in(0,1) for q,k,g in((0,'pop',.4),(.45,'tick',.5),(.75,'tick',.5),(1.1,'pop',.4),(1.35,'pop',.4),(1.7,'ding',.5),(2.4,'thud',.5))]: put(fx,_c['v_'+k],t0,g*.5,p,.15)
 E=np.clip(env(vo,.25,.035)/.12,0,1); F_=np.clip(env(np.abs(fx).max(1),.4,.1)/.6,0,1)
 Q=np.clip(env(vo,.12,.04)/.10,0,1); Q=Q*Q*(3-2*Q) # the music steps back for the narration and stays back between words
+mus=fit(rd(sys.argv[3],2)); mus*=.14/np.sqrt((mus**2).mean())
 ir=np.stack([lp(noise(1.1),4500)*np.exp(-T(1.1)*6) for _ in range(2)],1); ir/=np.sqrt((ir**2).sum(0)); L=N+len(ir)
 room=np.stack([np.fft.irfft(np.fft.rfft(send[:,i]*.5+vo*.10,L)*np.fft.rfft(ir[:,i],L),L)[:N] for i in(0,1)],1)
-Q*=np.where(np.arange(N)/SR>229.5,.72,1)*np.clip((237.42-np.arange(N)/SR)/.25,0,1) # the closing chords stay present under the three words
+Q*=np.where(np.arange(N)/SR>262,.72,1)*np.clip((269.92-np.arange(N)/SR)/.25,0,1) # the closing chords stay present under the three words
 mix=mus*((1-.82*Q)*(1-.25*F_))[:,None]+fx*.42*(1-.72*E)[:,None]+vo[:,None]+room*.5
 mix*=.82/np.percentile(np.abs(mix),99.95); mix=np.where(np.abs(mix)>.8,np.sign(mix)*(.8+.17*np.tanh((np.abs(mix)-.8)/.17)),mix)
-tt=np.arange(N)/SR; mix*=(np.minimum(1,tt/.4)*np.clip((244-tt)/2.2,0,1))[:,None]
+tt=np.arange(N)/SR; mix*=(np.minimum(1,tt/.4)*np.clip((276.5-tt)/2.2,0,1))[:,None]
 with wave.open(sys.argv[2],'wb') as o: o.setnchannels(2);o.setsampwidth(2);o.setframerate(SR);o.writeframes((mix*24800).astype('<i2').tobytes())
 v=E>.5; db=lambda x:round(20*np.log10(np.sqrt((x**2).mean())+1e-9),1)
 print('peak',round(abs(mix).max(),3),'| voice vs bed while speaking: %.1f dB'%(db(vo[v])-db((mix-vo[:,None]*(mix.std()/max(mix.std(),1e-9)))[v].mean(1)*0+(mus*((1-.82*Q)*(1-.25*F_))[:,None]+fx*.42*(1-.72*E)[:,None])[v].mean(1))),'| level',db(mix))
