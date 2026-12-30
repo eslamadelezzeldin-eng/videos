@@ -55,15 +55,15 @@ def modern(bars):      # C: light, optimistic: marimba, acoustic guitar, claps
             for x in range(8): s.n('drum',70,t+x*.5,.1,40+16*(x%2))
         if b>=4: [s.n('st',m+12,t,4,52) for m in c]; [s.n('pz',c[k]+24,t+x,.3,66) for k,x in((2,.5),(1,1.5),(0,2.5),(1,3))]; s.n('p',c[2]+12,t,2,66); s.n('p',c[1]+12,t+2,2,60)
     return s
-def film(_=0):         # the chosen style over the whole film: 96 bpm, one bar = 2.5 s, 192.5 s
+def film(_=0):         # the chosen style over the whole film: 96 bpm, one bar = 2.5 s, 212.5 s
     s=Score(96); s.inst('m',MARIMBA,96,50,55); s.inst('g',STEEL,84,78,45); s.inst('b',ABASS,100,64,25); s.inst('st',STR,60,70,75); s.inst('pz',PIZZ,78,84,60); s.inst('p',PIANO,88,56,60); s.inst('gl',GLOCK,58,84,80); s.inst('sl',SLOW,64,60,85)
     C=[(60,64,67),(55,59,62),(57,60,64),(53,57,60)]; B=[36,43,45,41]
     MEL=[(76,0,1),(79,1,.5),(76,1.5,1),(74,3,1)],[(74,0,1),(71,1,.5),(74,1.5,1.5),(79,3,1)],[(76,0,1),(72,1,.5),(76,1.5,1),(74,3,.5),(72,3.5,.5)],[(72,0,1.5),(69,1.5,.5),(72,2,1),(74,3,1)]
     def lev(t): # marimba, guitar, bass, drums, strings, melody
         for e,l in((5,(.55,0,0,0,.6,0)),(10,(.8,0,0,0,.8,.4)),(27.5,(1,.8,.8,.5,0,0)),(35,(.8,.6,.8,.35,.7,0)),(50,(1,.9,1,.7,0,.5)),(62.5,(.6,.6,.6,0,.9,.4)),(72.5,(.9,.9,.9,.6,.4,0)),(97.5,(1,1,1,.9,.4,0)),(115,(1,1,1,.95,.8,.7)),(120,(.9,1,1,1,.5,.6)),(135,(1,1,1,1,.8,.8)),(152.5,(.9,.9,.9,.7,.7,.4)),(160,(.7,.6,.6,.3,1,.5)),(170,(1,1.1,1.1,1.1,1,1)),(180,(.9,.7,.8,.4,1.1,.9))):
             if t<e: return l
-    for b in range(72):
-        c,r,t=C[b%4],B[b%4],b*4; M,G,Bs,D,S_,L=lev(b*2.5+.01)
+    for b in range(80):
+        c,r,t=C[b%4],B[b%4],b*4; z=b*2.5; u=z if z<35 else max(35,z-10) if z<82 else 70 if z<92 else z-20; M,G,Bs,D,S_,L=lev(u+.01)
         if M: [s.n('m',(c[0],c[2],c[1],c[2],c[0]+12,c[2],c[1],c[2])[i]+12,t+i*.5,.4,(70 if i%2==0 else 56)*M) for i in range(8)]
         if G:
             for x,u in((0,0),(1,1),(1.5,0),(2.5,0),(3,1),(3.5,0)): [s.n('g',m,t+x+.012*(j if not u else 2-j),.6,54*G) for j,m in enumerate(c)]
@@ -72,12 +72,12 @@ def film(_=0):         # the chosen style over the whole film: 96 bpm, one bar =
             for x in(0,2,2.5): s.n('drum',36,t+x,.2,78*D)
             for x in(1,3): s.n('drum',39,t+x,.2,56*D); s.n('drum',37,t+x,.2,50*D)
             for x in range(8): s.n('drum',70,t+x*.5,.1,(40+16*(x%2))*D)
-            if (b+1)*2.5 in(72.5,97.5,115,135,160): [s.n('drum',(48,47,45,43)[k],t+3+k*.25,.2,66+8*k) for k in range(4)]
-            if b*2.5 in(97.5,115,120,160): s.n('drum',49,t,1,72)
+            if u+2.5 in(72.5,97.5,115,135,160): [s.n('drum',(48,47,45,43)[k],t+3+k*.25,.2,66+8*k) for k in range(4)]
+            if u in(97.5,115,120,160): s.n('drum',49,t,1,72)
         if S_: [s.n('st',m+12,t,4,52*S_) for m in c]; s.n('sl',r+12,t,4,56*S_)
         if L: [s.n('p',m,t+x,d,70*L) for m,x,d in MEL[b%4]]; [s.n('pz',c[k]+24,t+x,.3,58*L) for k,x in((2,.5),(1,2.5))]
-    # logo sting: every page, letter and slogan word plays its own note (seconds from 182)
-    q=lambda sec:(182+sec)/.625
+    # logo sting: every page, letter and slogan word plays its own note (seconds from 202)
+    q=lambda sec:(202+sec)/.625
     [s.n('sl',m,q(.1),5.2,60,0) for m in(48,55,60,64)]
     for i,m in enumerate((67,72,76,79)): s.n('m',m,q(.52+.375*i),1,92,0); s.n('gl',m+12,q(.52+.375*i),1,70,0); s.n('p',m-12,q(.52+.375*i),1.5,62,0)
     for i,m in enumerate((72,74,76,79,81,83,84,88,91)): s.n('m',m,q(2.28+.09*i),.4,78+2*i,0); s.n('pz',m,q(2.28+.09*i),.3,66,0)
