@@ -1,7 +1,7 @@
 """Original score + sound effects, synthesised and synced to the 3D timeline (sfx.json written by render.py)."""
 import numpy as np, json, sys, wave
 from timeline import fwd as W,INS # story time -> film time
-SR=44100; DUR=240.5; N=int(SR*DUR); rng=np.random.default_rng(3)
+SR=44100; DUR=244.5; N=int(SR*DUR); rng=np.random.default_rng(3)
 mus=np.zeros((N,2)); fx=np.zeros((N,2)); send=np.zeros((N,2))
 def put(b,x,t,g=1,pan=0,rev=0):
     i=int(t*SR); 
@@ -115,7 +115,7 @@ t=T(18); m=sum(lp(hp(noise(18),q*.8),q*1.2)*(.6+.4*np.sin(2*np.pi*rng.uniform(.3
 G=229.5; put(fx,sweep(1.0,3500,200),G-.35,.3,0,.4)
 for i in range(4): put(fx,_c['v_whoosh'],G+.25+.375*i,.14)
 for i in range(9): put(fx,_c['v_thud'],G+2.28+.09*i,.18)
-put(fx,sweep(.7,600,6000),G+3.0,.38,0,.4)
+put(fx,sweep(.7,600,6000),G+3.9,.3,0,.4); put(fx,sweep(1.0,400,7000),G+7.05,.42,0,.4)
 # ---- music, narration, ducking, master: audio.py sfx.json out.wav film.wav VODIR ----
 import subprocess,os; from vo import LINES
 def rd(p,ch,af='anull'): return np.frombuffer(subprocess.run(['ffmpeg','-loglevel','error','-i',p,'-af',af,'-ar',str(SR),'-ac',str(ch),'-f','f32le','-'],capture_output=True,check=True).stdout,np.float32).reshape(-1,ch).astype(float)
@@ -134,11 +134,13 @@ def env(x,at,re): # smoothed level, looking slightly ahead
     for i,u in enumerate(np.maximum(y,np.roll(y,-6))): c+= (u-c)*(at if u>c else re); o[i]=c
     return np.interp(np.arange(len(x)),np.arange(len(o))*n,o)
 E=np.clip(env(vo,.25,.035)/.12,0,1); F_=np.clip(env(np.abs(fx).max(1),.4,.1)/.6,0,1)
+Q=np.clip(env(vo,.12,.04)/.10,0,1); Q=Q*Q*(3-2*Q) # the music steps back for the narration and stays back between words
 ir=np.stack([lp(noise(1.1),4500)*np.exp(-T(1.1)*6) for _ in range(2)],1); ir/=np.sqrt((ir**2).sum(0)); L=N+len(ir)
 room=np.stack([np.fft.irfft(np.fft.rfft(send[:,i]*.5+vo*.10,L)*np.fft.rfft(ir[:,i],L),L)[:N] for i in(0,1)],1)
-mix=mus*((1-.68*E)*(1-.25*F_))[:,None]+fx*.42*(1-.55*E)[:,None]+vo[:,None]+room*.5
+Q*=np.where(np.arange(N)/SR>229.5,.72,1)*np.clip((237.42-np.arange(N)/SR)/.25,0,1) # the closing chords stay present under the three words
+mix=mus*((1-.82*Q)*(1-.25*F_))[:,None]+fx*.42*(1-.72*E)[:,None]+vo[:,None]+room*.5
 mix*=.82/np.percentile(np.abs(mix),99.95); mix=np.where(np.abs(mix)>.8,np.sign(mix)*(.8+.17*np.tanh((np.abs(mix)-.8)/.17)),mix)
-tt=np.arange(N)/SR; mix*=(np.minimum(1,tt/.4)*np.clip((239.9-tt)/1.6,0,1))[:,None]
+tt=np.arange(N)/SR; mix*=(np.minimum(1,tt/.4)*np.clip((244-tt)/2.2,0,1))[:,None]
 with wave.open(sys.argv[2],'wb') as o: o.setnchannels(2);o.setsampwidth(2);o.setframerate(SR);o.writeframes((mix*24800).astype('<i2').tobytes())
 v=E>.5; db=lambda x:round(20*np.log10(np.sqrt((x**2).mean())+1e-9),1)
-print('peak',round(abs(mix).max(),3),'| voice vs bed while speaking: %.1f dB'%(db(vo[v])-db((mix-vo[:,None]*(mix.std()/max(mix.std(),1e-9)))[v].mean(1)*0+(mus*((1-.68*E)*(1-.25*F_))[:,None]+fx*.42*(1-.55*E)[:,None])[v].mean(1))),'| level',db(mix))
+print('peak',round(abs(mix).max(),3),'| voice vs bed while speaking: %.1f dB'%(db(vo[v])-db((mix-vo[:,None]*(mix.std()/max(mix.std(),1e-9)))[v].mean(1)*0+(mus*((1-.82*Q)*(1-.25*F_))[:,None]+fx*.42*(1-.72*E)[:,None])[v].mean(1))),'| level',db(mix))

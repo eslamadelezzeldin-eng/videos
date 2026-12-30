@@ -6,5 +6,5 @@ await p.goto('file://'+path.join(__dirname,'overlay.html'));await p.evaluate(c=>
 const full=t=>[[10.3,17.7],[18.3,27.7],[28.3,35.2],[35.8,42.7],[43.3,46.7],[47.3,56.7],[57.3,60.7],[78.3,86.7],[87.3,96.7],[150.3,155.7]].some(([x,y])=>t>x&&t<y);
 const shot=async(f,t)=>{await p.evaluate(t=>new Promise(r=>{seek(t);requestAnimationFrame(()=>requestAnimationFrame(r))}),t);await p.screenshot(full(t)&&a!='still'?{path:`${O}/${f}.png`}:{path:`${O}/${f}.png`,omitBackground:true})};
 if(a=='still'){for(const t of r)await shot('s'+String(Math.round(t*100)).padStart(6,'0'),+t)}
-else for(let f=+a+(+r[1]||0);f<Math.min(+r[2]||1e9,240*24);f+=+r[0]){const n=String(f).padStart(5,'0');if(fs.existsSync(`${O}/${n}.png`))continue;await shot(n,f/24)}
+else for(let f=+a+(+r[1]||0);f<Math.min(+r[2]||1e9,244*24);f+=+r[0]){const n=String(f).padStart(5,'0');if(fs.existsSync(`${O}/${n}.png`))continue;await shot(n,f/24)}
 await br.close()})();

@@ -467,13 +467,24 @@ off=(x-.055-2.33)/2-0
 for a in ANIM:
     if a[0] in wd_: a[5].x-= (x-2.33)/2 + 0.0
 SL=[('Study.',-1.6,LG),('Work.',-.12,LG),('Connect.',1.5,LG)]
-SLT=[G+3.5,G+4.25,G+5.0]
+SLT=[G+4.6,G+5.73,G+6.83]; HIT=G+8.0 # each word lands as the narrator says it, then the full orchestra
 for (s,xx,m),tt in zip(SL,SLT): add(text(s,(xx,-.1,.42),.44,m,parent=logo,ext=.03),'pop',tt,.45)
 ln=box((4.6,.03,.03),(-2.3,-.1,.76),LG,parent=logo,origin='l',bev=0); add(ln,'growx',G+3.0,.7)
 for i in range(70):
     a=rc.random()*6.28; o=ball(rc.uniform(.008,.028),(0,0,0),LG if i%3 else LB,logo,seg=8); r_=rc.uniform(2.6,6); z=rc.uniform(.1,3.6); add(o,'pop',G+.3+rc.random()*2,.4)
     n_=len(ANIM)-1; ANIM[n_][5]=Vector((r_*math.cos(a),1.5+r_*math.sin(a)*.6,z))
     FUNCS.append(lambda t,o=o,p=ANIM[n_][5].copy(),h=a: setattr(o,'location',p+Vector((.2*math.sin(t*.7+h),0,.15*math.sin(t+h*3)))) if t>G else None)
+
+for i in range(110): # gold sparks thrown out of the book on the last chord
+    a=rc.random()*6.28; e=rc.uniform(.25,1); o=ball(rc.uniform(.010,.030),(0,0,0),LG if i%4 else LWm,logo,seg=8); anim(o,'cut',HIT,.01,HIT+2.9)
+    def fly(t,o=o,a=a,e=e,sp=rc.uniform(1.4,4.6),r0=o.scale.x):
+        x=t-HIT
+        if 0<=x<2.95: d=sp*(1-math.exp(-1.6*x)); o.location=(d*math.cos(a),.25+.3*e,1.75+d*math.sin(a)*.62-.16*x*x); o.scale=(max(.001,r0*(1-(x/2.9)**2)),)*3
+    FUNCS.append(fly)
+def glow(t):
+    x=t-HIT; k=0 if x<0 else min(1,x/.1)*(2.0*math.exp(-1.5*x)+.28)
+    for m,b in((LG,.55),(LB,.5),(LWm,.45)): next(n for n in m.node_tree.nodes if n.type=='BSDF_PRINCIPLED').inputs['Emission Strength'].default_value=b*(1+k)
+FUNCS.append(glow)
 
 # ================= camera =================
 cam=bpy.data.cameras.new('c'); co=bpy.data.objects.new('c',cam); COL.objects.link(co); S.camera=co; cam.sensor_width=36
@@ -529,7 +540,7 @@ cut(L_,(2.5,3,(0,(7.9,-5.6,1.4),(5.2,-1.2,1.15),32),(2.5,(6.6,-4.5,1.35),(5.0,-1
       (6.5,0,(0,(5.0,-6.4,1.4),(5.0,-.6,1.5),30),(2.2,(5.0,-9.6,1.9),(5.0,0,2.2),29),(6.5,(4.0,-10.4,2.6),(5.0,0,2.25),29)))
 HERO=(V(5.05,-5.3,12.4),V(5.05,3.45,.2),36.5)
 a=t_['hero']; shot(a,a+12,(a,V(4.0,-10.4,2.6),V(5.0,0,2.25),29),(a+2.8,V(3.4,-7.0,6.4),V(4.6,2.2,.5),31),(a+5.6,V(7.0,-5.2,5.8),V(5.4,3.2,.3),31),(a+8.2,*HERO),(a+12,*HERO))
-g_=V(200,0,0); shot(G,G+12,(G,g_+V(-1.6,-5.4,1.3),g_+V(0,0,2.0),36),(G+2.2,g_+V(-.8,-6.4,1.4),g_+V(0,0,1.75),36),(G+6,g_+V(0,-7.4,1.55),g_+V(0,0,1.45),36),(G+12,g_+V(.0,-7.0,1.5),g_+V(0,0,1.45),36))
+g_=V(200,0,0); shot(G,G+15,(G,g_+V(-1.6,-5.4,1.3),g_+V(0,0,2.0),36),(G+2.2,g_+V(-.8,-6.4,1.4),g_+V(0,0,1.75),36),(G+7.9,g_+V(0,-7.5,1.55),g_+V(0,0,1.45),36),(G+15,g_+V(.0,-6.3,1.5),g_+V(0,0,1.42),36))
 def camset(t):
     s=next((s for s in SHOTS if s[0]<=t<s[1]),None)
     if not s: # hold the neighbouring key inside cross-fades
@@ -576,7 +587,7 @@ def lights(t):
         return
     if t>=G:
         sun.data.energy=0; bg.inputs[0].default_value=srgb('#0a1430'); bg.inputs[1].default_value=.5; u=ease((t-G)/1.5)
-        for l,e in zip(lk,(420,500,350)): l.data.energy=e*u
+        for l,e in zip(lk,(420,500,350)): l.data.energy=e*u*(1+(.9*math.exp(-1.6*(t-HIT)) if t>=HIT else 0))
         for l in inn+[front]: l.data.energy=0
         return
     # evening factor

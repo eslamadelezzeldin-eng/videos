@@ -3,7 +3,7 @@
 import sys,os,subprocess,tempfile,wave,numpy as np
 from concurrent.futures import ThreadPoolExecutor
 from music import Score
-SF='/usr/share/sounds/sf2/MuseScore_General_Full.sf2'; SR=44100; N=int(240.5*SR); BAR=2.5
+SF='/usr/share/sounds/sf2/MuseScore_General_Full.sf2'; SR=44100; N=int(245.5*SR); BAR=2.5
 # name: (GM program, pan, dry gain, hall send)
 INS=dict(vln=(48,40,1.35,.5),vla=(48,56,2.1,.5),vlc=(48,84,2.4,.45),cb=(43,92,1.9,.35),slow=(49,60,.9,.7),trem=(44,50,.7,.7),horn=(60,46,1.05,.8),tpt=(56,74,.75,.7),tbn=(57,80,.75,.6),tuba=(58,86,.9,.5),brs=(61,70,.65,.7),choir=(52,64,.95,1.),bell=(14,30,1.1,.9),harp=(46,36,2.,.7),pno=(0,58,1.,.6),glk=(9,34,.6,.9),timp=(47,64,1.9,.7),taiko=(116,64,1.7,.6),solo=(42,72,1.1,.8))
 S={}
@@ -61,15 +61,23 @@ for m,x in((69,0),(76,1.5),(72,2),(81,4),(76,5.5),(79,6),(76,8),(74,10),(72,12))
 n('pno',33,.4,8,80); n('pno',45,.4,8,70); boom.append((.25,.8))
 # logo: every page, letter and slogan word has its own note, then the full orchestra (seconds from 229.5)
 q=lambda s:(229.5+s)/.625
-[n('trem',m,q(.1),5,58,0) for m in(55,60,64)]; [n('choir',m,q(.1),5.3,64,0) for m in(48,55,60,64)]
+[n('trem',m,q(.1),7.1,62,0) for m in(55,60,64)]; [n('choir',m,q(.1),7.1,74,0) for m in(48,55,60,64)]
 for i,m in enumerate((67,72,76,79)): n('horn',m-12,q(.52+.375*i),1.2,96,0); n('bell',m,q(.52+.375*i),2,74,0); n('harp',m,q(.52+.375*i),2,96,0); boom.append((230.02+.375*i,.35))
 for i,m in enumerate((72,74,76,79,81,83,84,88,91)): n('harp',m,q(2.28+.09*i),1.5,82+3*i,0); n('glk',m,q(2.28+.09*i),1,60,0)
-swell.append((234.5,1.1))
-for s,c,lo in((3.5,(60,65,69,72),41),(4.25,(59,62,67,74),43),(5.0,(60,64,67,72,76),36)):
-    e=s==5; d=7.2 if e else 1.1
-    for m in c: [n(i,m+o,q(s),d,v,0) for i,o,v in(('horn',-12,112),('tbn',-12,100),('choir',0,116),('tpt',0,96 if m>62 else 0),('slow',0,104),('vln',12,100))]
-    [n(i,lo+o,q(s),d,110,0) for i,o in(('cb',0),('tuba',0),('vlc',12),('slow',0))]; n('timp',lo if lo>36 else 48,q(s),1.5,118,0); n('taiko',40,q(s),1,120,0); n('bell',c[-1],q(s),4,104,0); boom.append((229.5+s,1.5 if e else .9)); crash.append((229.5+s,1.1 if e else .5))
-[n('timp',48-12*(i%2==9),q(5.05+.09*i),.15,30+i*1.6,0) for i in range(24)]
+# the narrator says the three words over three rising chords ...
+for s,c,lo,g in((4.6,(60,65,69,72),41,.62),(5.73,(62,67,71,74),43,.74),(6.83,(62,65,67,71,77),43,.86)):
+    for m in c: [n(i,m+o,q(s),1.05 if s<6 else 1.0,v*g,0) for i,o,v in(('horn',-12,108),('tbn',-12,96),('choir',0,112),('slow',0,104),('vln',12,86))]
+    [n(i,lo+o,q(s),1.1,108*g,0) for i,o in(('cb',0),('vlc',12),('slow',0))]; n('timp',lo,q(s),1.2,112*g,0); n('bell',c[-1],q(s),3,92*g,0); boom.append((229.5+s,.7*g))
+# ... then silence for a blink and the whole orchestra on the last chord
+HIT=8.0; swell.append((229.5+HIT-.05,1.7)); [n('timp',43,q(6.95+.075*i),.11,34+6*i,0) for i in range(13)]; [n('trem',m,q(6.83),1.7,96,0) for m in(67,71,74,79)]
+for d0,dur,g in((0,8.6,1.),):
+    for m in(60,64,67,72,76,79): [n(i,m+o,q(HIT+d0),dur,v*g,0) for i,o,v in(('horn',-12,118 if m<77 else 0),('tbn',-12,108 if m<73 else 0),('choir',0,122),('choir',12,100 if m in(67,72) else 0),('tpt',0,112 if m in(67,72,76,79) else 0),('slow',0,114),('vln',12,110),('trem',12,70))]
+    for i,m in(('cb',24),('cb',36),('tuba',36),('tuba',24),('vlc',36),('vlc',48),('slow',36),('slow',48),('tbn',36)): n(i,m,q(HIT+d0),dur,120*g,0)
+n('timp',36,q(HIT),2,122,0); n('timp',48,q(HIT),2,122,0); [n('timp',36,q(HIT+.45+.07*i),.1,max(14,78-1.6*i),0) for i in range(38)]
+n('taiko',40,q(HIT),1,122,0); n('taiko',45,q(HIT),1,122,0); boom+=[(229.5+HIT,2.),(229.5+HIT+.62,.8),(229.5+HIT+1.25,.9)]; crash+=[(229.5+HIT,1.7),(229.5+HIT+1.25,.7)]
+n('taiko',40,q(HIT+.625),1,104,0); n('taiko',40,q(HIT+1.25),1,114,0); n('timp',36,q(HIT+1.25),1,112,0)
+for i,m in enumerate((84,79,76,72,79,76,72,67)): n('bell',m,q(HIT+.3125*i),3,104-5*i,0)
+[n('harp',m,q(HIT+.2+.055*i),2.5,104,0) for i,m in enumerate((48,52,55,60,64,67,72,76,79,84,88,91,96))]
 # ---------------- render + hall ----------------
 rng=np.random.default_rng(5); tt=lambda d:np.arange(int(d*SR))/SR
 def band(x,a,b): X=np.fft.rfft(x); f=np.fft.rfftfreq(len(x),1/SR); return np.fft.irfft(X/(1+(f/b)**4)*(f/a)**2/(1+(f/a)**2),len(x))
@@ -103,6 +111,6 @@ def eq(x): # clear the crowded middle, more floor and more air
 for c in(0,1): out[:,c]=eq(band(out[:,c],28,17000))
 # glue: slow level rider, then a soft ceiling
 e=np.sqrt(np.convolve((out**2).mean(1)[::441],np.hanning(150)/np.hanning(150).sum(),'same')); e=np.interp(np.arange(N),np.arange(len(e))*441,e); ref=np.percentile(e,80); out*=((np.maximum(e,ref*.12)/ref)**-.3)[:,None]
-out/=np.percentile(np.abs(out),99.9); out=np.tanh(out*.95)*.88; out*=np.clip((240.2-np.arange(N)/SR)/1.6,0,1)[:,None]
+out/=np.percentile(np.abs(out),99.9); out=np.tanh(out*.95)*.88; out*=np.clip((244.6-np.arange(N)/SR)/1.2,0,1)[:,None]
 with wave.open(sys.argv[1],'wb') as o: o.setnchannels(2);o.setsampwidth(2);o.setframerate(SR);o.writeframes((out*32000).astype('<i2').tobytes())
 print('stems',len(S),'peak',abs(out).max().round(2),'rms per 10 s',[round(20*np.log10(np.sqrt((out[i*SR:(i+10)*SR]**2).mean())+1e-9),1) for i in range(0,240,10)])

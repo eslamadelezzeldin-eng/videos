@@ -23,7 +23,7 @@ LINES=[ # start, latest end (s, final timeline), text
 (195.4,205.6,"أسبوعين تجربة. استقبلنا أول ضيوفنا، وجربنا الحجز والطلب والدفع، وسمعنا رأيهم، وظبطنا اللي محتاج يتظبط."),
 (206.9,217.1,"والأسبوع التسعة وعشرين، في معادنا بالظبط. قصينا الشريط، ورواق كافيه فتح أبوابه!"),
 (218.1,228.9,"من رسمة على ورقة، لمكان بجد. عايز تركز؟ فيه. عايز تشتغل مع صحابك؟ فيه. عندك اجتماع؟ فيه. ولا عايز بس تشرب قهوة وتروق؟ برضه فيه."),
-(235.2,239.5,"رواق كافيه. Study. Work. Connect.")]
+(232.6,237.3,"رواق كافيه. Study. Work. Connect.")]
 if __name__=='__main__':
     import torch,soundfile as sf; from importlib.resources import files; from omegaconf import OmegaConf; from hydra.utils import get_class
     from habibi_tts.infer.utils_infer import infer_process; from f5_tts.infer.utils_infer import load_model,load_vocoder,preprocess_ref_audio_text
