@@ -1,0 +1,108 @@
+"""Grand orchestral score of the film: choir, horns, driving strings, war drums.  epic.py OUT.wav
+96 bpm, one bar = 2.5 s of film. Every section of the orchestra is rendered dry and placed in one synthetic concert hall."""
+import sys,os,subprocess,tempfile,wave,numpy as np
+from concurrent.futures import ThreadPoolExecutor
+from music import Score
+SF='/usr/share/sounds/sf2/MuseScore_General_Full.sf2'; SR=44100; N=int(240.5*SR); BAR=2.5
+# name: (GM program, pan, dry gain, hall send)
+INS=dict(vln=(48,40,1.35,.5),vla=(48,56,2.1,.5),vlc=(48,84,2.4,.45),cb=(43,92,1.9,.35),slow=(49,60,.9,.7),trem=(44,50,.7,.7),horn=(60,46,1.05,.8),tpt=(56,74,.75,.7),tbn=(57,80,.75,.6),tuba=(58,86,.9,.5),brs=(61,70,.65,.7),choir=(52,64,.95,1.),bell=(14,30,1.1,.9),harp=(46,36,2.,.7),pno=(0,58,1.,.6),glk=(9,34,.6,.9),timp=(47,64,1.9,.7),taiko=(116,64,1.7,.6),solo=(42,72,1.1,.8))
+S={}
+def n(i,m,beat,dur,vel,hum=.01):
+    if vel<8: return
+    if i not in S: S[i]=Score(96); S[i].inst(i,INS[i][0],110,INS[i][1],0); S[i].rng.seed(len(S))
+    S[i].n(i,m,beat,dur,min(vel,122),hum)
+boom=[]; crash=[]; swell=[]; snare=[]
+AM,F_,C_,G_=(57,60,64),(53,57,60),(55,60,64),(55,59,62)
+A=[(AM,45),(F_,41),(C_,48),(G_,43),(AM,45),(F_,41),(G_,43),(AM,45)]            # the struggle, A minor
+Z=[(C_,48),(G_,43),(AM,45),(F_,41),(C_,48),(G_,43),(F_,41),(G_,43)]            # the triumph, C major
+TA=[(69,0,1.5),(72,1.5,.5),(76,2,2)],[(77,0,1.5),(76,1.5,.5),(72,2,2)],[(76,0,1.5),(79,1.5,.5),(76,2,1),(74,3,1)],[(74,0,3),(71,3,1)],[(69,0,1.5),(72,1.5,.5),(76,2,2)],[(81,0,1.5),(79,1.5,.5),(77,2,1),(76,3,1)],[(79,0,1.5),(81,1.5,.5),(83,2,2)],[(81,0,4)]
+TZ=[(76,0,1.5),(79,1.5,.5),(84,2,2)],[(83,0,1.5),(81,1.5,.5),(79,2,2)],[(81,0,1.5),(84,1.5,.5),(83,2,1),(81,3,1)],[(81,0,1.5),(79,1.5,.5),(77,2,2)],[(76,0,1.5),(79,1.5,.5),(84,2,2)],[(83,0,1.5),(84,1.5,.5),(86,2,2)],[(84,0,2),(81,2,2)],[(83,0,4)]
+# until(s): ostinato, bass, pad, choir, brass chords, melody, trumpets, drums, key
+LEV=[(5,(0,.3,.45,0,0,0,0,0,A)),(10,(0,.5,.6,.5,0,.5,0,.15,A)),(20,(.5,.5,.4,.2,0,0,0,.25,A)),(27.5,(.6,.6,.5,.3,0,.45,0,.35,A)),(35,(.6,.7,.5,.4,.25,0,0,.45,A)),(47.5,(.7,.8,.5,.4,.3,.6,0,.55,A)),(60,(.85,.9,.6,.6,.5,.7,0,.7,A)),(77.5,(.55,.6,.7,.5,.2,.6,0,.35,A)),(97.5,(.8,.8,.5,.4,.3,.55,0,.6,A)),(110,(.9,1,.6,.5,.6,.7,0,.85,A)),(130,(.95,1,.6,.6,.65,.8,.3,.9,A)),(145,(1,1,.8,.85,.8,.95,.6,1,A)),(150,(.9,1,1,1,1,1,.9,1,Z)),(157.5,(.7,.7,.6,.4,.3,.6,0,.5,A)),(172.5,(.95,1,.7,.7,.7,.9,.4,.9,A)),(185,(1,1,.8,.8,.8,.9,.5,1,A)),(197.5,(.85,.9,.8,.6,.5,.7,.2,.7,A)),(207.5,(.7,.7,.9,.7,.4,.7,.2,.6,A)),(217.5,(1.05,1.1,1,1.1,1.1,1.1,1.1,1.15,Z)),(230,(.9,1.1,1.1,1.2,1.05,1.1,1.1,1,Z))]
+def lev(t): return next(l for e,l in LEV if t<e)
+st=0; prev=None
+for b in range(92):
+    z=b*BAR; L=lev(z+.01); O,B,P,H,R,M,T,D,K=L; t=b*4; new=L is not prev
+    if K is not (prev[8] if prev else A) : st=b
+    if prev is not None and new and D-prev[7]>.12: boom.append((z,1.2)); crash.append((z,min(1,D)))
+    k=(b-st)%8; c,r=K[k]; prev=L; last=b==91
+    nx=lev(min(z+BAR,229.9))
+    if nx[7]-D>.12 and b<91: swell.append((z+BAR,.9*nx[7])); [n('timp',r if r<48 else r-12,t+2+.125*i,.12,46+4.5*i,0) for i in range(16)]
+    if last: t_end=1.1
+    if O and not last: # driving strings: low eighths with accents, sixteenths on top
+        for i in range(8): a=i in(0,3,6); n('vlc',r+(12 if i in(3,6) else 0),t+i*.5,.3,(92 if a else 66)*O)
+        q=(c[0],c[2],c[1],c[2]); hi=O>=.9
+        for i in range(16): a=i%4==0 or i in(6,14); n('vla',q[i%4]+(0 if not hi else 12*(i%8>3)),t+i*.25,.2,(80 if a else 54)*O)
+        if hi: [n('vln',c[(0,1,2,1)[i%4]]+12+12*(i%8==6),t+i*.5,.35,72*O) for i in range(8)]
+    d=1.1 if last else 4.05
+    if B: n('cb',r-12,t,d,92*B); n('slow',r,t,d,70*B)
+    if B>=.9: n('tuba',r-12 if r>43 else r,t,min(d,3.6),80*B)
+    if P: [n('slow',m,t,d,76*P) for m in c+(c[0]+12,)]; [n('trem',m+12,t,d,50*P) for m in c[1:]] if P<.7 and O else None
+    if H: [n('choir',m,t,d,92*H) for m in (c[0],c[1],c[2],c[0]+12)+((c[1]+12,c[2]+12) if H>=.8 else ())]
+    if R:
+        for x,l in(((0,2.8),(3,.8)) if R<.75 else((0,1.4),(1.5,.45),(2,1.4),(3.5,.45))):
+            if x<d: [n('tbn',m,t+x,min(l,d),84*R) for m in(r+12 if r<48 else r,c[0],c[1])]; [n('horn',m,t+x,min(l,d),74*R) for m in c]
+    if M and not last:
+        for m,x,l in (TA if K is A else TZ)[k]:
+            if M<.55: n('solo',m-12,t+x,l*1.02,92*M+18)
+            else:
+                n('horn',m-12,t+x,l*.98,104*M); n('horn',m-12,t+x+.01,l*.98,92*M)
+                if O>=.8: n('vln',m,t+x,l,92*M); n('slow',m,t+x,l*1.03,84*M)
+                if M>=1: n('vln',m+12,t+x,l,80*M); n('choir',m,t+x,l*1.02,82*M)
+            if T: n('tpt',m,t+x,l*.96,92*T)
+    if D and not last:
+        for x,v in((0,1),(1.5,.72),(2,.6),(2.75,.5),(3,.85),(3.5,.7)) if D>=.5 else((0,.9),(3,.55)): n('taiko',45 if x else 40,t+x,.6,112*v*D+6); 
+        if D>=.5: boom.append((z,.55*D)); n('timp',r if r<48 else r-12,t,1,98*D); n('timp',(r if r<48 else r-12),t+3.5,.4,70*D)
+        if D>=.85: snare+=[(z+(i*.25)*.625,(.5 if i in(0,6,12) else .16)*D*(1+.5*(i/16)*(k%4==3))) for i in range(16)]; [n('taiko',52,t+3+.25*i,.25,64+10*i) for i in range(4)] if k%4==3 else None
+        if D>=1 and k%4==0: crash.append((z,.8))
+    if K is Z and not last: n('bell',c[0]+12,t,4,92); [n('harp',m+24,t+.25*i,1.5,66) for i,m in enumerate(c+tuple(x+12 for x in c))]
+# first ten seconds: one piano note, one idea
+for m,x in((69,0),(76,1.5),(72,2),(81,4),(76,5.5),(79,6),(76,8),(74,10),(72,12)): n('pno',m,x+.4,3.5,74,0); n('glk',m+12,x+.4,2,34,0)
+n('pno',33,.4,8,80); n('pno',45,.4,8,70); boom.append((.25,.8))
+# logo: every page, letter and slogan word has its own note, then the full orchestra (seconds from 229.5)
+q=lambda s:(229.5+s)/.625
+[n('trem',m,q(.1),5,58,0) for m in(55,60,64)]; [n('choir',m,q(.1),5.3,64,0) for m in(48,55,60,64)]
+for i,m in enumerate((67,72,76,79)): n('horn',m-12,q(.52+.375*i),1.2,96,0); n('bell',m,q(.52+.375*i),2,74,0); n('harp',m,q(.52+.375*i),2,96,0); boom.append((230.02+.375*i,.35))
+for i,m in enumerate((72,74,76,79,81,83,84,88,91)): n('harp',m,q(2.28+.09*i),1.5,82+3*i,0); n('glk',m,q(2.28+.09*i),1,60,0)
+swell.append((234.5,1.1))
+for s,c,lo in((3.5,(60,65,69,72),41),(4.25,(59,62,67,74),43),(5.0,(60,64,67,72,76),36)):
+    e=s==5; d=7.2 if e else 1.1
+    for m in c: [n(i,m+o,q(s),d,v,0) for i,o,v in(('horn',-12,112),('tbn',-12,100),('choir',0,116),('tpt',0,96 if m>62 else 0),('slow',0,104),('vln',12,100))]
+    [n(i,lo+o,q(s),d,110,0) for i,o in(('cb',0),('tuba',0),('vlc',12),('slow',0))]; n('timp',lo if lo>36 else 48,q(s),1.5,118,0); n('taiko',40,q(s),1,120,0); n('bell',c[-1],q(s),4,104,0); boom.append((229.5+s,1.5 if e else .9)); crash.append((229.5+s,1.1 if e else .5))
+[n('timp',48-12*(i%2==9),q(5.05+.09*i),.15,30+i*1.6,0) for i in range(24)]
+# ---------------- render + hall ----------------
+rng=np.random.default_rng(5); tt=lambda d:np.arange(int(d*SR))/SR
+def band(x,a,b): X=np.fft.rfft(x); f=np.fft.rfftfreq(len(x),1/SR); return np.fft.irfft(X/(1+(f/b)**4)*(f/a)**2/(1+(f/a)**2),len(x))
+def rd(k,tmp):
+    p=f'{tmp}/{k}.wav'; mid=p[:-4]+'.mid'; import mido; s=S[k]; f=mido.MidiFile(ticks_per_beat=480); t=mido.MidiTrack(); f.tracks.append(t); t.append(mido.MetaMessage('set_tempo',tempo=mido.bpm2tempo(96))); c=0
+    for b,_,m in sorted(s.ev,key=lambda e:(e[0],e[1])): u=int(b*480); t.append(m.copy(time=max(0,u-c))); c=max(c,u)
+    f.save(mid); subprocess.run(['fluidsynth','-ni','-q','-R','0','-C','0','-g','.5','-r',str(SR),'-F',p,SF,mid],check=True,stdout=subprocess.DEVNULL)
+    x=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',p,'-f','f32le','-ac','2','-ar',str(SR),'-'],capture_output=True,check=True).stdout,np.float32).reshape(-1,2); o=np.zeros((N,2),np.float32); m=min(N,len(x)); o[:m]=x[:m]; return k,o
+dry=np.zeros((N,2)); wet=np.zeros((N,2))
+with tempfile.TemporaryDirectory() as tmp, ThreadPoolExecutor(4) as ex:
+    for k,x in ex.map(lambda k:rd(k,tmp),S): g=INS[k]; dry+=x*g[2]; wet+=x*g[2]*g[3]
+def add(x,t,g,s=.6,w=1.):
+    i=int(t*SR); 
+    if i<0: x=x[-i:]; i=0
+    x=x[:N-i]; X=x if x.ndim==2 else np.stack([x,x],1); dry[i:i+len(X)]+=X*g*w; wet[i:i+len(X)]+=X*g*s
+t=tt(2.2); BM=np.sin(2*np.pi*(38*t+34*(1-np.exp(-t*14))/14*2.2))*np.exp(-t*2.6)+band(rng.standard_normal(len(t)),60,420)*np.exp(-t*16)*.9
+t=tt(4.5); CR=np.stack([band(rng.standard_normal(len(t)),3200,15000)*(np.exp(-t*1.5)*.7+np.exp(-t*12)) for _ in(0,1)],1)
+t=tt(2.4); SW=np.stack([band(rng.standard_normal(len(t)),2200,14000)*(t/2.4)**3.2 for _ in(0,1)],1)
+t=tt(.35); SN=band(rng.standard_normal(len(t)),900,7500)*np.exp(-t*22)+np.sin(2*np.pi*185*t)*np.exp(-t*30)*.5
+for a,g in boom: add(BM,a,.27*g,.3)
+for a,g in crash: add(CR,a,.085*g,.5)
+for a,g in swell: add(SW,a-2.4,.07*g,.5)
+for a,g in snare: add(SN,a,.075*g,.6)
+t=tt(3.6); L=N+len(t); early=lambda c:sum(np.roll(np.eye(1,len(t),0)[0],int(SR*d))*g for d,g in((.019+c*.004,.5),(.031-c*.003,.42),(.047+c*.005,.33),(.068,.25)))
+out=dry.copy()
+for c in(0,1):
+    ir=band(rng.standard_normal(len(t)),180,5200)*np.exp(-t*2.3)*np.minimum(1,t/.03); ir=ir/np.sqrt((ir**2).sum())+early(c)*.35
+    out[:,c]+=.62*np.fft.irfft(np.fft.rfft(wet[:,c]*.8+wet[:,1-c]*.2,L)*np.fft.rfft(ir,L),L)[:N]
+def eq(x): # clear the crowded middle, more floor and more air
+    X=np.fft.rfft(x); f=np.fft.rfftfreq(len(x),1/SR)+1; db=-4*np.exp(-(np.log2(f/650)/.75)**2)+2.5*np.exp(-(np.log2(f/85)/.7)**2)+4.5/(1+(4200/f)**2); return np.fft.irfft(X*10**(db/20),len(x))
+for c in(0,1): out[:,c]=eq(band(out[:,c],28,17000))
+# glue: slow level rider, then a soft ceiling
+e=np.sqrt(np.convolve((out**2).mean(1)[::441],np.hanning(150)/np.hanning(150).sum(),'same')); e=np.interp(np.arange(N),np.arange(len(e))*441,e); ref=np.percentile(e,80); out*=((np.maximum(e,ref*.12)/ref)**-.3)[:,None]
+out/=np.percentile(np.abs(out),99.9); out=np.tanh(out*.95)*.88; out*=np.clip((240.2-np.arange(N)/SR)/1.6,0,1)[:,None]
+with wave.open(sys.argv[1],'wb') as o: o.setnchannels(2);o.setsampwidth(2);o.setframerate(SR);o.writeframes((out*32000).astype('<i2').tobytes())
+print('stems',len(S),'peak',abs(out).max().round(2),'rms per 10 s',[round(20*np.log10(np.sqrt((out[i*SR:(i+10)*SR]**2).mean())+1e-9),1) for i in range(0,240,10)])
