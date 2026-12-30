@@ -139,6 +139,6 @@ room=np.stack([np.fft.irfft(np.fft.rfft(send[:,i]*.5+vo*.10,L)*np.fft.rfft(ir[:,
 mix=mus*((1-.68*E)*(1-.25*F_))[:,None]+fx*.42*(1-.55*E)[:,None]+vo[:,None]+room*.5
 mix*=.82/np.percentile(np.abs(mix),99.95); mix=np.where(np.abs(mix)>.8,np.sign(mix)*(.8+.17*np.tanh((np.abs(mix)-.8)/.17)),mix)
 tt=np.arange(N)/SR; mix*=(np.minimum(1,tt/.4)*np.clip((239.9-tt)/1.6,0,1))[:,None]
-with wave.open(sys.argv[2],'wb') as o: o.setnchannels(2);o.setsampwidth(2);o.setframerate(SR);o.writeframes((mix*32000).astype('<i2').tobytes())
+with wave.open(sys.argv[2],'wb') as o: o.setnchannels(2);o.setsampwidth(2);o.setframerate(SR);o.writeframes((mix*24800).astype('<i2').tobytes())
 v=E>.5; db=lambda x:round(20*np.log10(np.sqrt((x**2).mean())+1e-9),1)
 print('peak',round(abs(mix).max(),3),'| voice vs bed while speaking: %.1f dB'%(db(vo[v])-db((mix-vo[:,None]*(mix.std()/max(mix.std(),1e-9)))[v].mean(1)*0+(mus*((1-.68*E)*(1-.25*F_))[:,None]+fx*.42*(1-.55*E)[:,None])[v].mean(1))),'| level',db(mix))
