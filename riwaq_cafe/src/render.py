@@ -12,6 +12,26 @@ elif sys.argv[4]=='logo':  # logo k of n: the closing scene alone, the building 
 elif sys.argv[4]=='final':  # final: worker k of n over every 3D segment
     st,k=int(sys.argv[5]),int(sys.argv[6])
     fr=[f for a,b in ((0,10.2),(35.8,48.2),(56.8,100.2),(105.8,164.9),(167,177.5)) for f in range(int(a*FPS),int(b*FPS))][k::st]
+elif sys.argv[4]=='patch': # patch FRAMES OUT k n | patch FRAMES OUT list f f plan_E4 ..: only the picture area around the two logos is rendered and laid into finished frames
+    import cv2
+    SRC_,mode=sys.argv[5],sys.argv[6]
+    todo=sys.argv[7:] if mode=='list' else [f for a,b in((82,100.2),(105.8,164.9)) for f in range(int(a*FPS),int(b*FPS))][int(mode)::int(sys.argv[7])]
+    from patch import lay,area as ar_; area=lambda:ar_(S,co,((WALLBOOK,.16,6.8),(msign.BOOK,.26,-.75)))
+    os.makedirs(OUT,exist_ok=True)
+    for f in todo:
+        nm=str(f) if str(f).startswith('plan') else '%05d'%int(f); src=os.path.join(SRC_,nm+'.jpg'); dst=os.path.join(OUT,nm+'.jpg')
+        if os.path.exists(dst) or not os.path.exists(src): continue
+        s=time.time(); S.cycles.samples=SP
+        if nm.startswith('plan'): n=nm[5:]; apply(PLAN[n][0]); [setattr(q,'hide_render',True) for q in tree(fac)+tree(tr)] if n=='B5' else 0; plancam(n,.5)
+        else:
+            t=int(f)/FPS
+            if not camset(t): continue
+            apply(t); S.cycles.seed=int(f)%7
+        A_=area()
+        if not A_: continue
+        im=lay(S,cv2.imread(src),A_,os.path.join(OUT,'_%s'%nm))
+        cv2.imwrite(dst,im,[cv2.IMWRITE_JPEG_QUALITY,96]); print('F',nm,round(time.time()-s,2),[tuple(round(v,2) for v in q) for q in A_],flush=True)
+    print('PATCHED'); sys.exit()
 SFXF=os.path.join(OUT,'..','sfx.json'); import json; json.dump(sorted([list(x) for x in SFX]),open(SFXF,'w'))
 if sys.argv[4]=='plan': # plan CODE...: one clean wide still per inserted plan shot (the push-in is done by assemble), and where each box lands
     from bpy_extras.object_utils import world_to_camera_view as wv

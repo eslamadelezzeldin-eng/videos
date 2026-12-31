@@ -202,7 +202,10 @@ if MASK: [COL.objects.unlink(o) for o in tree(site)+[c_ for e in CARS for c_ in 
 for f in ([int(x) for x in AV[4:]] if AV[3]=='still' else range(int(AV[3]),350,int(AV[4]))):
     p=os.path.join(OUT,('m%05d.png' if MASK else '%05d.jpg')%f)
     if AV[3]!='still' and os.path.exists(p): continue
-    s_=time.time(); pose(f); S.cycles.seed=f%7; S.render.filepath=p
+    s_=time.time(); pose(f)
+    if os.environ.get('PATCH'): # PATCH=dir of finished frames: only the signs are rendered again
+        import cv2; from patch import lay,area; S.cycles.samples=SP; S.cycles.seed=f%7; im=lay(S,cv2.imread(os.environ['PATCH']+'/%05d.jpg'%f),area(S,co,((WALLBOOK,.16,6.8),(msign.BOOK,.26,-.75))),p[:-4]); cv2.imwrite(p,im,[cv2.IMWRITE_JPEG_QUALITY,96]); print('F',f,round(time.time()-s_,1),flush=True); continue
+    S.cycles.seed=f%7; S.render.filepath=p
     if MASK: VL.material_override=OV; vs.view_transform='Raw'; vs.look='None'; vs.exposure=0; bg.inputs[1].default_value=0; S.cycles.samples=3; S.cycles.use_denoising=False; S.render.image_settings.file_format='PNG'
     else: S.cycles.samples=SP; S.render.image_settings.file_format='JPEG'
     bpy.ops.render.render(write_still=True); print('F',f,round(time.time()-s_,1),flush=True)

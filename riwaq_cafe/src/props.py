@@ -158,17 +158,20 @@ def truck(loc,parent=None):
         for y in(-.8,.8): cyl(.32,.2,(x,y+.1,.32),BLACK,(P/2,0,0),g,seg=24); cyl(.16,.21,(x,y+.105,.32),STEEL,(P/2,0,0),g)
     text('FURNITURE',(-.6,-.86,1.5),.36,NAVY,parent=g,ext=.004); return g
 def book_logo(loc,s,m1,m2,parent=None,ext=.03):
-    """open book, layered pages, in xz plane facing -y; returns the page objects"""
-    g=empty(loc,0,parent); g.scale=(s,)*3; parts=[]
+    """the brand book of the reference picture (logo2d.py), in the xz plane facing -y: pages in m1, a line of light on every page edge in m2; returns the pages, front one first, left and right"""
+    from logo2d import PG,curve
+    g=empty(loc,0,parent); g.scale=(s,)*3; parts=[]; k=1.86/565
     for lay in range(4):
+        a,b=PG[3-lay]; A,B=curve(a,8),curve(b,8); y=-.022*(3-lay)
         for sd in(-1,1):
-            N=14; L=1.0-.04*lay; dx=.0; h=.34-.045*lay; base=.02+.115*lay; v=[];f=[]
-            top=lambda u:base+.36+(.34-.03*lay)*math.sin(u*P*.62)*.75-.10*u*lay*.6
-            for j in range(N+1):
-                u=j/N; x=sd*(.03+u*L*(.95-.13*lay)); zt=.62-.16*lay*0+ .0
-                a=.20*math.sin(u*P*.9)+.10*lay*u*1.4-.05*lay+.12*lay
-                v+=[(x,0,a+(0 if lay==0 else .035)),(x,0,a+.115)]
-                if j: b=2*j; f.append((b-2,b,b+1,b-1))
-            me=bpy.data.meshes.new('pg'); me.from_pydata(v,[],f); me.materials.append(m1 if lay%2==0 else m2)
-            o=ob('pg',me,(0,0,0),parent=g); md=o.modifiers.new('s','SOLIDIFY'); md.thickness=ext/ s if s<1 else ext; md.offset=0; parts.append(o)
+            f=lambda q:[(sd*(x-796)*k,(352-z)*k) for x,z in q]; pa,pb=f(A),f(B); out=pa+pb; n=len(out); th=max(.012,ext/s*.5)
+            v=[(x,y,z) for x,z in out]+[(x,y+th,z) for x,z in out]; fc=[tuple(range(n)),tuple(range(2*n-1,n-1,-1))]+[(i,(i+1)%n,n+(i+1)%n,n+i) for i in range(n)]; mi=[0]*len(fc)
+            def line(p,w):
+                p=[Vector((x,0,z)) for x,z in p]; n0=len(v)
+                for i,q in enumerate(p):
+                    d=(p[min(i+1,len(p)-1)]-p[max(i-1,0)]).normalized(); c=Vector((-d.z,0,d.x))*w/2
+                    for e in(c,-c): v.append((q.x+e.x,y-.010,q.z+e.z))
+                for i in range(len(p)-1): fc.append((n0+2*i,n0+2*i+1,n0+2*i+3,n0+2*i+2)); mi.append(1)
+            line(pa,8.5*k); line([pa[-1]]+pb,3.4*k)
+            me=bpy.data.meshes.new('pg'); me.from_pydata(v,[],fc); me.materials.append(m1); me.materials.append(m2); me.polygons.foreach_set('material_index',mi); me.update(); parts.append(ob('pg',me,(0,0,0),parent=g))
     return g,parts

@@ -3,7 +3,7 @@ from lib import *
 from props import book_logo
 import numpy as np
 X0,XW,ZH=-.12,10.24,2.3          # area covered by the halo map (x from X0, height from the fascia base)
-POWER=[]                         # (socket, day strength) driven by power()
+BOOK=[]; POWER=[]                         # (socket, day strength) driven by power()
 def lit(name,c,e):
     m=mat(name,c,.4,emit=e); POWER.append((next(n for n in m.node_tree.nodes if n.type=='BSDF_PRINCIPLED').inputs['Emission Strength'],e)); return m
 def raster(objs,root,z0,R=100):
@@ -36,9 +36,9 @@ def build(g,W):
     glow=[text('Riwaq Café',(6.42,-.50,z0+1.17),1.34,LET,parent=g,ext=.045)]
     SLO=lit('sgs','#ffb84a',1.9)
     for s,x in(('Study.',4.50),('Work.',6.13),('Connect.',8.10)): text(s,(x,-.47,z0+.29),.42,SLO,parent=g,ext=.02)
-    _,pg=book_logo(((C0+C1)/2,-.70,z0+.66),.82,LET,AMB,g,.07)
+    _,pg=book_logo(((C0+C1)/2,-.70,z0+.66),.82,lit('sgp','#174fb4',.62),lit('sge','#ffd48a',3.0),g,.07); BOOK.extend(pg)
     def rgb(a,near,far,k): return sum(k_*blur(a,s)[...,None]*np.array(srgb(c)[:3]) for s,c,k_ in((5,near,k),(14,near,k*.9),(34,far,k*.9)))
-    im=rgb(raster(glow,g,z0),'#fff0d2','#ff9a2e',.75)+rgb(raster(pg,g,z0),'#cfe2ff','#2f78ff',.8); im=np.clip(im,0,1)
+    im=rgb(raster(glow,g,z0),'#fff0d2','#ff9a2e',.75)+rgb(raster(pg,g,z0),'#ffdca0','#ff9428',.62); im=np.clip(im,0,1)
     I=bpy.data.images.new('halo',im.shape[1],im.shape[0],float_buffer=True); px=np.ones(im.shape[:2]+(4,),np.float32); px[...,:3]=im; I.colorspace_settings.name='Linear Rec.709'; I.pixels.foreach_set(px.ravel()); I.update(); I.pack()
     RIB=halo_mat('sgrib','#1a2230',I,g,z0,1.5); CUB=halo_mat('sgcub','#0f1c3a',I,g,z0,1.5)
     box((10.7,.14,H),(5,-.26,z0),D,parent=g,origin='b',bev=.01)

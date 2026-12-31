@@ -247,7 +247,7 @@ for a in((3.42,.03,.03,0,2.47),(.03,.03,2.5,-1.7,1.23),(.03,.03,2.5,1.7,1.23)): 
 add(fw,'growz',F+9.6,.7,None,'whoosh',.3)
 for s in(-1,1):
     for i in range(7): o=box((.05,.07,2.5),(4.55+s*(1.83+.11*i),6.87,Z),WOODD,parent=site,origin='b',bev=0); add(o,'growz',F+9.9+.07*i,.4,None,'tick',.25)
-o,pg=book_logo((4.55,6.84,1.72),.7,LOGOB,LOGON,site,.04); add(o,'pop',F+10.2,.5,None,'ding',.4)
+o,pg=book_logo((4.55,6.84,1.72),.7,mat('logop','#1c4f9e',.4,emit=.35),mat('logoe','#ffd08a',.4,emit=2.2),site,.04); WALLBOOK=pg; add(o,'pop',F+10.2,.5,None,'ding',.4)
 o=text('Riwaq Café',(4.55,6.82,1.4),.46,LOGON,parent=site); add(o,'pop',F+10.4,.5); o=text('Study · Work · Connect',(4.55,6.82,1.03),.21,LOGOB,font='pop5i',parent=site); add(o,'pop',F+10.6,.5)
 # ceiling comes down, hides MEP, then is cut away for the view
 ceil=empty((0,0,0),0,site); alive(ceil,F+11.0,F+13.6)
