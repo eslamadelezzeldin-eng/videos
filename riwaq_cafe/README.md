@@ -17,6 +17,6 @@
 | `src/patch.py` | renders only the area around the logos into finished frames |
 | `src/finale.py`, `logo_cam.py` | earlier light show closing, not used |
 
-Film order (5:01): opening 10 s, story up to 1:10, cost baseline and risk register 47.5 s, rest of the story, closing.
+Film order (5:01): opening 10 s, story up to 1:10, cost baseline and risk register 47.5 s, rest of the story, night city closing 14.6 s.
 
 Needs: `pip install bpy numpy`, Playwright, ffmpeg, `@fontsource/{poppins,cairo}` (path in `FONTS`).
