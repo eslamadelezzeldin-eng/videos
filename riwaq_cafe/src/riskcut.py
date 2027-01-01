@@ -14,7 +14,7 @@ def src(t): return next((f for k,f in FS if t<k[-1][0]-1e-6 and (k is SETS[-1] o
 _T=np.arange(0,40.2,1/48); _S=np.array([src(t) for t in _T])
 def cut(s): return float(_T[abs(_S-s).argmin()]) # second of the cut that shows second s of riskshow.py
 # (start, end) in the recording, second of the cut
-VOICE=[(.15,6.62,.3),(8.17,11.02,7.2),(31.05,33.72,15.25),(49.42,54.98,23.15),(66.17,69.12,31.25),(83.55,89.22,39.1)]
+VOICE=[(.15,6.62,.3),(8.17,11.02,7.2),(30.92,33.72,15.12),(49.42,54.98,23.15),(66.17,69.12,31.25),(83.55,89.22,39.1)]
 if __name__=='__main__':
     if sys.argv[1]=='frames':
         R,O,N=os.path.abspath(sys.argv[2]),sys.argv[3],int(sys.argv[4]); os.makedirs(O,exist_ok=True); last=max(int(f[:5]) for f in os.listdir(R) if f[:5].isdigit() and not os.path.islink(R+'/'+f))
