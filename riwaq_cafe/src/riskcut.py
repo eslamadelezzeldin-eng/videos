@@ -1,8 +1,8 @@
 # the short cut of the risk part: the sets of riskshow.py retimed, the narration says only the four names, then the table.
 # python riskcut.py frames RENDERED OUT N | python riskcut.py voice IN.wav OUT.wav
 import numpy as np,sys,os
-# (second of the cut, second of riskshow.py): the actions run a little faster, the holds are skipped through
-SETS=[[(0,0),(7.,6.0),(10.6,12.),(11.8,18.),(15.,23.5)],[(15.,23.6),(19.1,29.6),(19.8,32.7),(23.,37.35)],[(23.,37.45),(26.7,42.5),(27.5,45.3),(31.,49.85)],[(31.,49.95),(34.2,54.),(35.,57.35),(39.,62.4),(40.2,63.45)]]
+# (second of the cut, second of riskshow.py): each set stops before its answer: only the risk is shown, the answers are in the table
+SETS=[[(0,0),(7.,6.0),(11.8,12.),(15.,16.6)],[(15.,23.6),(23.,31.4)],[(23.,37.45),(31.,44.7)],[(31.,49.95),(39.,56.5),(40.2,56.65)]]
 def sm(k): # monotone cubic through the knots
     x,y=np.array(k,float).T; h=np.diff(x); d=np.diff(y)/h; m=np.r_[d[0],[0 if a*b<=0 else 2*a*b/(a+b) for a,b in zip(d,d[1:])],d[-1]]
     def f(t):
@@ -12,7 +12,7 @@ def sm(k): # monotone cubic through the knots
 FS=[(k,sm(k)) for k in SETS]
 def src(t): return next((f for k,f in FS if t<k[-1][0]-1e-6 and (k is SETS[-1] or t<k[-1][0]-1e-6)),FS[-1][1])(t)
 _T=np.arange(0,40.2,1/48); _S=np.array([src(t) for t in _T])
-def cut(s): return float(_T[abs(_S-s).argmin()]) # second of the cut that shows second s of riskshow.py
+def cut(s): i=abs(_S-s).argmin(); return float(_T[i]) if abs(_S[i]-s)<.1 else None # second of the cut that shows second s of riskshow.py, None if it is left out
 # (start, end) in the recording, second of the cut
 VOICE=[(.15,6.62,.3),(8.17,11.02,7.2),(30.92,33.72,15.12),(49.42,54.98,23.15),(66.17,69.12,31.25),(83.55,89.22,39.1)]
 if __name__=='__main__':

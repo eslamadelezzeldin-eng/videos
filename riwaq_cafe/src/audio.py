@@ -154,8 +154,8 @@ R3+=[(38.2,'pop',.5,-.3)]+[(40.4+.17*i,'tick',.5,.4) for i in range(9)]+[(40.5+.
 R3+=[(51.0,'whoosh',.4,.3),(52.0,'thud',1.1,.3),(53.2,'switch',.5,0),(53.6,'thud',.9,.5),(57.6,'rise',.35,0),(58.2,'whoosh',.5,-.5)]+[(59.25+.08*i,'tick',.35,-.5+.1*i) for i in range(10)]+[(59.9,'thud',.5,.2),(60.1,'pop',.45,-.4),(60.3,'pop',.45,.3),(60.45,'switch',.7,0),(60.6,'burst',.5,0),(60.8,'cheer',.4,0)]
 _n=len(R3); R3+=[(62.5,'whoosh',.9,0),(63.35,'thud',.7,0),(64.65,'tick',.45,-.5),(65.1,'tick',.45,-.2),(65.77,'tick',.45,.3),(66.47,'ding',.4,.5)]; _W|={q[0] for q in R3[_n:]}
 if os.environ.get('RISK')=='cut': # the short cut (riskcut.py): the sounds of the sets move with their pictures, new ones for the names and the table
-    import riskcut; R3=[(riskcut.cut(t),k,g,p) for t,k,g,p in (q for q in R3 if q[0] not in _W)]
-    for a,e,f in((7.2,14.35,11.95),(15.25,22.35,19.75),(23.15,30.35,27.6),(31.25,38.2,35.1)): R3+=[(a-.1,'whoosh',.45,-.3),(a+.5,'pop',.45,-.3),(f,'ding',.35,-.3),(e,'whoosh',.35,0),(e+.45,'pop',.5,0)]
+    import riskcut; R3=[(c,k,g,p) for t,k,g,p in R3 if t not in _W and (c:=riskcut.cut(t)) is not None]
+    for a,e in((7.2,14.35),(15.25,22.35),(23.15,30.35),(31.25,38.2)): R3+=[(a-.1,'whoosh',.45,-.3),(a+.5,'pop',.45,-.3),(e,'whoosh',.35,0),(e+.45,'pop',.5,0)]
     R3+=[(c-.18,'whoosh',.9,0) for c in(15,23,31)]+[(38.85,'whoosh',.9,0),(39.65,'thud',.7,0)]+[(t,'tick',.5,p) for t,p in((41.8,-.5),(42.3,-.2),(42.6,0),(43.0,.3))]+[(43.8,'ding',.45,.5)]
 R3=[(Z+t,k,g,p) for t,k,g,p in R3 if g]
 for t0,k,g,p in TE\
