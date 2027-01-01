@@ -1,0 +1,49 @@
+<!doctype html><meta charset="utf8"><style id="fonts"></style><style>
+*{box-sizing:border-box;margin:0}html,body{width:1920px;height:1080px;overflow:hidden;background:transparent;font-family:P,sans-serif;color:#fff}
+.a{position:absolute}.k{color:#ffc24d;font-size:26px;font-weight:600;letter-spacing:3px}.h{font-weight:700;letter-spacing:-1px}
+.box{position:absolute;background:#fffdf7;color:#14264d;overflow:hidden;display:flex;flex-direction:column;justify-content:center;transform-origin:0 0}
+.lb{font-weight:700;color:#2f6db5;white-space:nowrap}
+</style><body><div id="root"></div><script>
+// boxes of the risk table over risks3d.py: every box appears beside the 3D scene, flies into its row, the finished table fills the screen. seek(t): t = seconds of the risk part
+const $=(h,p)=>{const d=document.createElement('div');d.innerHTML=h.trim();const e=d.firstChild;(p||root).appendChild(e);return e};
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),eo=x=>1-Math.pow(1-cl(x),3),io=x=>{x=cl(x);return x*x*x*(x*(6*x-15)+10)},bk=x=>{x=cl(x);return 1+2.4*Math.pow(x-1,3)+1.4*Math.pow(x-1,2)},mx=(a,b,k)=>a+(b-a)*k;
+const F=[],vis=(e,o)=>{e.style.display=o>.003?'':'none';e.style.opacity=o};
+const RISK=[2.2,8.3,13,17],FIX=[5.5,10.7,15.1,18.8],NEXT=[8.3,13,17,20.7],GROW=[20.75,21.75];
+const R=[['Slow ramp-up and strong competition','Fewer customers than planned','Year-1 revenue 20% lower, about EGP 1.2M less profit',3,5,15,'Pre-sell memberships, university partnerships, opening offers','EGP 80,000'],['One supplier with a long lead time','Equipment arrives 4 weeks late','Soft opening delayed 4 weeks, about EGP 400,000',3,4,12,'Order in week 5, penalty clause, backup supplier, weekly follow-up','EGP 200,000'],['Exchange rate changes before the order','Imported equipment costs 30% more','Setup cost up by about EGP 345,000',3,4,12,'Fix the price in the contract, pay a deposit in week 5, list local alternatives','EGP 40,000'],['One contractor handles all finishing works','Finishing contractor stops work','Soft opening delayed 4 weeks, about EGP 400,000',3,4,12,'Pay by completed stage, penalty clause, standby contractor, weekly checks','EGP 80,000']];
+// the table in its full-screen size; docked it is the same table at SC, in the lower left corner
+const CW=[84,285,265,310,138,108,96,374,188],W=CW.reduce((a,b)=>a+b),CX=CW.map((_,i)=>CW.slice(0,i).reduce((a,b)=>a+b,0)),HH=108,RH=186,TX=(1920-W)/2,TY=196,SC=.5,DX=46,DYB=1040;
+const rows=t=>{let n=0;for(let j=0;j<4;j++)n+=io((t-NEXT[j]+.72)/.45);return n}; // room opens before the boxes land
+function T(t){const g=io((t-GROW[0])/(GROW[1]-GROW[0])),h=(HH+RH*rows(t))*SC;return{s:mx(SC,1,g),x:mx(DX,TX,g),y:mx(DYB-h,TY,g),g}}
+const cell=(j,i,t)=>{const q=T(t);return{x:q.x+CX[i]*q.s,y:q.y+(HH+RH*j)*q.s,w:CW[i]*q.s,h:RH*q.s,s:q.s}};
+// end: dark glass behind the big table, and the title
+const sh=$('<div class="a" style="inset:0;background:radial-gradient(circle at 50% 40%,#14306af2,#081430f7)"></div>');F.push(t=>vis(sh,io((t-GROW[0])/.9)));
+const lf=$('<div class="a" style="left:0;top:0;width:1150px;height:1080px;background:linear-gradient(90deg,#071229d0,#07122900)"></div>');F.push(t=>vis(lf,eo((t-1.9)/.6)*(1-io((t-GROW[0])/.9))));
+const t0=$('<div class="a" style="left:90px;top:80px"><div class="k">8 · RISK REGISTER</div><div class="h" style="font-size:76px;line-height:1.12;margin-top:8px">What could go wrong,<br>and the plan for it</div></div>');F.push(t=>{const i=eo((t-.15)/.6),o=io((t-1.85)/.35);vis(t0,i*(1-o));t0.style.transform=`translateX(${-60*(1-i)}px)`});
+const t1=$('<div class="a" style="left:57px;top:50px"><div class="k">8 · RISK REGISTER</div><div class="h" style="font-size:58px">Four major risks, each with a plan</div></div>');F.push(t=>{const i=eo((t-GROW[0]-.55)/.6);vis(t1,i);t1.style.transform=`translateY(${-30*(1-i)}px)`});
+// table head
+const hd=$('<div class="a" style="left:0;top:0;transform-origin:0 0"></div>');const D='background:#1e3a5f;color:#fff',S='background:#c9d9ef;color:#1e3a5f';
+const hb=(i,n,y,h,s,x)=>$(`<div class="a" style="left:${CX[i]}px;top:${y}px;width:${CW.slice(i,i+n).reduce((a,b)=>a+b,0)}px;height:${h}px;${s};border:1px solid #9fb6d6;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:700;font-size:24px">${x}</div>`,hd);
+hb(0,1,0,HH,D,'Risk ID');hb(1,3,0,54,D,'Description');['Cause','Event','Effect'].forEach((x,i)=>hb(1+i,1,54,54,S,x));['Likelihood','Impact','Rate','Mitigation Plan','Risk Budget'].forEach((x,i)=>hb(4+i,1,0,HH,D,x));
+F.push(t=>{const q=T(t);vis(hd,eo((t-NEXT[0]+1.15)/.45));hd.style.transform=`translate(${q.x}px,${q.y}px) scale(${q.s})`});
+// big boxes: [column, label, x, y, w, h, font size, when]
+const L=[[1,'CAUSE',70,222,440,148,29],[3,'EFFECT',530,222,440,148,29],[4,'LIKELIHOOD',70,390,186,148,62],[5,'IMPACT',312,390,186,148,62],[6,'RATE',554,390,186,148,62],[7,'RESPONSE',70,558,646,136,26],[8,'RISK BUDGET',730,558,240,136,34]];
+R.forEach((r,j)=>{const a=RISK[j],f=FIX[j],n=NEXT[j],d=f-a,fly=n-.78;const when={0:a,2:a+.05,1:a+.16*d+.12,3:a+.36*d+.1,4:a+.58*d,5:a+.68*d,6:a+.8*d,7:f+.1,8:f+.55};
+ const nm=$(`<div class="a" style="left:70px;top:56px;width:1100px;white-space:nowrap"><div class="k" style="color:#ff8d82">RISK ${j+1}</div><div class="h" style="font-size:50px;line-height:1.14;margin-top:6px">${r[1]}</div></div>`);
+ F.push(t=>{const i=eo((t-when[2])/.45),o=io((t-fly)/.3);vis(nm,i*(1-o));nm.style.transform=`translateX(${-70*(1-i)}px)`});
+ const xs=[$(`<div class="a h" style="left:256px;top:432px;width:56px;text-align:center;font-size:46px;line-height:60px">×</div>`),$(`<div class="a h" style="left:498px;top:432px;width:56px;text-align:center;font-size:46px;line-height:60px">=</div>`)];F.push(t=>xs.forEach((e,i)=>vis(e,eo((t-when[5+i])/.3)*(1-io((t-fly)/.2)))));
+ // id and event have no big box: they grow out of the heading into the row
+ const ALL=[[0,'',70,60,90,44,0],[2,'',70,92,700,62,0],...L];
+ ALL.forEach(([c,lab,x,y,w,h,fs],q)=>{const num=[0,4,5,6].includes(c),ct=num||c==8,v=c==0?j+1:r[c-1],FS=num?46:c==8?27:25;
+  const gold=c==6;const e=$(`<div class="box"></div>`),l=$(`<div class="lb">${lab}</div>`,e),b=$(`<div style="font-weight:${ct?700:500};line-height:1.25;${c==8?'white-space:nowrap':''}">${v}</div>`,e);if(c==2)b.style.fontWeight=600;
+  F.push(t=>{const i=fs?bk((t-when[c])/.42):1,k=io((t-fly-.035*q)/.55),z=cell(j,c,t),on=fs?t>when[c]:t>fly;if(!on){vis(e,0);return}
+   vis(e,fs?cl((t-when[c])/.15):cl((t-fly)/.2));const s=mx(1,z.s,k); // laid out at table units × s
+   const X=mx(x,z.x,k),Y=mx(y,z.y,k)-70*Math.sin(Math.PI*k)*(k<1?1:0),ww=mx(w,z.w,k)/s,hh=mx(h,z.h,k)/s;
+   e.style.width=ww+'px';e.style.height=hh+'px';e.style.transform=`translate(${X+w*(1-i)/2*(1-k)}px,${Y+h*(1-i)/2*(1-k)}px) scale(${s*mx(i,1,k)})`;
+   e.style.borderRadius=mx(18,0,k)+'px';e.style.padding=`0 ${mx(24,14,k)}px`;e.style.border=`${mx(0,1,k)}px solid #c9d9ef`;e.style.boxShadow=k<1?`0 ${14*(1-k)}px ${40*(1-k)}px rgba(0,0,0,.45)`:'none';e.style.zIndex=k>0&&k<1?5:1;
+   l.style.fontSize=mx(20,.01,cl(k*1.6))+'px';l.style.opacity=1-cl(k*2);l.style.letterSpacing='1.5px';b.style.fontSize=mx(fs||FS,FS,k)+'px';e.style.textAlign=ct?'center':'left';e.style.alignItems=ct?'center':'stretch';
+   if(gold){const u=cl(k*2);e.style.background=k<.5?'#ffc24d':'#fffdf7';b.style.background=k<.5?'':'#ffc24d';b.style.borderRadius='16px';b.style.padding=k<.5?'0':'2px 16px'}
+   if(c==7||c==8){e.style.background=k<.6?'#e4f7ec':'#fffdf7';l.style.color='#16855a'}
+   if(c==8){const p=cl(1-Math.abs(t-22.3-.16*j)/.28);if(p>0){e.style.background=`rgb(255,${253-35*p},${247-130*p})`}}
+  })})});
+window.seek=t=>F.forEach(f=>f(t));
+</script>

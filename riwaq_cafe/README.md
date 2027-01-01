@@ -13,6 +13,7 @@
 | `src/assemble.sh` | composite of the story part |
 | `src/intro.py`, `segment.sh` | the 10 s opening (`a` is the one used; `b`, `c`, `teaser.py`, `cloud.py`, `book.py` are the alternatives) |
 | `src/city.py`, `nightfx.py`, `fx.py` | the closing: night city and the fireworks that draw the logo (`CLOSE=city` for its sounds in `audio.py`) |
+| `src/risks3d.py`, `risks3d.html`, `risks3d.js` | proposal for the risk part: four 3D scenes, text boxes that build the risk table, full-screen table at the end |
 | `src/logo2d.py` | the brand book, drawn after the reference picture |
 | `src/patch.py` | renders only the area around the logos into finished frames |
 | `src/finale.py`, `logo_cam.py` | earlier light show closing, not used |

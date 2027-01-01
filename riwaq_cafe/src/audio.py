@@ -142,9 +142,14 @@ KIND=os.environ.get('INTRO','a'); TE={'a':[(1.22,'switch',.9,0),(1.35,'spark',.7
  'c':[(.15+.22*j,'tick',.35,.1*j-.5) for j in range(10)]+[(2.3,'whoosh',.7,0)]+[(2.95+.625*j,'whoosh',.45,(-.5,.5)[j%2]) for j in range(8)]+[(2.5+.625*j,'thud',.45,0) for j in range(8)]+[(2.5+.1*j,'tick',.3,.4) for j in range(50)]+[(7.75,'whoosh',.8,0)],
  'd':[(1.75,'whoosh',.7,.3),(2.0,'thud',.4,0)]+[(2.45+.17*j,'whoosh',.3,.6-.15*j) for j in range(9)]+[(4.75,'rise',.5,0),(4.8,'whoosh',.5,0),(7.05,'thud',.7,0),(8.1,'switch',.8,0),(8.2,'spark',.6,.3)],
  'e':[(.1,'whoosh',.35,-.6),(1.6,'whoosh',.35,.6),(3.1,'whoosh',.4,-.5),(4.4,'whoosh',.4,.5),(5.7,'whoosh',.5,-.4),(6.9,'whoosh',.5,.4)]+[(3.6+.11*j,'tick',.22,(j%7)/3-1) for j in range(36)]+[(8.1,'switch',.8,0),(8.2,'spark',.6,.3)]}[KIND]
+# the risk part (risks3d.py / risks3d.html): a pop per box, the fix switches on, boxes fly into the row, the table opens
+R3=[(C+23,'whoosh',.5,0)]
+for a,f,n in zip((2.2,8.3,13,17),(5.5,10.7,15.1,18.8),(8.3,13,17,20.7)):
+    d=f-a; R3+=[(C+23+t,k,g,p) for t,k,g,p in((a-.5,'whoosh',.45,.2),(a+.35,'thud',.45,.4),(a+.16*d+.12,'pop',.3,-.5),(a+.36*d+.1,'pop',.3,-.3),(a+.58*d,'tick',.4,-.5),(a+.68*d,'tick',.4,-.4),(a+.8*d,'pop',.4,-.3),(f+.1,'switch',.45,-.2),(f+.5,'ding',.35,.4),(n-.75,'whoosh',.5,-.5),(n-.05,'thud',.35,-.5))]
+R3+=[(C+23+20.75,'whoosh',.8,0),(C+23+21.7,'thud',.6,0),(C+23+22.3,'ding',.5,0)]
 for t0,k,g,p in TE\
  +[(C-.4,'whoosh',.7,0)]+[(C+1.6+4.2/29*j,'tick',.35,j/20-.7) for j in range(29)]+[(C+t,k,g,p) for t,k,g,p in((5.8,'whoosh',.45,0),(6.2,'pop',.4,0),(7.4,'ding',.4,.3),(11.4,'pop',.4,0),(12.6,'ding',.4,.3),(13.0,'whoosh',.35,0),(13.4,'pop',.35,0),(14.5,'ding',.35,.3),(17.0,'whoosh',.45,0),(19.3,'pop',.4,0),(20.7,'ding',.7,0),(22.8,'whoosh',.7,0))]\
- +[(C+23+t,k,g,0) for r in((2.2,2.9,3.5,4.6,5.4,5.6,5.8,6.6,20.6),(8.3,8.7,9.1,9.9,10.5,10.7,10.9,11.6,20.8),(13,13.3,13.6,14.2,14.7,14.9,15.1,15.6,21),(17,17.3,17.6,18.2,18.6,18.8,19,19.3,21.2)) for t,k,g in zip(r,('pop','tick','tick','pop','pop','pop','ding','tick','thud'),(.3,.3,.3,.22,.25,.25,.45,.3,.3))]+[(C+44.3,'ding',.5,0)]: put(fx,_c['v_'+k],t0,g*.5,p,.15)
+ +R3: put(fx,_c['v_'+k],t0,g*.5,p,.15)
 if os.environ.get('CLOSE')=='city': # sounds of city.py / nightfx.py: a district switches on per note, rockets, shells, crackle (seconds from the logo scene)
     G2=287.; d=lambda x,k:x*np.exp(-T(len(x)/SR)*k)
     shell=lambda:(lambda n_:np.sin(2*np.pi*(46*T(1.6)+26*(1-np.exp(-T(1.6)*16))/16))*np.exp(-T(1.6)*4)*1.1+lp(noise(1.6),520)*np.exp(-T(1.6)*5)*1.5+hp(noise(1.6),1800)*np.exp(-T(1.6)*30)*.35)(0)
