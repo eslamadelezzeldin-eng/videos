@@ -144,7 +144,7 @@ KIND=os.environ.get('INTRO','a'); TE={'a':[(1.22,'switch',.9,0),(1.35,'spark',.7
  'e':[(.1,'whoosh',.35,-.6),(1.6,'whoosh',.35,.6),(3.1,'whoosh',.4,-.5),(4.4,'whoosh',.4,.5),(5.7,'whoosh',.5,-.4),(6.9,'whoosh',.5,.4)]+[(3.6+.11*j,'tick',.22,(j%7)/3-1) for j in range(36)]+[(8.1,'switch',.8,0),(8.2,'spark',.6,.3)]}[KIND]
 for t0,k,g,p in TE\
  +[(C-.4,'whoosh',.7,0)]+[(C+1.6+4.2/29*j,'tick',.35,j/20-.7) for j in range(29)]+[(C+t,k,g,p) for t,k,g,p in((5.8,'whoosh',.45,0),(6.2,'pop',.4,0),(7.4,'ding',.4,.3),(11.4,'pop',.4,0),(12.6,'ding',.4,.3),(13.0,'whoosh',.35,0),(13.4,'pop',.35,0),(14.5,'ding',.35,.3),(17.0,'whoosh',.45,0),(19.3,'pop',.4,0),(20.7,'ding',.7,0),(22.8,'whoosh',.7,0))]\
- +[(C+23+t,k,g,0) for r in((2.4,3.2,4.3,6.2,7.9,8.2,8.6,9.3,13),(14.1,14.9,15.5,16.1,16.4,16.7,17,17.4,19.8)) for t,k,g in zip(r,('pop','tick','tick','pop','pop','pop','ding','tick','thud'),(.4,.4,.4,.3,.35,.35,.45,.4,.4))]+[(C+44.2,'ding',.5,-.2),(C+44.45,'ding',.5,.2)]: put(fx,_c['v_'+k],t0,g*.5,p,.15)
+ +[(C+23+t,k,g,0) for r in((2.2,2.9,3.5,4.6,5.4,5.6,5.8,6.6,20.6),(8.3,8.7,9.1,9.9,10.5,10.7,10.9,11.6,20.8),(13,13.3,13.6,14.2,14.7,14.9,15.1,15.6,21),(17,17.3,17.6,18.2,18.6,18.8,19,19.3,21.2)) for t,k,g in zip(r,('pop','tick','tick','pop','pop','pop','ding','tick','thud'),(.3,.3,.3,.22,.25,.25,.45,.3,.3))]+[(C+44.3,'ding',.5,0)]: put(fx,_c['v_'+k],t0,g*.5,p,.15)
 if os.environ.get('CLOSE')=='city': # sounds of city.py / nightfx.py: a district switches on per note, rockets, shells, crackle (seconds from the logo scene)
     G2=287.; d=lambda x,k:x*np.exp(-T(len(x)/SR)*k)
     shell=lambda:(lambda n_:np.sin(2*np.pi*(46*T(1.6)+26*(1-np.exp(-T(1.6)*16))/16))*np.exp(-T(1.6)*4)*1.1+lp(noise(1.6),520)*np.exp(-T(1.6)*5)*1.5+hp(noise(1.6),1800)*np.exp(-T(1.6)*30)*.35)(0)
