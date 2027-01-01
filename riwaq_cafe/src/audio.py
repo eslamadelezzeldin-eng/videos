@@ -133,7 +133,7 @@ def env(x,at,re): # smoothed level, looking slightly ahead
     for i,u in enumerate(np.maximum(y,np.roll(y,-6))): c+= (u-c)*(at if u>c else re); o[i]=c
     return np.interp(np.arange(len(x)),np.arange(len(o))*n,o)
 # the teaser goes in front and the cost and risk screens go in at 60.75: effects and narration keep their places around them
-EX=(591 if os.environ.get('RISK')=='cut' else 1119)/24 # seconds the long risk part (riskshow) adds to the first version of the film
+EX=(390 if os.environ.get('RISK')=='cut' else 1119)/24 # seconds the long risk part (riskshow) adds to the first version of the film
 PRE,AT,GAP=10.,60.75,47.5+EX; M=int((PRE+GAP)*SR)
 def spread(x): i=int(AT*SR); z=lambda s:np.zeros((int(s*SR),)+x.shape[1:]); return np.concatenate([z(PRE),x[:i],z(GAP),x[i:]])[:N+M]
 fx,send,vo=spread(fx),spread(send),spread(vo); N=N+M; n0=N; C=PRE+AT+.25 # C: second 1000 of the overlay clock
@@ -155,8 +155,8 @@ R3+=[(51.0,'whoosh',.4,.3),(52.0,'thud',1.1,.3),(53.2,'switch',.5,0),(53.6,'thud
 _n=len(R3); R3+=[(62.5,'whoosh',.9,0),(63.35,'thud',.7,0),(64.65,'tick',.45,-.5),(65.1,'tick',.45,-.2),(65.77,'tick',.45,.3),(66.47,'ding',.4,.5)]; _W|={q[0] for q in R3[_n:]}
 if os.environ.get('RISK')=='cut': # the short cut (riskcut.py): the sounds of the sets move with their pictures, new ones for the names and the table
     import riskcut; R3=[(c,k,g,p) for t,k,g,p in R3 if t not in _W and (c:=riskcut.cut(t)) is not None]
-    for a,e in((7.2,14.35),(15.25,22.35),(23.15,30.35),(31.25,38.2)): R3+=[(a-.1,'whoosh',.45,-.3),(a+.5,'pop',.45,-.3),(e,'whoosh',.35,0),(e+.45,'pop',.5,0)]
-    R3+=[(c-.18,'whoosh',.9,0) for c in(15,23,31)]+[(38.85,'whoosh',.9,0),(39.65,'thud',.7,0)]+[(t,'tick',.5,p) for t,p in((41.8,-.5),(42.3,-.2),(42.6,0),(43.0,.3))]+[(43.8,'ding',.45,.5)]
+    for a,e in zip(riskcut.IN,riskcut.OUT): R3+=[(a-.1,'whoosh',.45,-.3),(a+.5,'pop',.45,-.3),(e,'whoosh',.35,0),(e+.45,'pop',.5,0)]
+    R3+=[(c-.18,'whoosh',.9,0) for c in(11.2,17.7,24.4)]+[(30.9,'whoosh',.9,0),(31.7,'thud',.7,0)]+[(t,*q) for t,q in zip(riskcut.CUE,(('tick',.5,-.5),('tick',.5,-.2),('tick',.5,0),('tick',.5,.3),('ding',.45,.5)))]
 R3=[(Z+t,k,g,p) for t,k,g,p in R3 if g]
 for t0,k,g,p in TE\
  +[(C-.4,'whoosh',.7,0)]+[(C+1.6+4.2/29*j,'tick',.35,j/20-.7) for j in range(29)]+[(C+t,k,g,p) for t,k,g,p in((5.8,'whoosh',.45,0),(6.2,'pop',.4,0),(7.4,'ding',.4,.3),(11.4,'pop',.4,0),(12.6,'ding',.4,.3),(13.0,'whoosh',.35,0),(13.4,'pop',.35,0),(14.5,'ding',.35,.3),(17.0,'whoosh',.45,0),(19.3,'pop',.4,0),(20.7,'ding',.7,0),(22.8,'whoosh',.7,0))]\
