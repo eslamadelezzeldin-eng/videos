@@ -121,9 +121,9 @@ import subprocess,os; from vo import LINES
 def rd(p,ch,af='anull'): return np.frombuffer(subprocess.run(['ffmpeg','-loglevel','error','-i',p,'-af',af,'-ar',str(SR),'-ac',str(ch),'-f','f32le','-'],capture_output=True,check=True).stdout,np.float32).reshape(-1,ch).astype(float)
 def fit(x): o=np.zeros((N,x.shape[1])); k=min(N,len(x)); o[:k]=x[:k]; return o
 vo=np.zeros(N)
-def say(i,p,a,b,vo):
+def say(i,p,a,b,vo,keep=0): # keep: second 0 of the file stays at a (the pictures follow its words)
     if not os.path.exists(p): print('no line',i); return
-    x=rd(p,1)[:,0]; e=np.convolve(np.abs(x),np.ones(882)/882,'same'); k=np.where(e>.012)[0]; q0,q1=max(0,k[0]-1300),min(len(x),k[-1]+6000); d=(q1-q0)/SR; r=max(1,d/(b-a))
+    x=rd(p,1)[:,0]; e=np.convolve(np.abs(x),np.ones(882)/882,'same'); k=np.where(e>.012)[0]; q0,q1=max(0,k[0]-1300),min(len(x),k[-1]+6000); d=(q1-q0)/SR; r=max(1,d/(b-a)); a+=keep*q0/SR
     af=f'atrim=start_sample={int(q0)}:end_sample={int(q1)},atempo={r:.4f},highpass=f=75,equalizer=f=3200:t=q:w=1.2:g=2,acompressor=threshold=-22dB:ratio=3:attack=6:release=120:makeup=2'
     x=rd(p,1,f'aresample={SR},'+af)[:,0]; v=np.abs(x)>.02; x*=.17/np.sqrt((x[v]**2).mean()); x[:400]*=np.linspace(0,1,400); x[-2500:]*=np.linspace(1,0,2500)
     i0=int(a*SR); x=x[:len(vo)-i0]; vo[i0:i0+len(x)]+=x; print(i,'speech %.1f / slot %.1f  tempo %.2f'%(d,b-a,r))
@@ -133,25 +133,26 @@ def env(x,at,re): # smoothed level, looking slightly ahead
     for i,u in enumerate(np.maximum(y,np.roll(y,-6))): c+= (u-c)*(at if u>c else re); o[i]=c
     return np.interp(np.arange(len(x)),np.arange(len(o))*n,o)
 # the teaser goes in front and the cost and risk screens go in at 60.75: effects and narration keep their places around them
-PRE,AT,GAP=10.,60.75,47.5; M=int((PRE+GAP)*SR)
+EX=1622/24 # seconds the long risk part (risks3d) adds to the first version of the film
+PRE,AT,GAP=10.,60.75,47.5+EX; M=int((PRE+GAP)*SR)
 def spread(x): i=int(AT*SR); z=lambda s:np.zeros((int(s*SR),)+x.shape[1:]); return np.concatenate([z(PRE),x[:i],z(GAP),x[i:]])[:N+M]
 fx,send,vo=spread(fx),spread(send),spread(vo); N=N+M; n0=N; C=PRE+AT+.25 # C: second 1000 of the overlay clock
-say('cost',sys.argv[4]+'/i0.wav',C+.6,C+22.9,vo); say('risk',sys.argv[4]+'/i1.wav',C+23.4,C+46.9,vo)
+say('cost',sys.argv[4]+'/i0.wav',C+.6,C+22.9,vo); say('risk',sys.argv[4]+'/i1.wav',C+23.4,C+46.9+EX,vo,1)
 KIND=os.environ.get('INTRO','a'); TE={'a':[(1.22,'switch',.9,0),(1.35,'spark',.7,.3)]+[(2.42+.625*j,'whoosh',.5,(-.6,.6)[j%2]) for j in range(4)]+[(5+.39*j,'whoosh',.55,(.7,-.7)[j%2]) for j in range(8)]+[(5+.1*j,'tick',.45,0) for j in range(30)]+[(9.0+.12*j,'ding',.12,.2*j-.5) for j in range(4)],
  'b':[(.2,'whoosh',.25,-.5),(2.6,'whoosh',.25,.5),(5.0,'thud',.5,0),(5.55,'whoosh',.9,0),(6.15,'whoosh',.8,0)]+[(8.4+.12*j,'ding',.12,.2*j-.5) for j in range(4)],
  'c':[(.15+.22*j,'tick',.35,.1*j-.5) for j in range(10)]+[(2.3,'whoosh',.7,0)]+[(2.95+.625*j,'whoosh',.45,(-.5,.5)[j%2]) for j in range(8)]+[(2.5+.625*j,'thud',.45,0) for j in range(8)]+[(2.5+.1*j,'tick',.3,.4) for j in range(50)]+[(7.75,'whoosh',.8,0)],
  'd':[(1.75,'whoosh',.7,.3),(2.0,'thud',.4,0)]+[(2.45+.17*j,'whoosh',.3,.6-.15*j) for j in range(9)]+[(4.75,'rise',.5,0),(4.8,'whoosh',.5,0),(7.05,'thud',.7,0),(8.1,'switch',.8,0),(8.2,'spark',.6,.3)],
  'e':[(.1,'whoosh',.35,-.6),(1.6,'whoosh',.35,.6),(3.1,'whoosh',.4,-.5),(4.4,'whoosh',.4,.5),(5.7,'whoosh',.5,-.4),(6.9,'whoosh',.5,.4)]+[(3.6+.11*j,'tick',.22,(j%7)/3-1) for j in range(36)]+[(8.1,'switch',.8,0),(8.2,'spark',.6,.3)]}[KIND]
 # the risk part (risks3d.py / risks3d.html): a pop per box, the fix switches on, boxes fly into the row, the table opens
-R3=[(C+23,'whoosh',.5,0)]
-for a,f,n in zip((2.2,8.3,13,17),(5.5,10.7,15.1,18.8),(8.3,13,17,20.7)):
-    d=f-a; R3+=[(C+23+t,k,g,p) for t,k,g,p in((a-.5,'whoosh',.45,.2),(a+.35,'thud',.45,.4),(a+.16*d+.12,'pop',.3,-.5),(a+.36*d+.1,'pop',.3,-.3),(a+.58*d,'tick',.4,-.5),(a+.68*d,'tick',.4,-.4),(a+.8*d,'pop',.4,-.3),(f+.1,'switch',.45,-.2),(f+.5,'ding',.35,.4),(n-.75,'whoosh',.5,-.5),(n-.05,'thud',.35,-.5))]
-R3+=[(C+23+20.75,'whoosh',.8,0),(C+23+21.7,'thud',.6,0),(C+23+22.3,'ding',.5,0)]
+Z=C+23.4; R3=[(C+23,'whoosh',.5,0)] # Z: second 0 of the narration; the lists are those of risks3d.html
+for b in ([8.2,11.3,13.7,18.7,19.6,20.9,24,28.1,29.75],[31,33.5,36,39.4,39.65,40.3,42.15,46.75,48.15],[49.5,50.7,55.2,57.85,58.1,58.45,59.6,63.3,64.9],[66.2,67.9,69.3,73.15,73.4,73.85,76.4,80.5,81.95]):
+    R3+=[(Z+b[i]+d,k,g,p) for i,d,k,g,p in((0,-.4,'whoosh',.45,.2),(1,0,'pop',.35,-.5),(2,0,'pop',.35,-.3),(3,0,'tick',.45,-.5),(4,0,'tick',.45,-.4),(5,0,'pop',.45,-.3),(6,0,'switch',.5,-.2),(7,0,'ding',.35,.3),(8,.05,'whoosh',.5,-.5),(8,.75,'thud',.4,-.5))]
+R3+=[(Z+t,k,g,p) for t,k,g,p in((10.3,'thud',.4,.5),(32.6,'thud',.45,.5),(44.6,'whoosh',.4,.6),(52.9,'ding',.25,.5),(54.0,'ding',.25,.5),(55.2,'ding',.25,.5),(68.7,'thud',.45,.5),(77.4,'pop',.3,.5),(83.0,'whoosh',.8,0),(84.0,'thud',.6,0),(86.35,'tick',.4,-.5),(86.85,'tick',.4,-.2),(87.5,'tick',.4,.3),(88.35,'ding',.4,.5))]
 for t0,k,g,p in TE\
  +[(C-.4,'whoosh',.7,0)]+[(C+1.6+4.2/29*j,'tick',.35,j/20-.7) for j in range(29)]+[(C+t,k,g,p) for t,k,g,p in((5.8,'whoosh',.45,0),(6.2,'pop',.4,0),(7.4,'ding',.4,.3),(11.4,'pop',.4,0),(12.6,'ding',.4,.3),(13.0,'whoosh',.35,0),(13.4,'pop',.35,0),(14.5,'ding',.35,.3),(17.0,'whoosh',.45,0),(19.3,'pop',.4,0),(20.7,'ding',.7,0),(22.8,'whoosh',.7,0))]\
  +R3: put(fx,_c['v_'+k],t0,g*.5,p,.15)
 if os.environ.get('CLOSE')=='city': # sounds of city.py / nightfx.py: a district switches on per note, rockets, shells, crackle (seconds from the logo scene)
-    G2=287.; d=lambda x,k:x*np.exp(-T(len(x)/SR)*k)
+    G2=287.+EX; d=lambda x,k:x*np.exp(-T(len(x)/SR)*k)
     shell=lambda:(lambda n_:np.sin(2*np.pi*(46*T(1.6)+26*(1-np.exp(-T(1.6)*16))/16))*np.exp(-T(1.6)*4)*1.1+lp(noise(1.6),520)*np.exp(-T(1.6)*5)*1.5+hp(noise(1.6),1800)*np.exp(-T(1.6)*30)*.35)(0)
     def crackle(): x=np.zeros(int(1.7*SR)); [x.__setitem__(slice(j,j+260),x[j:j+260]+rng.standard_normal(260)*np.exp(-np.arange(260)/45)*rng.uniform(.2,1)) for j in rng.integers(int(.3*SR),int(1.55*SR),130)]; return hp(x,2200)
     lift=lambda d_:hp(lp(noise(d_),5200),900)*np.linspace(0,1,int(d_*SR))**1.6*.5
@@ -166,10 +167,10 @@ Q=np.clip(env(vo,.12,.04)/.10,0,1); Q=Q*Q*(3-2*Q) # the music steps back for the
 mus=fit(rd(sys.argv[3],2)); mus*=.14/np.sqrt((mus**2).mean())
 ir=np.stack([lp(noise(1.1),4500)*np.exp(-T(1.1)*6) for _ in range(2)],1); ir/=np.sqrt((ir**2).sum(0)); L=N+len(ir)
 room=np.stack([np.fft.irfft(np.fft.rfft(send[:,i]*.5+vo*.10,L)*np.fft.rfft(ir[:,i],L),L)[:N] for i in(0,1)],1)
-Q*=np.where(np.arange(N)/SR>287,.72,1)*np.clip((294.92-np.arange(N)/SR)/.25,0,1) # the closing chords stay present under the three words
+Q*=np.where(np.arange(N)/SR>287+EX,.72,1)*np.clip((294.92+EX-np.arange(N)/SR)/.25,0,1) # the closing chords stay present under the three words
 mix=mus*((1-.82*Q)*(1-.25*F_))[:,None]+fx*.42*(1-.72*E)[:,None]+vo[:,None]+room*.5
 mix*=.82/np.percentile(np.abs(mix),99.95); mix=np.where(np.abs(mix)>.8,np.sign(mix)*(.8+.17*np.tanh((np.abs(mix)-.8)/.17)),mix)
-tt=np.arange(N)/SR; mix*=(np.minimum(1,tt/.4)*np.clip((301.5-tt)/2.2,0,1))[:,None]
+tt=np.arange(N)/SR; mix*=(np.minimum(1,tt/.4)*np.clip((301.5+EX-tt)/2.2,0,1))[:,None]
 with wave.open(sys.argv[2],'wb') as o: o.setnchannels(2);o.setsampwidth(2);o.setframerate(SR);o.writeframes((mix*24800).astype('<i2').tobytes())
 v=E>.5; db=lambda x:round(20*np.log10(np.sqrt((x**2).mean())+1e-9),1)
 print('peak',round(abs(mix).max(),3),'| voice vs bed while speaking: %.1f dB'%(db(vo[v])-db((mix-vo[:,None]*(mix.std()/max(mix.std(),1e-9)))[v].mean(1)*0+(mus*((1-.82*Q)*(1-.25*F_))[:,None]+fx*.42*(1-.72*E)[:,None])[v].mean(1))),'| level',db(mix))

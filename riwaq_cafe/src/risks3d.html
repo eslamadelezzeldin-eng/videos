@@ -8,7 +8,9 @@
 const $=(h,p)=>{const d=document.createElement('div');d.innerHTML=h.trim();const e=d.firstChild;(p||root).appendChild(e);return e};
 const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),eo=x=>1-Math.pow(1-cl(x),3),io=x=>{x=cl(x);return x*x*x*(x*(6*x-15)+10)},bk=x=>{x=cl(x);return 1+2.4*Math.pow(x-1,3)+1.4*Math.pow(x-1,2)},mx=(a,b,k)=>a+(b-a)*k;
 const F=[],vis=(e,o)=>{e.style.display=o>.003?'':'none';e.style.opacity=o};
-const RISK=[2.2,8.3,13,17],FIX=[5.5,10.7,15.1,18.8],NEXT=[8.3,13,17,20.7],GROW=[20.75,21.75];
+const V0=.4,SH=a=>a.map(x=>x+V0),GROW=[82.9+V0,84.1+V0]; // seconds of the words in the narration
+// per risk: heading, cause, effect, likelihood, impact, rate, response, budget, boxes leave
+const BT=[[8.2,11.3,13.7,18.7,19.6,20.9,24,28.1,29.75],[31,33.5,36,39.4,39.65,40.3,42.15,46.75,48.15],[49.5,50.7,55.2,57.85,58.1,58.45,59.6,63.3,64.9],[66.2,67.9,69.3,73.15,73.4,73.85,76.4,80.5,81.95]].map(SH),FLY=BT.map(b=>b[8]),NEXT=FLY.map(x=>x+.78);
 const R=[['Slow ramp-up and strong competition','Fewer customers than planned','Year-1 revenue 20% lower, about EGP 1.2M less profit',3,5,15,'Pre-sell memberships, university partnerships, opening offers','EGP 80,000'],['One supplier with a long lead time','Equipment arrives 4 weeks late','Soft opening delayed 4 weeks, about EGP 400,000',3,4,12,'Order in week 5, penalty clause, backup supplier, weekly follow-up','EGP 200,000'],['Exchange rate changes before the order','Imported equipment costs 30% more','Setup cost up by about EGP 345,000',3,4,12,'Fix the price in the contract, pay a deposit in week 5, list local alternatives','EGP 40,000'],['One contractor handles all finishing works','Finishing contractor stops work','Soft opening delayed 4 weeks, about EGP 400,000',3,4,12,'Pay by completed stage, penalty clause, standby contractor, weekly checks','EGP 80,000']];
 // the table in its full-screen size; docked it is the same table at SC, in the lower left corner
 const CW=[84,285,265,310,138,108,96,374,188],W=CW.reduce((a,b)=>a+b),CX=CW.map((_,i)=>CW.slice(0,i).reduce((a,b)=>a+b,0)),HH=108,RH=186,TX=(1920-W)/2,TY=196,SC=.5,DX=46,DYB=1040;
@@ -17,8 +19,8 @@ function T(t){const g=io((t-GROW[0])/(GROW[1]-GROW[0])),h=(HH+RH*rows(t))*SC;ret
 const cell=(j,i,t)=>{const q=T(t);return{x:q.x+CX[i]*q.s,y:q.y+(HH+RH*j)*q.s,w:CW[i]*q.s,h:RH*q.s,s:q.s}};
 // end: dark glass behind the big table, and the title
 const sh=$('<div class="a" style="inset:0;background:radial-gradient(circle at 50% 40%,#14306af2,#081430f7)"></div>');F.push(t=>vis(sh,io((t-GROW[0])/.9)));
-const lf=$('<div class="a" style="left:0;top:0;width:1150px;height:1080px;background:linear-gradient(90deg,#071229d0,#07122900)"></div>');F.push(t=>vis(lf,eo((t-1.9)/.6)*(1-io((t-GROW[0])/.9))));
-const t0=$('<div class="a" style="left:90px;top:80px"><div class="k">8 · RISK REGISTER</div><div class="h" style="font-size:76px;line-height:1.12;margin-top:8px">What could go wrong,<br>and the plan for it</div></div>');F.push(t=>{const i=eo((t-.15)/.6),o=io((t-1.85)/.35);vis(t0,i*(1-o));t0.style.transform=`translateX(${-60*(1-i)}px)`});
+const lf=$('<div class="a" style="left:0;top:0;width:1150px;height:1080px;background:linear-gradient(90deg,#071229d0,#07122900)"></div>');F.push(t=>vis(lf,eo((t-8)/.6)*(1-io((t-GROW[0])/.9))));
+const t0=$('<div class="a" style="left:90px;top:80px"><div class="k">8 · RISK REGISTER</div><div class="h" style="font-size:76px;line-height:1.12;margin-top:8px">What could go wrong,<br>and the plan for it</div></div>');F.push(t=>{const i=eo((t-.15)/.6),o=io((t-7.7)/.4);vis(t0,i*(1-o));t0.style.transform=`translateX(${-60*(1-i)}px)`});
 const t1=$('<div class="a" style="left:57px;top:50px"><div class="k">8 · RISK REGISTER</div><div class="h" style="font-size:58px">Four major risks, each with a plan</div></div>');F.push(t=>{const i=eo((t-GROW[0]-.55)/.6);vis(t1,i);t1.style.transform=`translateY(${-30*(1-i)}px)`});
 // table head
 const hd=$('<div class="a" style="left:0;top:0;transform-origin:0 0"></div>');const D='background:#1e3a5f;color:#fff',S='background:#c9d9ef;color:#1e3a5f';
@@ -27,7 +29,7 @@ hb(0,1,0,HH,D,'Risk ID');hb(1,3,0,54,D,'Description');['Cause','Event','Effect']
 F.push(t=>{const q=T(t);vis(hd,eo((t-NEXT[0]+1.15)/.45));hd.style.transform=`translate(${q.x}px,${q.y}px) scale(${q.s})`});
 // big boxes: [column, label, x, y, w, h, font size, when]
 const L=[[1,'CAUSE',70,222,440,148,29],[3,'EFFECT',530,222,440,148,29],[4,'LIKELIHOOD',70,390,186,148,62],[5,'IMPACT',312,390,186,148,62],[6,'RATE',554,390,186,148,62],[7,'RESPONSE',70,558,646,136,26],[8,'RISK BUDGET',730,558,240,136,34]];
-R.forEach((r,j)=>{const a=RISK[j],f=FIX[j],n=NEXT[j],d=f-a,fly=n-.78;const when={0:a,2:a+.05,1:a+.16*d+.12,3:a+.36*d+.1,4:a+.58*d,5:a+.68*d,6:a+.8*d,7:f+.1,8:f+.55};
+R.forEach((r,j)=>{const b_=BT[j],fly=FLY[j],when={0:b_[0],2:b_[0],1:b_[1],3:b_[2],4:b_[3],5:b_[4],6:b_[5],7:b_[6],8:b_[7]};
  const nm=$(`<div class="a" style="left:70px;top:56px;width:1100px;white-space:nowrap"><div class="k" style="color:#ff8d82">RISK ${j+1}</div><div class="h" style="font-size:50px;line-height:1.14;margin-top:6px">${r[1]}</div></div>`);
  F.push(t=>{const i=eo((t-when[2])/.45),o=io((t-fly)/.3);vis(nm,i*(1-o));nm.style.transform=`translateX(${-70*(1-i)}px)`});
  const xs=[$(`<div class="a h" style="left:256px;top:432px;width:56px;text-align:center;font-size:46px;line-height:60px">×</div>`),$(`<div class="a h" style="left:498px;top:432px;width:56px;text-align:center;font-size:46px;line-height:60px">=</div>`)];F.push(t=>xs.forEach((e,i)=>vis(e,eo((t-when[5+i])/.3)*(1-io((t-fly)/.2)))));
@@ -43,7 +45,7 @@ R.forEach((r,j)=>{const a=RISK[j],f=FIX[j],n=NEXT[j],d=f-a,fly=n-.78;const when=
    l.style.fontSize=mx(20,.01,cl(k*1.6))+'px';l.style.opacity=1-cl(k*2);l.style.letterSpacing='1.5px';b.style.fontSize=mx(fs||FS,FS,k)+'px';e.style.textAlign=ct?'center':'left';e.style.alignItems=ct?'center':'stretch';
    if(gold){const u=cl(k*2);e.style.background=k<.5?'#ffc24d':'#fffdf7';b.style.background=k<.5?'':'#ffc24d';b.style.borderRadius='16px';b.style.padding=k<.5?'0':'2px 16px'}
    if(c==7||c==8){e.style.background=k<.6?'#e4f7ec':'#fffdf7';l.style.color='#16855a'}
-   if(c==8){const p=cl(1-Math.abs(t-22.3-.16*j)/.28);if(p>0){e.style.background=`rgb(255,${253-35*p},${247-130*p})`}}
+   const hl={1:86.35,3:86.85,7:87.5,8:88.35}[c];if(hl){const p=cl((t-V0-hl+.1)/.2)*(1-cl((t-V0-hl-1.5)/.6));if(p>0)e.style.background=`rgb(255,${253-31*p},${247-117*p})`} // the closing words: cause, effect, plan, budget
   })})});
 window.seek=t=>F.forEach(f=>f(t));
 </script>
